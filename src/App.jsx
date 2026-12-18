@@ -12,10 +12,17 @@ import ContactPage from './pages/ContactPage';
 import AdminPage from './pages/AdminPage';
 
 function ScrollAndRevealHandler() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver(
@@ -32,7 +39,7 @@ function ScrollAndRevealHandler() {
 
     reveals.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }

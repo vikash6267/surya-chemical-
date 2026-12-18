@@ -45,6 +45,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -662,7 +663,7 @@ button {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 88px 0 76px;
+  padding: 56px 0 64px;
 }
 
 .hero-inner {
@@ -670,7 +671,8 @@ button {
 }
 
 .hero-logo-badge {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   padding: 12px 24px;
   border-radius: 18px;
@@ -679,7 +681,7 @@ button {
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(184, 139, 50, 0.42);
   box-shadow: 0 16px 38px rgba(15, 36, 29, 0.32), 0 0 28px rgba(184, 139, 50, 0.16);
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   animation: fadeSlideUp 0.65s var(--ease) 0.15s both;
   transition: transform 0.4s var(--spring), box-shadow 0.35s ease;
 }
@@ -815,8 +817,8 @@ button {
 .purpose-split {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 72px;
-  align-items: start;
+  gap: 64px;
+  align-items: center;
   margin-bottom: 60px;
 }
 
@@ -1818,7 +1820,7 @@ button {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 48px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact-panel,
@@ -2414,7 +2416,7 @@ button {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   main#top,
   .footer,
   body.sidebar-expanded main#top,
@@ -2424,7 +2426,7 @@ button {
   }
 
   .container {
-    padding: 0 20px;
+    padding: 0 18px;
   }
 
   .mobile-topbar {
@@ -2435,43 +2437,56 @@ button {
     top: 0;
     left: 0;
     right: 0;
-    height: 68px;
-    padding: 0 20px;
+    height: 66px;
+    padding: 0 18px;
     z-index: 1250;
-    background: rgba(15, 36, 29, 0.92);
+    background: rgba(15, 36, 29, 0.94);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--hairline-light);
   }
 
+  .mobile-nav-backdrop {
+    position: fixed;
+    inset: 66px 0 0 0;
+    background: rgba(8, 20, 16, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 1180;
+  }
+
   .mobile-brand {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     padding: 5px 12px;
     border-radius: 10px;
   }
 
   .mobile-brand img {
-    height: 32px;
+    height: 30px;
   }
 
   .mobile-toggle {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    padding: 8px;
+    padding: 10px;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
   }
 
   .mobile-toggle span {
     width: 24px;
     height: 2px;
     background: #ffffff;
+    border-radius: 2px;
   }
 
   .v11-sidebar {
-    top: 68px;
+    top: 66px;
     right: 0;
     left: auto;
     bottom: 0;
-    width: 270px;
+    width: 276px;
     border-radius: 22px 0 0 22px;
     transform: translateX(105%);
     transition: transform 0.35s var(--ease);
@@ -2504,8 +2519,35 @@ button {
   }
 
   .hero-editorial {
-    padding-top: 68px;
+    padding-top: 66px;
     min-height: auto;
+  }
+
+  .hero-content-wrap {
+    padding: 36px 0 44px;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 7.5vw, 3rem);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+
+  .hero-bottom-bar {
+    margin-top: 32px;
+    padding: 18px 20px;
+    gap: 16px;
+  }
+
+  .hero-logo-badge {
+    display: none;
+  }
+
+  .page-banner {
+    padding: 100px 0 48px;
   }
 
   .hero-bottom-bar,
@@ -2525,11 +2567,26 @@ button {
   }
 
   .split-body {
-    padding: 48px 20px;
+    padding: 44px 18px;
   }
 
   .section-pad {
-    padding: 68px 0;
+    padding: 60px 0;
+  }
+
+  .pg-impact-band {
+    padding: 60px 0;
+  }
+
+  .story-card-content,
+  .lab-photo-body {
+    padding: 20px 18px 22px;
+  }
+
+  .catalogue-row {
+    grid-template-columns: 34px 1fr auto;
+    gap: 8px;
+    padding: 12px 14px;
   }
 
   .admin-panel-card,
@@ -2537,6 +2594,23 @@ button {
   .contact-panel,
   .inquiry-panel,
   .leader-editorial {
-    padding: 24px 18px;
+    padding: 22px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .pill-btn,
+  .hero-actions .hero-ghost-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .pg-stats-grid {
+    grid-template-columns: 1fr;
   }
 }

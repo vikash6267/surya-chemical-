@@ -39,6 +39,15 @@ export default function Navbar() {
         </button>
       </header>
 
+      {/* Mobile Backdrop */}
+      {mobileOpen && (
+        <div
+          className="mobile-nav-backdrop"
+          onClick={closeAll}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Sidebar V11 Inspired Floating Glassmorphic Rail */}
       <aside
         className={`v11-sidebar${expanded ? ' expanded' : ''}${mobileOpen ? ' mobile-open' : ''}`}
