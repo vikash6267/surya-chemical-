@@ -7089,3 +7089,481 @@ body {
     gap: 26px !important;
   }
 }
+
+
+/* ==========================================================================
+   Complete Mobile-First Responsiveness Polish (Tablets & Phones <= 960px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  body {
+    padding-bottom: 0 !important;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  .section-pad {
+    padding: 56px 0;
+  }
+
+  .corp-nav-inner {
+    height: 64px;
+    gap: 12px;
+  }
+
+  .corp-brand {
+    padding: 4px 10px;
+  }
+
+  .corp-brand img {
+    height: 32px;
+  }
+
+  .corp-mobile-drawer {
+    background: rgba(252, 251, 248, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .chat-widget-root {
+    right: 14px;
+    bottom: 16px !important;
+  }
+
+  .ai-chat-panel {
+    width: calc(100vw - 28px);
+    max-height: 76vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .radsann-split-hero {
+    padding: 24px 0 38px;
+  }
+
+  .radsann-split-grid {
+    gap: 24px;
+  }
+
+  .radsann-split-right {
+    order: -1;
+  }
+
+  .radsann-media-frame {
+    height: 270px;
+    border-radius: 18px;
+  }
+
+  .radsann-gold-pill {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    padding: 6px 12px;
+    margin-bottom: 14px;
+  }
+
+  .radsann-split-h1 {
+    font-size: clamp(1.95rem, 7.2vw, 2.55rem);
+    margin-bottom: 12px;
+  }
+
+  .radsann-split-sub {
+    font-size: 0.94rem;
+    margin-bottom: 20px;
+  }
+
+  .radsann-split-actions {
+    margin-bottom: 22px;
+  }
+
+  .radsann-challenge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .radsann-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .unilever-section-head {
+    margin-bottom: 24px;
+    gap: 14px;
+  }
+
+  .unilever-section-head select.catalogue-select {
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  .unilever-story-modal {
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 18px;
+  }
+
+  .unilever-story-modal img {
+    height: 200px;
+  }
+
+  .unilever-story-modal-body {
+    padding: 20px 18px 24px;
+  }
+
+  .catalogue-card-head {
+    padding: 16px 18px;
+  }
+
+  .admin-tabs {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tabs .filter-tab {
+    flex-shrink: 0;
+  }
+
+  .admin-add-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-inquiry-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .section-pad {
+    padding: 44px 0;
+  }
+
+  .radsann-media-frame {
+    height: 230px;
+  }
+
+  .radsann-media-badge {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 9px 12px;
+  }
+
+  .radsann-media-badge strong {
+    font-size: 0.78rem;
+  }
+
+  .radsann-split-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .radsann-pill-ink,
+  .radsann-pill-outline {
+    justify-content: center;
+    width: 100%;
+    padding: 13px 20px;
+  }
+
+  .radsann-challenge-grid,
+  .radsann-products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .radsann-challenge-thumb {
+    height: 150px;
+  }
+
+  .home-inquiry-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-inquiry-actions .pill-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .catalogue-row {
+    grid-template-columns: 28px 1fr auto;
+    gap: 8px;
+    padding: 11px 12px;
+  }
+
+  .item-thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  .item-name {
+    font-size: 0.88rem;
+  }
+
+  .footer {
+    padding: 44px 0 24px;
+  }
+}
+
+
+/* ==========================================================================
+   Desktop-Matched Side-by-Side Hero Layout on Tablet & Mobile
+   ========================================================================== */
+@media (max-width: 960px) {
+  .radsann-split-hero {
+    padding: 28px 0 36px !important;
+  }
+
+  .radsann-split-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important;
+    gap: 20px !important;
+    align-items: center !important;
+    min-height: auto !important;
+  }
+
+  .radsann-split-left,
+  .radsann-split-right {
+    order: 0 !important;
+    min-width: 0;
+  }
+
+  .radsann-media-frame {
+    height: 320px !important;
+    border-radius: 18px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .radsann-split-hero {
+    padding: 20px 0 28px !important;
+  }
+
+  .radsann-split-grid {
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr) !important;
+    gap: 12px !important;
+  }
+
+  .radsann-gold-pill {
+    font-size: 0.56rem !important;
+    letter-spacing: 0.08em !important;
+    padding: 4px 9px !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+    max-width: 100%;
+  }
+
+  .radsann-gold-dot {
+    width: 6px !important;
+    height: 6px !important;
+    flex-shrink: 0;
+  }
+
+  .radsann-split-h1 {
+    font-size: clamp(1.25rem, 4.8vw, 1.65rem) !important;
+    line-height: 1.12 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .radsann-split-sub {
+    font-size: 0.74rem !important;
+    line-height: 1.45 !important;
+    margin-bottom: 14px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .radsann-split-actions {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .radsann-pill-ink,
+  .radsann-pill-outline {
+    width: auto !important;
+    padding: 8px 12px !important;
+    font-size: 0.7rem !important;
+    gap: 5px !important;
+  }
+
+  .radsann-split-controls {
+    gap: 8px !important;
+    flex-wrap: wrap;
+  }
+
+  .radsann-dots-14 {
+    gap: 4px !important;
+  }
+
+  .radsann-dots-14 .radsann-dot {
+    width: 5px !important;
+    height: 5px !important;
+  }
+
+  .radsann-dots-14 .radsann-dot.active {
+    width: 14px !important;
+  }
+
+  .radsann-arrow-pair button {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0.75rem !important;
+  }
+
+  .radsann-media-frame {
+    height: 240px !important;
+    border-radius: 14px !important;
+  }
+
+  .radsann-media-badge {
+    left: 6px !important;
+    right: 6px !important;
+    bottom: 6px !important;
+    padding: 6px 8px !important;
+    border-radius: 10px !important;
+    gap: 6px !important;
+  }
+
+  .radsann-media-badge span {
+    font-size: 0.6rem !important;
+  }
+
+  .radsann-media-badge strong {
+    font-size: 0.64rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+
+/* ==========================================================================
+   Normal Clean Sans-Serif Font Outside Hero (Hero Keeps Fraunces Display Font)
+   ========================================================================== */
+.display-heading,
+.radsann-serif-h2,
+.radsann-challenge-card h3,
+.radsann-product-body h3,
+.product-detail-modal h3,
+.serif {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-style: normal !important;
+}
+
+.display-heading,
+.radsann-serif-h2 {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.radsann-challenge-card h3,
+.radsann-product-body h3 {
+  font-weight: 600 !important;
+}
+
+.radsann-split-h1,
+.botanical-hero-title {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-weight: 500 !important;
+}
+
+
+/* ==========================================================================
+   Normalized, Balanced Font-Size Scale Across Entire Website
+   ========================================================================== */
+html {
+  font-size: 15px;
+}
+
+.radsann-split-h1,
+.botanical-hero-title,
+.hero-arch-title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem) !important;
+  line-height: 1.15 !important;
+}
+
+.display-heading,
+.radsann-serif-h2 {
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem) !important;
+  line-height: 1.22 !important;
+}
+
+.lead-copy,
+.radsann-split-sub {
+  font-size: 0.96rem !important;
+  line-height: 1.62 !important;
+}
+
+.radsann-challenge-card h3,
+.radsann-product-body h3,
+.catalogue-card-head h3,
+.stage-tab h3,
+.brand-card-body h3 {
+  font-size: 1.02rem !important;
+  line-height: 1.32 !important;
+}
+
+.radsann-challenge-card p,
+.brand-card-body p,
+.stage-tab p,
+.footer ul,
+.catalogue-row {
+  font-size: 0.88rem !important;
+}
+
+.home-inquiry-metric strong,
+.pg-stat-box strong {
+  font-size: 1.45rem !important;
+}
+
+@media (max-width: 600px) {
+  .radsann-split-h1,
+  .botanical-hero-title {
+    font-size: clamp(1.22rem, 4.6vw, 1.55rem) !important;
+    line-height: 1.14 !important;
+  }
+
+  .display-heading,
+  .radsann-serif-h2 {
+    font-size: 1.35rem !important;
+  }
+
+  .radsann-split-sub {
+    font-size: 0.74rem !important;
+  }
+}
+
+
+/* ==========================================================================
+   Entire Website Normal Sans-Serif Font Style (Including Hero Section)
+   ========================================================================== */
+body,
+h1,
+h2,
+h3,
+h4,
+.radsann-split-h1,
+.botanical-hero-title,
+.hero-arch-title,
+.display-heading,
+.radsann-serif-h2,
+.serif {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-style: normal !important;
+}
+
+.radsann-split-h1,
+.botanical-hero-title,
+.display-heading,
+.radsann-serif-h2 {
+  font-weight: 700 !important;
+}
