@@ -1,80 +1,171 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useStore } from '../context/StoreContext';
 import CountUp from './CountUp';
 
 const CALLOUT_METRICS = [
-  { end: 85, suffix: '+', pad: 0, label: 'Tested Formulations' },
-  { end: 14, suffix: '', pad: 0, label: 'Product Categories' },
-  { end: 7, suffix: '', pad: 2, label: 'Specialized Brands' },
-  { end: 1986, suffix: '', pad: 0, label: 'Surya Group Heritage' },
+  { end: 85, suffix: '+', pad: 0, label: 'Formulations' },
+  { end: 14, suffix: '', pad: 0, label: 'Categories' },
+  { end: 7, suffix: '', pad: 2, label: 'Brands' },
+  { end: 1986, suffix: '', pad: 0, label: 'Est. Heritage' },
 ];
 
 export default function UnileverCallout() {
-  const [contactInput, setContactInput] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const { settings, addInquiry } = useStore();
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    interest: 'Bulk / Institutional Supply',
+    message: '',
+  });
+  const [sent, setSent] = useState(false);
 
-  const handleSubscribe = (e) => {
+  const waNumber = settings.phone2.replace(/[^0-9]/g, '');
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!contactInput.trim()) return;
-    setSubmitted(true);
-    setContactInput('');
+    if (!form.name.trim() || !form.phone.trim()) return;
+    addInquiry({
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      email: '',
+      interest: form.interest,
+      message: form.message.trim() || 'Quick inquiry from homepage.',
+    });
+    setSent(true);
+    setForm({ name: '', phone: '', interest: 'Bulk / Institutional Supply', message: '' });
   };
 
+  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+    `Hello Surya Labs, I am ${form.name || 'a business buyer'} interested in ${form.interest}. ${form.message}`
+  )}`;
+
   return (
-    <section className="unilever-callout-band">
+    <section className="section-pad unilever-callout-section" id="inquiry">
       <div className="container">
-        <div className="unilever-callout-grid reveal">
-          <div className="unilever-callout-copy">
-            <span className="unilever-callout-kicker">Work &amp; Partner With Us</span>
+        <div className="home-inquiry-shell">
+          {/* Left: Dark-Teal Corporate Partnership & Metrics */}
+          <div className="home-inquiry-info">
+            <span className="unilever-callout-kicker">Business &amp; Bulk Inquiry</span>
             <h2 className="display-heading" style={{ color: '#ffffff' }}>
-              Scale with <span className="serif" style={{ color: '#5eead4' }}>confidence</span> from Bhopal.
+              Partner with <span className="serif" style={{ color: '#5eead4', WebkitTextFillColor: '#5eead4' }}>Surya Labs</span>.
             </h2>
-            <p>
-              Bulk 5L–50L institutional supply, regional retail distribution &amp; custom private-label
-              formulations from Govindpura, Bhopal.
+            <p className="home-inquiry-lead">
+              Bulk 5L–50L institutional supply, regional distributorship &amp; custom private-label
+              R&amp;D from Govindpura, Bhopal.
             </p>
 
-            <form className="unilever-quick-subscribe" onSubmit={handleSubscribe}>
-              <input
-                type="text"
-                value={contactInput}
-                onChange={(e) => {
-                  setContactInput(e.target.value);
-                  setSubmitted(false);
-                }}
-                placeholder="Enter email or phone for product catalogue & price list..."
-                aria-label="Email or phone for catalogue request"
-              />
-              <button type="submit" className="pill-btn pill-btn-primary">
-                Request Catalogue →
-              </button>
-            </form>
+            <div className="home-inquiry-metrics">
+              {CALLOUT_METRICS.map((m) => (
+                <div className="home-inquiry-metric" key={m.label}>
+                  <strong>
+                    <CountUp end={m.end} suffix={m.suffix} pad={m.pad} />
+                  </strong>
+                  <span>{m.label}</span>
+                </div>
+              ))}
+            </div>
 
-            {submitted && (
-              <p className="unilever-subscribe-confirm">
-                ✓ Thank you! Our Bhopal team will reach out with the latest Surya Labs catalogue.
-              </p>
-            )}
+            <div className="home-inquiry-meta">
+              <span>{settings.address}</span>
+              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginTop: '6px' }}>
+                <a href={`tel:${settings.phone1.replace(/\s+/g, '')}`}>{settings.phone1}</a>
+                <a href={`tel:${settings.phone2.replace(/\s+/g, '')}`}>{settings.phone2}</a>
+                <a href={`mailto:${settings.email}`}>{settings.email}</a>
+              </div>
+            </div>
 
-            <div className="unilever-callout-actions" style={{ marginTop: '18px' }}>
-              <Link to="/contact" className="hero-ghost-dark-btn">
-                Full Inquiry Form →
-              </Link>
-              <Link to="/science" className="hero-ghost-dark-btn">
-                Explore Our Science
+            <div style={{ marginTop: '22px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+              <Link to="/solutions#catalogue" className="hero-ghost-dark-btn">
+                Explore 85+ Products →
               </Link>
             </div>
           </div>
 
-          <div className="unilever-callout-metrics">
-            {CALLOUT_METRICS.map((m) => (
-              <div className="unilever-metric-card" key={m.label}>
-                <strong>
-                  <CountUp end={m.end} suffix={m.suffix} pad={m.pad} />
-                </strong>
-                <span>{m.label}</span>
+          {/* Right: Crisp White Quick Inquiry Form */}
+          <div className="home-inquiry-form-card">
+            <div className="galaxy-section-head" style={{ marginBottom: '16px' }}>
+              <span className="galaxy-slash" aria-hidden="true" style={{ fontSize: '2rem' }}>/</span>
+              <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)' }}>Send a Quick Inquiry</h3>
+            </div>
+
+            <form onSubmit={handleSubmit} className="home-inquiry-form">
+              <div className="home-inquiry-row">
+                <div className="field" style={{ marginBottom: 0 }}>
+                  <label htmlFor="homeInqName">Full Name *</label>
+                  <input
+                    id="homeInqName"
+                    type="text"
+                    required
+                    placeholder="Your name or company"
+                    value={form.name}
+                    onChange={(e) => {
+                      setForm((f) => ({ ...f, name: e.target.value }));
+                      setSent(false);
+                    }}
+                  />
+                </div>
+                <div className="field" style={{ marginBottom: 0 }}>
+                  <label htmlFor="homeInqPhone">Phone / WhatsApp *</label>
+                  <input
+                    id="homeInqPhone"
+                    type="tel"
+                    required
+                    placeholder="+91 98XXX XXXXX"
+                    value={form.phone}
+                    onChange={(e) => {
+                      setForm((f) => ({ ...f, phone: e.target.value }));
+                      setSent(false);
+                    }}
+                  />
+                </div>
               </div>
-            ))}
+
+              <div className="field" style={{ marginBottom: 0 }}>
+                <label htmlFor="homeInqInterest">Inquiry Type</label>
+                <select
+                  id="homeInqInterest"
+                  value={form.interest}
+                  onChange={(e) => setForm((f) => ({ ...f, interest: e.target.value }))}
+                >
+                  <option>Bulk / Institutional Supply</option>
+                  <option>Distributorship &amp; Dealership</option>
+                  <option>Private Label / Custom R&amp;D</option>
+                  <option>Product Catalogue &amp; Pricing</option>
+                </select>
+              </div>
+
+              <div className="field" style={{ marginBottom: 0 }}>
+                <label htmlFor="homeInqMsg">Requirement / Products</label>
+                <textarea
+                  id="homeInqMsg"
+                  rows={3}
+                  placeholder="Mention product names, pack sizes (5L/50L), or city..."
+                  value={form.message}
+                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                />
+              </div>
+
+              {sent && (
+                <p className="home-inquiry-success">
+                  ✓ Inquiry saved! Our Bhopal team will contact you shortly.
+                </p>
+              )}
+
+              <div className="home-inquiry-actions">
+                <button type="submit" className="pill-btn pill-btn-primary">
+                  Submit Inquiry →
+                </button>
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pill-btn pill-btn-outline"
+                >
+                  Send via WhatsApp
+                </a>
+              </div>
+            </form>
           </div>
         </div>
       </div>

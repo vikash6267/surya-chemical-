@@ -172,14 +172,38 @@ export function StoreProvider({ children }) {
     localStorage.setItem(STORAGE_KEYS.GALLERY, JSON.stringify(gallery));
   }, [gallery]);
 
-  const addProduct = (categoryId, { sno, name, brand }) => {
+  const addProduct = (categoryId, { sno, name, brand, image }) => {
     setCategories((prev) =>
       prev.map((cat) =>
         cat.id === categoryId
-          ? { ...cat, items: [...cat.items, { sno: sno.trim(), name: name.trim(), brand }] }
+          ? {
+              ...cat,
+              items: [
+                ...cat.items,
+                {
+                  sno: sno.trim(),
+                  name: name.trim(),
+                  brand,
+                  image: image || cat.image,
+                },
+              ],
+            }
           : cat
       )
     );
+  };
+
+  const addCategory = ({ id, title, image }) => {
+    const cleanId = id.trim() || String(categories.length + 1).padStart(2, '0');
+    setCategories((prev) => [
+      ...prev,
+      {
+        id: cleanId,
+        title: title.trim(),
+        image: image || '/assets/real-marble-shine.jpg',
+        items: [],
+      },
+    ]);
   };
 
   const deleteProduct = (categoryId, sno) => {
@@ -299,6 +323,7 @@ export function StoreProvider({ children }) {
         services,
         gallery,
         addProduct,
+        addCategory,
         deleteProduct,
         resetCatalog,
         updateCategoryImage,

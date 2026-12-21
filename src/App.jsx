@@ -3,6 +3,8 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ChatWidget from './components/ChatWidget';
+import IntroLoader from './components/IntroLoader';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import SolutionsPage from './pages/SolutionsPage';
@@ -74,6 +76,7 @@ export default function App() {
   return (
     <StoreProvider>
       <BrowserRouter>
+        <IntroLoader />
         <ScrollProgressBar />
         <ScrollAndRevealHandler />
         <Navbar />
@@ -88,6 +91,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
+        <ChatWidget />
       </BrowserRouter>
     </StoreProvider>
   );

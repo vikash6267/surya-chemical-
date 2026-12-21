@@ -51,7 +51,7 @@ export default function Purpose() {
 
   return (
     <section
-      className="section-pad section-stone"
+      className="section-pad section-purpose-dark"
       id="purpose"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -62,7 +62,7 @@ export default function Purpose() {
             <div className="galaxy-section-head" style={{ marginBottom: '10px' }}>
               <span className="galaxy-slash" aria-hidden="true">/</span>
               <h2 className="display-heading">
-                Making trusted hygiene a <span className="serif">daily</span> standard.
+                At Surya Labs: <span className="serif">daily</span> precision.
               </h2>
             </div>
             <p className="lead-copy" style={{ maxWidth: '620px' }}>

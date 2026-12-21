@@ -22,7 +22,7 @@ export default function Footer() {
             <ul>
               <li><Link to="/">Home</Link></li>
               <li><Link to="/about">About &amp; Surya Group</Link></li>
-              <li><Link to="/science">Science &amp; Quality</Link></li>
+              <li><Link to="/science">Quality &amp; R&amp;D</Link></li>
               <li><Link to="/contact">Partner With Us</Link></li>
               <li><Link to="/admin">Admin Portal</Link></li>
             </ul>

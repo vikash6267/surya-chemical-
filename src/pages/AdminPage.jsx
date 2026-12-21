@@ -12,6 +12,7 @@ export default function AdminPage() {
     services,
     gallery,
     addProduct,
+    addCategory,
     deleteProduct,
     resetCatalog,
     updateCategoryImage,
@@ -39,6 +40,12 @@ export default function AdminPage() {
     sno: '',
     name: '',
     brand: BRANDS[0].name,
+    image: '',
+  });
+  const [catForm, setCatForm] = useState({
+    id: '',
+    title: '',
+    image: '/assets/real-marble-shine.jpg',
   });
   const [prodSearch, setProdSearch] = useState('');
   const [prodCatFilter, setProdCatFilter] = useState('All');
@@ -92,9 +99,42 @@ export default function AdminPage() {
     e.preventDefault();
     if (!prodForm.sno.trim() || !prodForm.name.trim()) return;
     addProduct(prodForm.categoryId, prodForm);
-    setProdNotice(`Added "${prodForm.name.trim()}" (#${prodForm.sno.trim()}) to catalog.`);
-    setProdForm((prev) => ({ ...prev, sno: '', name: '' }));
+    setProdNotice(`Added "${prodForm.name.trim()}" (#${prodForm.sno.trim()}) with photo to catalog.`);
+    setProdForm((prev) => ({ ...prev, sno: '', name: '', image: '' }));
     setTimeout(() => setProdNotice(''), 3500);
+  };
+
+  const handleNewProdFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setProdForm((p) => ({ ...p, image: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleAddCategory = (e) => {
+    e.preventDefault();
+    if (!catForm.title.trim()) return;
+    addCategory(catForm);
+    setProdNotice(`Added new category "${catForm.title.trim()}".`);
+    setCatForm({ id: '', title: '', image: '/assets/real-marble-shine.jpg' });
+    setTimeout(() => setProdNotice(''), 3500);
+  };
+
+  const handleNewCatFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setCatForm((c) => ({ ...c, image: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveSettings = (e) => {
@@ -489,6 +529,48 @@ export default function AdminPage() {
                       required
                     />
                   </div>
+                  <div className="field full">
+                    <label htmlFor="prodPhotoUpload">Product Photo (Upload or Choose Preset)</label>
+                    <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+                      <select
+                        value={prodForm.image.startsWith('data:') ? 'custom' : prodForm.image}
+                        onChange={(e) => {
+                          if (e.target.value !== 'custom') {
+                            setProdForm((p) => ({ ...p, image: e.target.value }));
+                          }
+                        }}
+                        className="catalogue-select"
+                        style={{ maxWidth: '240px' }}
+                      >
+                        <option value="">Use Category Photo (Auto)</option>
+                        <option value="/assets/real-laundry-wash.jpg">Laundry Real Photo</option>
+                        <option value="/assets/real-marble-shine.jpg">Floor &amp; Marble Photo</option>
+                        <option value="/assets/real-toilet-care.jpg">Bathroom &amp; Toilet Photo</option>
+                        <option value="/assets/real-dishwash-kitchen.jpg">Dish &amp; Kitchen Photo</option>
+                        <option value="/assets/real-hand-wash.jpg">Hand Wash Photo</option>
+                        <option value="/assets/real-pool-water.jpg">Water &amp; Pool Photo</option>
+                        <option value="/assets/real-deep-phenyl.jpg">Deep Clean Phenyl Photo</option>
+                        {prodForm.image.startsWith('data:') && <option value="custom">Uploaded Custom Photo</option>}
+                      </select>
+                      <label className="admin-upload-btn" htmlFor="prodPhotoUpload">
+                        Upload Photo
+                        <input
+                          id="prodPhotoUpload"
+                          type="file"
+                          accept="image/*"
+                          hidden
+                          onChange={handleNewProdFileUpload}
+                        />
+                      </label>
+                      {prodForm.image && (
+                        <img
+                          src={prodForm.image}
+                          alt="Product preview"
+                          className="item-thumb"
+                        />
+                      )}
+                    </div>
+                  </div>
                   <div className="field full" style={{ marginBottom: 0 }}>
                     <button type="submit" className="pill-btn pill-btn-primary pill-btn-sm">
                       + Add Product to Catalog
@@ -496,6 +578,59 @@ export default function AdminPage() {
                   </div>
                 </form>
                 {prodNotice && <div className="status-banner">{prodNotice}</div>}
+              </div>
+
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <div>
+                    <h3>Add New Category ({categories.length} Active)</h3>
+                    <p>Create a new product category with a cover photo.</p>
+                  </div>
+                </div>
+                <form onSubmit={handleAddCategory} className="admin-add-grid">
+                  <div className="field">
+                    <label htmlFor="catId">Category No.</label>
+                    <input
+                      id="catId"
+                      type="text"
+                      placeholder={String(categories.length + 1).padStart(2, '0')}
+                      value={catForm.id}
+                      onChange={(e) => setCatForm((c) => ({ ...c, id: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="catTitle">Category Name *</label>
+                    <input
+                      id="catTitle"
+                      type="text"
+                      placeholder="e.g. Hospital & Lab Care"
+                      value={catForm.title}
+                      onChange={(e) => setCatForm((c) => ({ ...c, title: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field full">
+                    <label htmlFor="catCoverUpload">Category Photo</label>
+                    <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+                      <label className="admin-upload-btn" htmlFor="catCoverUpload">
+                        Upload Category Photo
+                        <input
+                          id="catCoverUpload"
+                          type="file"
+                          accept="image/*"
+                          hidden
+                          onChange={handleNewCatFileUpload}
+                        />
+                      </label>
+                      {catForm.image && (
+                        <img src={catForm.image} alt="Category preview" className="item-thumb" />
+                      )}
+                      <button type="submit" className="pill-btn pill-btn-primary pill-btn-sm">
+                        + Add Category
+                      </button>
+                    </div>
+                  </div>
+                </form>
               </div>
 
               <div className="admin-panel-card">

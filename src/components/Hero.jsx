@@ -1,186 +1,151 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useStore } from '../context/StoreContext';
 
-const HERO_SLIDES = [
-  {
-    id: 'slide-1',
-    type: 'video',
-    src: '/assets/hero-lab-video.webm',
-    poster: '/assets/hero-lab.jpg',
-    tag: 'Govindpura Industrial Area, Bhopal 462023',
-    titleLead: 'Crafted by ',
-    titleAccent: 'science',
-    titleEnd: ', trusted in every home.',
-    sub: '85+ batch-verified hygiene, personal care, water treatment & institutional formulations. Surya Group (Est. 1986).',
-  },
-  {
-    id: 'slide-2',
-    type: 'image',
-    src: '/assets/lab-glassware.jpg',
-    tag: 'Analytical R&D — Precision Glassware',
-    titleLead: 'Engineered for ',
-    titleAccent: 'purity',
-    titleEnd: ' & consistency.',
-    sub: 'Calibrated bench trials, pH verification, and accelerated stability testing for every production batch.',
-  },
-  {
-    id: 'slide-3',
-    type: 'image',
-    src: '/assets/products-care.jpg',
-    tag: 'Home, Personal & Institutional Care',
-    titleLead: '7 specialized ',
-    titleAccent: 'brands',
-    titleEnd: ', 85+ formulations.',
-    sub: 'Surya Hygiene, Surya Luxury, H2O Chlore & Hygiene Professional — retail, hospitality & private-label ready.',
-  },
-  {
-    id: 'slide-4',
-    type: 'image',
-    src: '/assets/facility.jpg',
-    tag: 'Modern Manufacturing — Bhopal Hub',
-    titleLead: 'Scalable ',
-    titleAccent: 'quality',
-    titleEnd: ' in every batch.',
-    sub: 'Hygienic stainless-steel blending vessels and precision packaging lines in Bhopal.',
-  },
-];
-
-const MARQUEE_ITEMS = [
-  'Surya Hygiene',
-  'Surya Luxury',
-  'Surya Hygiene Professional',
-  'H2O Chlore',
-  'Surya Public Health',
-  'Surya Essentials',
-  '85+ Formulations • 14 Categories',
-  'Under Surya Group (Since 1986)',
-  'Govindpura Industrial Area, Bhopal',
-];
+const CATEGORY_PHOTOS = {
+  '01': '/assets/real-laundry-wash.jpg',
+  '02': '/assets/real-marble-shine.jpg',
+  '03': '/assets/real-toilet-care.jpg',
+  '04': '/assets/real-dishwash-kitchen.jpg',
+  '05': '/assets/real-hand-wash.jpg',
+  '06': '/assets/mosaic-home-luxury.jpg',
+  '07': '/assets/real-deep-phenyl.jpg',
+  '08': '/assets/real-pool-water.jpg',
+  '09': '/assets/rnd-quality.jpg',
+  '10': '/assets/lab-glassware.jpg',
+  '11': '/assets/cat-auto-care.jpg',
+  '12': '/assets/cat-chemicals-lab.jpg',
+  '13': '/assets/mosaic-water-purity.jpg',
+  '14': '/assets/products-care.jpg',
+};
 
 export default function Hero() {
+  const { categories } = useStore();
   const [active, setActive] = useState(0);
+  const videoRef = useRef(null);
+
+  const slides = useMemo(() => {
+    return categories.map((cat, idx) => {
+      const topNames = cat.items
+        .slice(0, 4)
+        .map((i) => i.name)
+        .join(' · ');
+      return {
+        id: cat.id,
+        badge: `Category ${cat.id} of ${categories.length} · ${cat.items.length} Formulations`,
+        title: cat.title,
+        sub: `${topNames}${cat.items.length > 4 ? ` & ${cat.items.length - 4} more batch-verified formulations.` : '.'}`,
+        caption: `${cat.id} — ${cat.title}`,
+        type: idx === 0 ? 'video' : 'image',
+        src: idx === 0 ? '/assets/hero-lab-video.webm' : CATEGORY_PHOTOS[cat.id] || cat.image,
+        poster: CATEGORY_PHOTOS[cat.id] || cat.image,
+      };
+    });
+  }, [categories]);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+    const vid = videoRef.current;
+    if (vid && active === 0) {
+      vid.playbackRate = 0.85;
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+  }, [active]);
 
-  const prevSlide = () => setActive((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  const nextSlide = () => setActive((prev) => (prev + 1) % HERO_SLIDES.length);
-  const current = HERO_SLIDES[active];
+  useEffect(() => {
+    if (slides.length === 0) return;
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % slides.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
+  const current = slides[active] || slides[0];
+  const prevSlide = () => setActive((prev) => (prev - 1 + slides.length) % slides.length);
+  const nextSlide = () => setActive((prev) => (prev + 1) % slides.length);
+
+  if (!current) return null;
 
   return (
-    <section className="hero-fullbleed">
-      {/* Horizontal Sliding Media Track (Video + Laboratory Photo Slides) */}
-      <div className="hero-fullbleed-bg">
-        <div
-          className="hero-slider-track"
-          style={{ transform: `translateX(-${active * 100}%)` }}
-        >
-          {HERO_SLIDES.map((slide) => (
-            <div className="hero-slide-item" key={slide.id}>
-              {slide.type === 'video' ? (
-                <video
-                  className="hero-slide-media"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster={slide.poster}
-                >
-                  <source src={slide.src} type="video/webm" />
-                </video>
-              ) : (
-                <img
-                  src={slide.src}
-                  alt={slide.tag}
-                  className="hero-slide-media"
+    <section className="radsann-split-hero">
+      <div className="container radsann-split-grid">
+        {/* Left 7 Columns: All 14 Categories Auto-Playing Editorial Showcase */}
+        <div className="radsann-split-left" key={current.id}>
+          <div className="radsann-gold-pill">
+            <span className="radsann-gold-dot" />
+            <span>{current.badge}</span>
+          </div>
+
+          <h1 className="radsann-split-h1">{current.title}</h1>
+
+          <p className="radsann-split-sub">{current.sub}</p>
+
+          <div className="radsann-split-actions">
+            <Link to="/solutions#catalogue" className="radsann-pill-ink">
+              <span>Explore All 85 Products</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/contact" className="radsann-pill-outline">
+              B2B Wholesale Quote
+            </Link>
+          </div>
+
+          <div className="radsann-split-controls">
+            <div className="radsann-hero-dots radsann-dots-14" role="tablist" aria-label="All 14 category slides">
+              {slides.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className={`radsann-dot radsann-dot-light${idx === active ? ' active' : ''}`}
+                  onClick={() => setActive(idx)}
+                  aria-label={`Category ${s.id}: ${s.title}`}
+                  title={`${s.id} — ${s.title}`}
                 />
-              )}
+              ))}
             </div>
-          ))}
-        </div>
-        <div className="hero-fullbleed-scrim" />
-      </div>
-
-      {/* Left / Right Slider Controls */}
-      <button
-        type="button"
-        className="hero-slider-arrow prev"
-        onClick={prevSlide}
-        aria-label="Previous slide"
-      >
-        ‹
-      </button>
-      <button
-        type="button"
-        className="hero-slider-arrow next"
-        onClick={nextSlide}
-        aria-label="Next slide"
-      >
-        ›
-      </button>
-
-      <div className="container hero-fullbleed-content">
-        <div className="hero-fullbleed-inner hero-slide-text-anim" key={current.id}>
-          <div className="hero-tag-row hero-tag-glass">
-            <span className="hero-pulse-dot" />
-            <span>{current.tag}</span>
-          </div>
-
-          <h1 className="hero-arch-title" style={{ color: '#ffffff' }}>
-            {current.titleLead}
-            <span className="serif" style={{ color: '#5eead4', WebkitTextFillColor: '#5eead4' }}>
-              {current.titleAccent}
-            </span>
-            {current.titleEnd}
-          </h1>
-
-          <p className="hero-arch-sub" style={{ color: 'rgba(255, 255, 255, 0.88)' }}>
-            {current.sub}
-          </p>
-
-          <div className="hero-corp-actions">
-            <Link to="/solutions" className="pill-btn pill-btn-primary">
-              Explore Our Products →
-            </Link>
-            <Link to="/contact" className="hero-ghost-dark-btn">
-              Request a Quote
-            </Link>
+            <div className="radsann-arrow-pair">
+              <button type="button" onClick={prevSlide} aria-label="Previous category">←</button>
+              <button type="button" onClick={nextSlide} aria-label="Next category">→</button>
+            </div>
           </div>
         </div>
 
-        <div className="hero-bottom-controls unilever-hero-bar">
-          <div className="unilever-hero-tabs" role="tablist" aria-label="Hero showcase topics">
-            {[
-              '01. Science & R&D',
-              '02. Analytical Purity',
-              '03. 7 Specialized Brands',
-              '04. Bhopal Manufacturing',
-            ].map((label, idx) => (
-              <button
-                key={label}
-                type="button"
-                className={`unilever-hero-tab${idx === active ? ' active' : ''}`}
-                onClick={() => setActive(idx)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        {/* Right 5 Columns: Auto-Sliding Framed Visual Showcase for All 14 Categories */}
+        <div className="radsann-split-right">
+          <div className="radsann-media-frame">
+            <div
+              className="radsann-media-track"
+              style={{ transform: `translateX(-${active * 100}%)` }}
+            >
+              {slides.map((slide) => (
+                <div className="radsann-media-slide" key={slide.id}>
+                  {slide.type === 'video' ? (
+                    <video
+                      ref={videoRef}
+                      className="botanical-hero-video-stable"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      poster={slide.poster}
+                      onCanPlay={() => {
+                        if (videoRef.current) videoRef.current.playbackRate = 0.85;
+                      }}
+                    >
+                      <source src={slide.src} type="video/webm" />
+                    </video>
+                  ) : (
+                    <img src={slide.src} alt={slide.title} className="radsann-media-img" />
+                  )}
+                </div>
+              ))}
+            </div>
 
-          <div className="hero-slide-dots" role="tablist" aria-label="Hero slides">
-            {HERO_SLIDES.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                className={`hero-dot-btn${idx === active ? ' active' : ''}`}
-                onClick={() => setActive(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
+            <div className="radsann-media-badge">
+              <span>{String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
+              <strong>{current.caption}</strong>
+            </div>
           </div>
         </div>
       </div>
