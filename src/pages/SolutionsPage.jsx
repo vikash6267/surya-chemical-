@@ -1,4 +1,5 @@
 import Solutions from '../components/Solutions';
+import BrandsStrip from '../components/BrandsStrip';
 import ProductCatalogue from '../components/ProductCatalogue';
 import { Link } from 'react-router-dom';
 
@@ -18,6 +19,7 @@ export default function SolutionsPage() {
         </div>
       </section>
       <Solutions />
+      <BrandsStrip />
       <ProductCatalogue />
       <section className="section-pad">
         <div className="container" style={{ textAlign: 'center', maxWidth: '720px' }}>

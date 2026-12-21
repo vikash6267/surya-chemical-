@@ -202,16 +202,24 @@ export default function AdminPage() {
 
   if (!authed) {
     return (
-      <section className="section-pad" style={{ minHeight: '86vh', display: 'flex', alignItems: 'center' }}>
-        <div className="container" style={{ maxWidth: '480px' }}>
+      <section className="section-pad" style={{ minHeight: '84vh', display: 'flex', alignItems: 'center' }}>
+        <div className="container" style={{ maxWidth: '500px' }}>
           <div className="admin-login-card reveal visible">
-            <span className="kicker">Surya Labs Console</span>
-            <h1 className="display-heading" style={{ fontSize: '2.1rem', marginBottom: '10px' }}>
-              Admin <span className="serif">Portal</span>
-            </h1>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', gap: '12px' }}>
+              <span className="corp-brand" style={{ pointerEvents: 'none' }}>
+                <img src="/assets/logo.png" alt="Surya Labs" />
+              </span>
+              <span className="kicker" style={{ marginBottom: 0 }}>Admin Console</span>
+            </div>
+            <div className="galaxy-section-head" style={{ marginBottom: '10px' }}>
+              <span className="galaxy-slash" aria-hidden="true">/</span>
+              <h1 className="display-heading" style={{ fontSize: '2.1rem' }}>
+                Admin <span className="serif">Portal</span>
+              </h1>
+            </div>
             <p className="lead-copy" style={{ fontSize: '0.95rem', marginBottom: '26px' }}>
-              Manage your 85-product catalog, review incoming client inquiries, and update Bhopal
-              office details.
+              Manage your 85+ product catalog, divisions &amp; services, lab gallery photos, and
+              incoming client inquiries.
             </p>
 
             <form onSubmit={handleLogin}>
@@ -263,32 +271,45 @@ export default function AdminPage() {
       <section className="page-banner" style={{ paddingBottom: '48px' }}>
         <div className="container admin-banner-row">
           <div>
-            <span className="kicker">Surya Labs Management</span>
+            <span className="kicker">Surya Labs Management Console</span>
             <h1 className="display-heading">
               Admin <span className="serif">Dashboard</span>
             </h1>
           </div>
-          <button type="button" onClick={handleLogout} className="pill-btn pill-btn-outline pill-btn-sm">
-            Lock / Logout
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <a href="/" className="hero-ghost-dark-btn">
+              View Live Site →
+            </a>
+            <button type="button" onClick={handleLogout} className="hero-ghost-dark-btn">
+              Lock / Logout
+            </button>
+          </div>
         </div>
       </section>
 
       <section className="section-pad" style={{ paddingTop: '48px' }}>
         <div className="container">
           {/* KPI Summary Cards */}
-          <div className="admin-kpi-grid">
+          <div className="admin-kpi-grid admin-kpi-6">
             <div className="pg-stat-box">
               <strong>{totalProducts}</strong>
               <span>Active Products</span>
             </div>
             <div className="pg-stat-box">
               <strong>{categories.length}</strong>
-              <span>Product Categories</span>
+              <span>Categories</span>
             </div>
             <div className="pg-stat-box">
               <strong>{BRANDS.length}</strong>
               <span>Surya Brands</span>
+            </div>
+            <div className="pg-stat-box">
+              <strong>{services.length}</strong>
+              <span>Services</span>
+            </div>
+            <div className="pg-stat-box">
+              <strong>{gallery.length}</strong>
+              <span>Gallery Photos</span>
             </div>
             <div className="pg-stat-box">
               <strong>{inquiries.length}</strong>
@@ -509,7 +530,7 @@ export default function AdminPage() {
                 <div className="admin-table-wrap">
                   {groupedAdminCategories.map((cat) => (
                     <div className="admin-category-box" key={cat.id}>
-                      <div style={{ background: 'linear-gradient(135deg, #0f241d 0%, #184436 100%)', color: '#ffffff', padding: '10px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                      <div style={{ background: 'linear-gradient(135deg, #0f252b 0%, #0f766e 100%)', color: '#ffffff', padding: '10px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                           {cat.image && (
                             <img

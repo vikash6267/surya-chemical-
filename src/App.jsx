@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
-import IntroLoader from './components/IntroLoader';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -44,11 +43,38 @@ function ScrollAndRevealHandler() {
   return null;
 }
 
+function ScrollProgressBar() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+      setProgress(ratio * 100);
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
+
+  return (
+    <div className="unilever-scroll-progress" aria-hidden="true">
+      <div className="unilever-scroll-progress-bar" style={{ width: `${progress}%` }} />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <StoreProvider>
       <BrowserRouter>
-        <IntroLoader />
+        <ScrollProgressBar />
         <ScrollAndRevealHandler />
         <Navbar />
         <main id="top" className="page-transition">

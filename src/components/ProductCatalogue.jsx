@@ -46,10 +46,12 @@ export default function ProductCatalogue() {
       <div className="container">
         <div className="catalogue-header reveal">
           <div>
-            <span className="kicker">Complete Product Directory</span>
-            <h2 className="display-heading">
-              Complete Product <span className="serif">Portfolio</span> across {CATEGORIES.length} categories.
-            </h2>
+            <div className="galaxy-section-head" style={{ marginBottom: '8px' }}>
+              <span className="galaxy-slash" aria-hidden="true">/</span>
+              <h2 className="display-heading">
+                Complete Product <span className="serif">Portfolio</span> across {CATEGORIES.length} categories.
+              </h2>
+            </div>
             <p className="lead-copy" style={{ marginTop: '12px' }}>
               Filter by any of our 7 Surya Labs brands, browse by category, or search by product name
               and serial number.
@@ -169,8 +171,8 @@ export default function ProductCatalogue() {
                       <div className="catalogue-row" key={item.sno}>
                         <span className="item-sno">{item.sno}</span>
                         <div className="item-main-wrap">
-                          {item.image && (
-                            <img src={item.image} alt={item.name} className="item-thumb" />
+                          {(item.image || cat.image) && (
+                            <img src={item.image || cat.image} alt={item.name} className="item-thumb" />
                           )}
                           <div className="item-main">
                             <span className="item-name">{item.name}</span>

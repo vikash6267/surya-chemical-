@@ -6,26 +6,36 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-top">
+        <div className="footer-top footer-unilever-grid">
           <div>
             <div className="footer-logo-box">
               <img src="/assets/logo.png" alt="Surya Labs" />
             </div>
-            <p style={{ maxWidth: '320px', fontSize: '0.92rem', lineHeight: '1.7' }}>
-              Science-backed hygiene, personal care, and specialty formulations manufactured with
-              precision at Govindpura Industrial Area, Bhopal.
+            <p style={{ maxWidth: '300px', fontSize: '0.9rem', lineHeight: '1.65', marginBottom: '14px' }}>
+              Batch-verified hygiene, personal care &amp; specialty chemical formulations — Bhopal.
             </p>
+            <span className="footer-heritage-badge">Surya Group • Est. 1986</span>
           </div>
 
           <div>
-            <h4>Pages</h4>
+            <h4>Our Company</h4>
             <ul>
               <li><Link to="/">Home</Link></li>
-              <li><Link to="/about">About &amp; Leadership</Link></li>
-              <li><Link to="/solutions">Our Solutions</Link></li>
-              <li><Link to="/science">Science &amp; R&amp;D</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
-              <li><Link to="/admin">Admin Panel</Link></li>
+              <li><Link to="/about">About &amp; Surya Group</Link></li>
+              <li><Link to="/science">Science &amp; Quality</Link></li>
+              <li><Link to="/contact">Partner With Us</Link></li>
+              <li><Link to="/admin">Admin Portal</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Brands &amp; Solutions</h4>
+            <ul>
+              <li><Link to="/solutions?brand=Surya%20Hygiene#catalogue">Surya Hygiene</Link></li>
+              <li><Link to="/solutions?brand=Surya%20Luxury#catalogue">Surya Luxury</Link></li>
+              <li><Link to="/solutions?brand=H2O%20Chlore#catalogue">H2O Chlore</Link></li>
+              <li><Link to="/solutions?brand=Surya%20Hygiene%20Professional#catalogue">Hygiene Professional</Link></li>
+              <li><Link to="/solutions#catalogue">All 85+ Formulations →</Link></li>
             </ul>
           </div>
 
@@ -53,8 +63,14 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Surya Labs. All rights reserved.</span>
-          <span>Govindpura Industrial Area, Bhopal 462023</span>
+          <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group. All rights reserved.</span>
+          <div className="footer-bottom-links">
+            <Link to="/science">Quality Standards</Link>
+            <span>•</span>
+            <Link to="/solutions">Product Portfolio</Link>
+            <span>•</span>
+            <span>Govindpura Industrial Area, Bhopal 462023</span>
+          </div>
         </div>
       </div>
     </footer>

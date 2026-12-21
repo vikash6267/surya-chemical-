@@ -10,11 +10,13 @@ export default function Leadership() {
     <section className="section-pad" id="leadership">
       <div className="container">
         <div className="reveal" style={{ maxWidth: '680px' }}>
-          <span className="kicker">Leadership</span>
-          <h2 className="display-heading">
-            Guided by <span className="serif">hands-on</span> stewardship.
-          </h2>
-          <p className="lead-copy" style={{ marginTop: '16px' }}>
+          <div className="galaxy-section-head" style={{ marginBottom: '8px' }}>
+            <span className="galaxy-slash" aria-hidden="true">/</span>
+            <h2 className="display-heading">
+              Guided by <span className="serif">hands-on</span> stewardship.
+            </h2>
+          </div>
+          <p className="lead-copy" style={{ marginTop: '12px' }}>
             Surya Labs combines experienced operational governance with dedicated commercial
             execution—giving our distributors and institutional partners direct accountability.
           </p>
@@ -29,11 +31,6 @@ export default function Leadership() {
                   <h3>{settings.leader1}</h3>
                 </div>
               </div>
-              <p style={{ marginTop: '22px' }}>
-                Guiding Surya Labs with experienced operational stewardship, manufacturing
-                standards at Govindpura Industrial Area, and long-term quality governance across
-                every product line.
-              </p>
             </div>
             <div className="leader-actions">
               <a href={phone1Href} className="pill-btn pill-btn-outline pill-btn-sm">
@@ -56,11 +53,6 @@ export default function Leadership() {
                   <h3>{settings.leader2}</h3>
                 </div>
               </div>
-              <p style={{ marginTop: '22px' }}>
-                Driving distributor partnerships, institutional bulk supply, private-label
-                inquiries, and market expansion for Surya Labs across regional and national
-                channels.
-              </p>
             </div>
             <div className="leader-actions">
               <a href={phone2Href} className="pill-btn pill-btn-primary pill-btn-sm">
