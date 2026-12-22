@@ -25,7 +25,9 @@ function ScrollAndRevealHandler() {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    const reveals = document.querySelectorAll('.reveal');
+    const reveals = document.querySelectorAll(
+      '.reveal, .saf-proj-card, .b2b-card, .saf-about-grid, .saf-b2b-stat, .home-inquiry-shell'
+    );
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -35,7 +37,7 @@ function ScrollAndRevealHandler() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
 
     reveals.forEach((el) => observer.observe(el));

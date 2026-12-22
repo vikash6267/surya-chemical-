@@ -66,12 +66,21 @@ export default function UnileverCallout() {
               ))}
             </div>
 
-            <div className="home-inquiry-meta">
-              <span>{settings.address}</span>
-              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginTop: '6px' }}>
-                <a href={`tel:${settings.phone1.replace(/\s+/g, '')}`}>{settings.phone1}</a>
-                <a href={`tel:${settings.phone2.replace(/\s+/g, '')}`}>{settings.phone2}</a>
-                <a href={`mailto:${settings.email}`}>{settings.email}</a>
+            <div className="saf-contact-highlight-box">
+              <div className="saf-contact-row">
+                <span className="saf-contact-label">Plant Address</span>
+                <strong>{settings.address}</strong>
+              </div>
+              <div className="saf-contact-chips">
+                <a href={`tel:${settings.phone1.replace(/\s+/g, '')}`} className="saf-contact-chip">
+                  <span>Call:</span> {settings.phone1}
+                </a>
+                <a href={`tel:${settings.phone2.replace(/\s+/g, '')}`} className="saf-contact-chip">
+                  <span>WhatsApp / Call:</span> {settings.phone2}
+                </a>
+                <a href={`mailto:${settings.email}`} className="saf-contact-chip saf-chip-gold">
+                  <span>Email:</span> {settings.email}
+                </a>
               </div>
             </div>
 

@@ -33,7 +33,7 @@ export default function Leadership() {
               </div>
             </div>
             <div className="leader-actions">
-              <a href={phone1Href} className="pill-btn pill-btn-outline pill-btn-sm">
+              <a href={phone1Href} className="pill-btn pill-btn-primary pill-btn-sm">
                 Call {settings.phone1}
               </a>
               <a

@@ -6,12 +6,12 @@ import { useStore } from '../context/StoreContext';
 const BRAND_MAP = Object.fromEntries(BRANDS.map((b) => [b.name, b]));
 
 const CATEGORY_REAL_PHOTO = {
-  '01': '/assets/real-laundry-wash.jpg',
-  '02': '/assets/real-marble-shine.jpg',
-  '03': '/assets/real-toilet-care.jpg',
+  '01': '/assets/indian-laundry-care.jpg',
+  '02': '/assets/indian-floor-care.jpg',
+  '03': '/assets/indian-bathroom-care.jpg',
   '04': '/assets/real-dishwash-kitchen.jpg',
   '05': '/assets/real-hand-wash.jpg',
-  '06': '/assets/mosaic-home-luxury.jpg',
+  '06': '/assets/indian-air-care.jpg',
   '07': '/assets/real-deep-phenyl.jpg',
   '08': '/assets/real-pool-water.jpg',
   '09': '/assets/rnd-quality.jpg',

@@ -1,151 +1,142 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 
-const CATEGORY_PHOTOS = {
-  '01': '/assets/real-laundry-wash.jpg',
-  '02': '/assets/real-marble-shine.jpg',
-  '03': '/assets/real-toilet-care.jpg',
-  '04': '/assets/real-dishwash-kitchen.jpg',
-  '05': '/assets/real-hand-wash.jpg',
-  '06': '/assets/mosaic-home-luxury.jpg',
-  '07': '/assets/real-deep-phenyl.jpg',
-  '08': '/assets/real-pool-water.jpg',
-  '09': '/assets/rnd-quality.jpg',
-  '10': '/assets/lab-glassware.jpg',
-  '11': '/assets/cat-auto-care.jpg',
-  '12': '/assets/cat-chemicals-lab.jpg',
-  '13': '/assets/mosaic-water-purity.jpg',
-  '14': '/assets/products-care.jpg',
-};
+const B2B_SLIDES = [
+  {
+    tag: 'SURYA LABS • GOVINDPURA, BHOPAL • EST. 1986',
+    line1: 'INDUSTRIAL-SCALE HYGIENE',
+    line2: '& SPECIALTY FORMULATIONS',
+    sub: '85+ batch-verified home care, institutional & chemical formulations for wholesale, hospitality & OEM partners.',
+    badge: 'ISO-Disciplined Plant • 5L–50L Bulk',
+    photo: '/assets/facility.jpg',
+    to: '/solutions#catalogue',
+  },
+  {
+    tag: 'INSTITUTIONAL CONCENTRATES • S1–S9',
+    line1: 'HIGH-DILUTION SYSTEMS',
+    line2: 'FOR HOSPITALS & HOSPITALITY',
+    sub: 'Consistent pH, viscosity & analytical batch verification for commercial facilities and pan-India distributors.',
+    badge: '5L / 25L / 50L Institutional Supply',
+    photo: '/assets/hero-lab.jpg',
+    to: '/solutions?brand=Surya%20Hygiene%20Professional#catalogue',
+  },
+  {
+    tag: 'ANALYTICAL R&D & CONTRACT MANUFACTURING',
+    line1: 'TURNKEY OEM &',
+    line2: 'PRIVATE-LABEL PARTNERSHIPS',
+    sub: 'Custom formulation matching, stability testing, flexible MOQs & compliant packaging backed by Surya Group.',
+    badge: 'Custom Formulation R&D Active',
+    photo: '/assets/rnd-quality.jpg',
+    to: '/contact',
+  },
+  {
+    tag: 'H2O CHLORE & PUBLIC HEALTH SUPPLY',
+    line1: 'WATER TREATMENT &',
+    line2: 'MUNICIPAL SANITATION',
+    sub: 'Bulk Sodium Hypochlorite, TCCA, PAC & vector-control solutions engineered for institutional reliability.',
+    badge: 'Pan-India Bulk Dispatch',
+    photo: '/assets/real-pool-water.jpg',
+    to: '/solutions?brand=H2O%20Chlore#catalogue',
+  },
+];
 
 export default function Hero() {
   const { categories } = useStore();
   const [active, setActive] = useState(0);
-  const videoRef = useRef(null);
 
-  const slides = useMemo(() => {
-    return categories.map((cat, idx) => {
-      const topNames = cat.items
-        .slice(0, 4)
-        .map((i) => i.name)
-        .join(' · ');
-      return {
-        id: cat.id,
-        badge: `Category ${cat.id} of ${categories.length} · ${cat.items.length} Formulations`,
-        title: cat.title,
-        sub: `${topNames}${cat.items.length > 4 ? ` & ${cat.items.length - 4} more batch-verified formulations.` : '.'}`,
-        caption: `${cat.id} — ${cat.title}`,
-        type: idx === 0 ? 'video' : 'image',
-        src: idx === 0 ? '/assets/hero-lab-video.webm' : CATEGORY_PHOTOS[cat.id] || cat.image,
-        poster: CATEGORY_PHOTOS[cat.id] || cat.image,
-      };
-    });
-  }, [categories]);
+  const totalProducts = useMemo(
+    () => categories.reduce((sum, c) => sum + c.items.length, 0),
+    [categories]
+  );
 
   useEffect(() => {
-    const vid = videoRef.current;
-    if (vid && active === 0) {
-      vid.playbackRate = 0.85;
-      const p = vid.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
-    }
-  }, [active]);
-
-  useEffect(() => {
-    if (slides.length === 0) return;
     const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % slides.length);
-    }, 3200);
+      setActive((prev) => (prev + 1) % B2B_SLIDES.length);
+    }, 4500);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, []);
 
-  const current = slides[active] || slides[0];
-  const prevSlide = () => setActive((prev) => (prev - 1 + slides.length) % slides.length);
-  const nextSlide = () => setActive((prev) => (prev + 1) % slides.length);
-
-  if (!current) return null;
+  const current = B2B_SLIDES[active];
+  const prevSlide = () => setActive((prev) => (prev - 1 + B2B_SLIDES.length) % B2B_SLIDES.length);
+  const nextSlide = () => setActive((prev) => (prev + 1) % B2B_SLIDES.length);
 
   return (
-    <section className="radsann-split-hero">
-      <div className="container radsann-split-grid">
-        {/* Left 7 Columns: All 14 Categories Auto-Playing Editorial Showcase */}
-        <div className="radsann-split-left" key={current.id}>
-          <div className="radsann-gold-pill">
-            <span className="radsann-gold-dot" />
-            <span>{current.badge}</span>
-          </div>
+    <section className="saf-b2b-hero">
+      {/* Full-Bleed Bright Architectural Stage (Safricode Style) */}
+      <div className="saf-b2b-stage saf-ed-stage">
+        {B2B_SLIDES.map((s, idx) => (
+          <img
+            key={s.line1}
+            src={s.photo}
+            alt={`${s.line1} ${s.line2}`}
+            className={`saf-b2b-bg-img${idx === active ? ' active' : ''}`}
+          />
+        ))}
+        <div className="saf-ed-scrim" />
 
-          <h1 className="radsann-split-h1">{current.title}</h1>
+        {/* Top-Right Safricode Green-Dot Status Pill */}
+        <div className="container saf-ed-top-bar">
+          <span className="saf-status-pill saf-ed-pill">
+            <span className="saf-status-dot" />
+            {current.badge}
+          </span>
+        </div>
 
-          <p className="radsann-split-sub">{current.sub}</p>
+        {/* Bottom Architectural Overlay: Bronze Tag + Crisp White Title Blocks */}
+        <div className="container saf-ed-bottom-wrap">
+          <div className="saf-ed-hero-stack" key={`ed-${active}`}>
+            <span className="saf-proj-loc-tag">{current.tag}</span>
 
-          <div className="radsann-split-actions">
-            <Link to="/solutions#catalogue" className="radsann-pill-ink">
-              <span>Explore All 85 Products</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link to="/contact" className="radsann-pill-outline">
-              B2B Wholesale Quote
-            </Link>
-          </div>
-
-          <div className="radsann-split-controls">
-            <div className="radsann-hero-dots radsann-dots-14" role="tablist" aria-label="All 14 category slides">
-              {slides.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`radsann-dot radsann-dot-light${idx === active ? ' active' : ''}`}
-                  onClick={() => setActive(idx)}
-                  aria-label={`Category ${s.id}: ${s.title}`}
-                  title={`${s.id} — ${s.title}`}
-                />
-              ))}
+            <div className="saf-ed-title-box">
+              <h1>{current.line1}</h1>
             </div>
-            <div className="radsann-arrow-pair">
-              <button type="button" onClick={prevSlide} aria-label="Previous category">←</button>
-              <button type="button" onClick={nextSlide} aria-label="Next category">→</button>
+            <div className="saf-ed-title-box saf-ed-title-box-2">
+              <h2>{current.line2}</h2>
+            </div>
+
+            <span className="saf-ed-rule" />
+
+            <p className="saf-ed-sub">{current.sub}</p>
+
+            <div className="saf-hero-actions">
+              <Link to={current.to} className="saf-btn-bronze">
+                EXPLORE {totalProducts}+ FORMULATIONS →
+              </Link>
+              <Link to="/contact" className="saf-ed-white-btn">
+                REQUEST BULK QUOTE
+              </Link>
+            </div>
+          </div>
+
+          <div className="saf-b2b-slide-nav">
+            <span className="saf-b2b-counter">0{active + 1} / 0{B2B_SLIDES.length}</span>
+            <div className="saf-b2b-arrows">
+              <button type="button" onClick={prevSlide} aria-label="Previous slide">←</button>
+              <button type="button" onClick={nextSlide} aria-label="Next slide">→</button>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Right 5 Columns: Auto-Sliding Framed Visual Showcase for All 14 Categories */}
-        <div className="radsann-split-right">
-          <div className="radsann-media-frame">
-            <div
-              className="radsann-media-track"
-              style={{ transform: `translateX(-${active * 100}%)` }}
-            >
-              {slides.map((slide) => (
-                <div className="radsann-media-slide" key={slide.id}>
-                  {slide.type === 'video' ? (
-                    <video
-                      ref={videoRef}
-                      className="botanical-hero-video-stable"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="auto"
-                      poster={slide.poster}
-                      onCanPlay={() => {
-                        if (videoRef.current) videoRef.current.playbackRate = 0.85;
-                      }}
-                    >
-                      <source src={slide.src} type="video/webm" />
-                    </video>
-                  ) : (
-                    <img src={slide.src} alt={slide.title} className="radsann-media-img" />
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="radsann-media-badge">
-              <span>{String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
-              <strong>{current.caption}</strong>
-            </div>
+      {/* Crisp Light Ivory Enterprise Trust Strip */}
+      <div className="saf-b2b-trust-strip">
+        <div className="container saf-b2b-trust-grid">
+          <div className="saf-b2b-stat">
+            <strong>1986</strong>
+            <span>Surya Group Heritage</span>
+          </div>
+          <div className="saf-b2b-stat">
+            <strong>{totalProducts}+</strong>
+            <span>Batch-Verified Formulations</span>
+          </div>
+          <div className="saf-b2b-stat">
+            <strong>5L – 50L</strong>
+            <span>Bulk &amp; OEM Packaging</span>
+          </div>
+          <div className="saf-b2b-stat">
+            <strong>14 Divisions</strong>
+            <span>7 Specialized Brands</span>
           </div>
         </div>
       </div>

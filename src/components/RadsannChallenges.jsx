@@ -1,64 +1,83 @@
 import { Link } from 'react-router-dom';
 
-const CHALLENGES = [
+const SOLUTIONS_CARDS = [
   {
-    code: '01',
-    title: 'Bathroom & Toilet Care',
-    desc: 'Heavy-duty toilet cleaners, descalers & drain openers.',
-    image: '/assets/real-toilet-care.jpg',
+    tag: 'DIVISION 02',
+    title: 'FLOOR CARE SOLUTIONS',
+    image: '/assets/indian-floor-care.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
-    code: '02',
-    title: 'Marble & Floor Shine',
-    desc: 'pH-balanced marble, granite, tile & floor cleaners.',
-    image: '/assets/real-marble-shine.jpg',
+    tag: 'DIVISION 05',
+    title: 'HAND HYGIENE SOLUTIONS',
+    image: '/assets/real-hand-wash.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
-    code: '03',
-    title: 'Disinfectant Phenyl',
-    desc: 'Concentrated pine, cresolic, carbolic & phenyl compounds.',
-    image: '/assets/real-deep-phenyl.jpg',
+    tag: 'DIVISION 03',
+    title: 'BATHROOM CARE SOLUTIONS',
+    image: '/assets/indian-bathroom-care.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
-    code: '04',
-    title: 'Dish & Kitchen Care',
-    desc: 'High-foam dish wash gel, veggie wash & oven cleaners.',
+    tag: 'DIVISION 04',
+    title: 'KITCHEN CLEANING SOLUTIONS',
     image: '/assets/real-dishwash-kitchen.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
-    code: '05',
-    title: 'Laundry & Fabric Care',
-    desc: 'Detergent powders, Cleaner Matic & stain removers.',
-    image: '/assets/real-laundry-wash.jpg',
+    tag: 'DIVISION 06',
+    title: 'AIR CARE SOLUTIONS',
+    image: '/assets/indian-air-care.jpg',
+    to: '/solutions?brand=Surya%20Luxury#catalogue',
+  },
+  {
+    tag: 'DIVISION 01',
+    title: 'LAUNDRY CARE SOLUTIONS',
+    image: '/assets/indian-laundry-care.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
+  },
+  {
+    tag: 'DIVISION 08',
+    title: 'WATER & POOL SOLUTIONS',
+    image: '/assets/real-pool-water.jpg',
+    to: '/solutions?brand=H2O%20Chlore#catalogue',
   },
 ];
 
 export default function RadsannChallenges() {
   return (
-    <section className="section-pad radsann-challenges-section" id="challenges">
+    <section className="saf-sol-section wishbon-carousel-section" id="challenges">
       <div className="container">
-        <div className="radsann-head-center">
-          <span className="kicker">Surya Hygiene Solutions</span>
-          <h2 className="radsann-serif-h2">
-            Formulations built for every cleaning need.
-          </h2>
+        <div className="saf-proj-header" style={{ marginBottom: '36px' }}>
+          <div className="saf-proj-kicker-col">
+            <span className="saf-dot-kicker">• TARGETED DIVISIONS</span>
+          </div>
+          <div className="saf-proj-title-col" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
+            <div>
+              <h2 className="saf-cond-heading">
+                <span className="saf-gold">CORE</span> SOLUTIONS
+              </h2>
+            </div>
+            <Link to="/solutions#catalogue" className="saf-tab-link">
+              Explore all 85+ products →
+            </Link>
+          </div>
         </div>
+      </div>
 
-        <div className="radsann-challenge-grid">
-          {CHALLENGES.map((item) => (
-            <Link key={item.title} to={item.to} className="radsann-challenge-card">
-              <div className="radsann-challenge-thumb">
-                <img src={item.image} alt={item.title} />
-                <span>{item.code}</span>
+      <div className="wishbon-marquee-outer" aria-label="Hygiene Solutions Showcase">
+        <div className="wishbon-marquee-track">
+          {[...SOLUTIONS_CARDS, ...SOLUTIONS_CARDS].map((card, idx) => (
+            <Link key={`${card.title}-${idx}`} to={card.to} className="saf-sol-card">
+              <img src={card.image} alt={card.title} />
+              <div className="saf-sol-scrim" />
+              <div className="saf-sol-label">
+                <span className="saf-proj-loc-tag">{card.tag}</span>
+                <div className="saf-proj-name-box">
+                  <h3>{card.title}</h3>
+                </div>
               </div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-              <span className="wishbon-cat-link">Explore →</span>
             </Link>
           ))}
         </div>

@@ -53,11 +53,29 @@ export default function Footer() {
 
           <div>
             <h4>Contact Details</h4>
-            <ul>
-              <li>{settings.address}</li>
-              <li><a href={`tel:${settings.phone1.replace(/\s+/g, '')}`}>{settings.phone1}</a></li>
-              <li><a href={`tel:${settings.phone2.replace(/\s+/g, '')}`}>{settings.phone2}</a></li>
-              <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+            <ul className="footer-contact-list">
+              <li>
+                <span className="footer-meta-label">Address:</span>{' '}
+                <span>{settings.address}</span>
+              </li>
+              <li>
+                <span className="footer-meta-label">Phone:</span>{' '}
+                <a href={`tel:${settings.phone1.replace(/\s+/g, '')}`} className="footer-highlight-link">
+                  {settings.phone1}
+                </a>
+              </li>
+              <li>
+                <span className="footer-meta-label">WhatsApp / Call:</span>{' '}
+                <a href={`tel:${settings.phone2.replace(/\s+/g, '')}`} className="footer-highlight-link">
+                  {settings.phone2}
+                </a>
+              </li>
+              <li>
+                <span className="footer-meta-label">Email:</span>{' '}
+                <a href={`mailto:${settings.email}`} className="footer-highlight-link">
+                  {settings.email}
+                </a>
+              </li>
             </ul>
           </div>
         </div>
