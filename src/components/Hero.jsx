@@ -4,38 +4,34 @@ import { useStore } from '../context/StoreContext';
 
 const B2B_SLIDES = [
   {
-    tag: 'SURYA LABS • GOVINDPURA, BHOPAL • EST. 1986',
-    line1: 'INDUSTRIAL-SCALE HYGIENE',
-    line2: '& SPECIALTY FORMULATIONS',
-    sub: '85+ batch-verified home care, institutional & chemical formulations for wholesale, hospitality & OEM partners.',
-    badge: 'ISO-Disciplined Plant • 5L–50L Bulk',
+    kicker: 'SURYA LABS • GOVINDPURA, BHOPAL',
+    title: 'SURYA HYGIENE: FORMULATION EXCELLENCE FOR EVERY SURFACE',
+    subkicker: 'AN ISO-DISCIPLINED MANUFACTURING PLANT SINCE 1986',
+    desc: '85+ batch-verified home care, institutional, and specialty chemical formulations crafted for wholesale distributors and OEM partners.',
     photo: '/assets/facility.jpg',
     to: '/solutions#catalogue',
   },
   {
-    tag: 'INSTITUTIONAL CONCENTRATES • S1–S9',
-    line1: 'HIGH-DILUTION SYSTEMS',
-    line2: 'FOR HOSPITALS & HOSPITALITY',
-    sub: 'Consistent pH, viscosity & analytical batch verification for commercial facilities and pan-India distributors.',
-    badge: '5L / 25L / 50L Institutional Supply',
+    kicker: 'INSTITUTIONAL CONCENTRATES • S1–S9',
+    title: 'HIGH-DILUTION SYSTEMS FOR HOSPITALS & HOSPITALITY',
+    subkicker: 'CONSISTENT PH, VISCOSITY & ANALYTICAL QUALITY CONTROL',
+    desc: 'Commercial 5L, 25L, and 50L concentrated hygiene solutions engineered for hotels, healthcare facilities, and corporate campuses.',
     photo: '/assets/hero-lab.jpg',
     to: '/solutions?brand=Surya%20Hygiene%20Professional#catalogue',
   },
   {
-    tag: 'ANALYTICAL R&D & CONTRACT MANUFACTURING',
-    line1: 'TURNKEY OEM &',
-    line2: 'PRIVATE-LABEL PARTNERSHIPS',
-    sub: 'Custom formulation matching, stability testing, flexible MOQs & compliant packaging backed by Surya Group.',
-    badge: 'Custom Formulation R&D Active',
+    kicker: 'ANALYTICAL R&D • CONTRACT MANUFACTURING',
+    title: 'TURNKEY OEM & PRIVATE-LABEL PARTNERSHIPS',
+    subkicker: 'CUSTOM FORMULATION MATCHING & STABILITY VERIFICATION',
+    desc: 'Flexible MOQs, custom fragrance profiles, and compliant bulk packaging backed by our Bhopal R&D laboratory.',
     photo: '/assets/rnd-quality.jpg',
     to: '/contact',
   },
   {
-    tag: 'H2O CHLORE & PUBLIC HEALTH SUPPLY',
-    line1: 'WATER TREATMENT &',
-    line2: 'MUNICIPAL SANITATION',
-    sub: 'Bulk Sodium Hypochlorite, TCCA, PAC & vector-control solutions engineered for institutional reliability.',
-    badge: 'Pan-India Bulk Dispatch',
+    kicker: 'WATER TREATMENT • H2O CHLORE',
+    title: 'WATER SANITATION & MUNICIPAL CHEMICAL SUPPLY',
+    subkicker: 'BULK SODIUM HYPOCHLORITE, TCCA, PAC & VECTOR CONTROL',
+    desc: 'Reliable pan-India dispatch for swimming pools, water treatment plants, and public health sanitation.',
     photo: '/assets/real-pool-water.jpg',
     to: '/solutions?brand=H2O%20Chlore#catalogue',
   },
@@ -53,7 +49,7 @@ export default function Hero() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % B2B_SLIDES.length);
-    }, 4500);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
@@ -62,56 +58,47 @@ export default function Hero() {
   const nextSlide = () => setActive((prev) => (prev + 1) % B2B_SLIDES.length);
 
   return (
-    <section className="saf-b2b-hero">
-      {/* Full-Bleed Bright Architectural Stage (Safricode Style) */}
-      <div className="saf-b2b-stage saf-ed-stage">
+    <section className="saf-vid-hero">
+      {/* Full-Bleed Edge-to-Edge Sliding Photo Stage */}
+      <div className="saf-vid-stage">
         {B2B_SLIDES.map((s, idx) => (
           <img
-            key={s.line1}
+            key={s.title}
             src={s.photo}
-            alt={`${s.line1} ${s.line2}`}
-            className={`saf-b2b-bg-img${idx === active ? ' active' : ''}`}
+            alt={s.title}
+            className={`saf-vid-bg${idx === active ? ' active' : ''}`}
           />
         ))}
-        <div className="saf-ed-scrim" />
+        <div className="saf-vid-scrim" />
 
-        {/* Top-Right Safricode Green-Dot Status Pill */}
-        <div className="container saf-ed-top-bar">
-          <span className="saf-status-pill saf-ed-pill">
-            <span className="saf-status-dot" />
-            {current.badge}
-          </span>
-        </div>
+        {/* Direct Clean Editorial Typography (No Box) */}
+        <div className="container saf-vid-inner">
+          <div className="saf-vid-copy" key={`vid-${active}`}>
+            <span className="saf-vid-kicker">
+              <i /> {current.kicker}
+            </span>
+            <h1 className="saf-vid-h1">{current.title}</h1>
+            <p className="saf-vid-subkicker">{current.subkicker}</p>
+            <p className="saf-vid-desc">{current.desc}</p>
 
-        {/* Bottom Architectural Overlay: Bronze Tag + Crisp White Title Blocks */}
-        <div className="container saf-ed-bottom-wrap">
-          <div className="saf-ed-hero-stack" key={`ed-${active}`}>
-            <span className="saf-proj-loc-tag">{current.tag}</span>
-
-            <div className="saf-ed-title-box">
-              <h1>{current.line1}</h1>
-            </div>
-            <div className="saf-ed-title-box saf-ed-title-box-2">
-              <h2>{current.line2}</h2>
-            </div>
-
-            <span className="saf-ed-rule" />
-
-            <p className="saf-ed-sub">{current.sub}</p>
-
-            <div className="saf-hero-actions">
-              <Link to={current.to} className="saf-btn-bronze">
-                EXPLORE {totalProducts}+ FORMULATIONS →
-              </Link>
-              <Link to="/contact" className="saf-ed-white-btn">
-                REQUEST BULK QUOTE
+            <div className="saf-vid-actions">
+              <Link to={current.to} className="saf-vid-explore-btn">
+                Explore {totalProducts}+ Formulations
               </Link>
             </div>
           </div>
 
-          <div className="saf-b2b-slide-nav">
-            <span className="saf-b2b-counter">0{active + 1} / 0{B2B_SLIDES.length}</span>
-            <div className="saf-b2b-arrows">
+          {/* Bottom Bar: 01 ─── 04 Progress Line + Circular Arrows */}
+          <div className="saf-vid-bottom">
+            <div className="saf-vid-progress-wrap">
+              <span>0{active + 1}</span>
+              <div className="saf-vid-progress-track">
+                <div className="saf-vid-progress-fill" key={`bar-${active}`} />
+              </div>
+              <span>0{B2B_SLIDES.length}</span>
+            </div>
+
+            <div className="saf-vid-arrows">
               <button type="button" onClick={prevSlide} aria-label="Previous slide">←</button>
               <button type="button" onClick={nextSlide} aria-label="Next slide">→</button>
             </div>
@@ -135,7 +122,7 @@ export default function Hero() {
             <span>Bulk &amp; OEM Packaging</span>
           </div>
           <div className="saf-b2b-stat">
-            <strong>14 Divisions</strong>
+            <strong>14 Categories</strong>
             <span>7 Specialized Brands</span>
           </div>
         </div>

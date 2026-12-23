@@ -4,37 +4,35 @@ import { useStore } from '../context/StoreContext';
 export default function Footer() {
   const { settings } = useStore();
   return (
-    <footer className="footer">
+    <footer className="footer saf-min-footer">
       <div className="container">
         <div className="footer-top footer-unilever-grid">
           <div>
-            <div className="footer-logo-box">
+            <Link to="/" className="saf-footer-logo">
               <img src="/assets/logo.png" alt="Surya Labs" />
-            </div>
-            <p style={{ maxWidth: '300px', fontSize: '0.9rem', lineHeight: '1.65', marginBottom: '14px' }}>
-              Batch-verified hygiene, personal care &amp; specialty chemical formulations — Bhopal.
+            </Link>
+            <p className="saf-footer-tagline">
+              Batch-verified hygiene &amp; specialty chemical manufacturing — Bhopal (Est. 1986).
             </p>
-            <span className="footer-heritage-badge">Surya Group • Est. 1986</span>
           </div>
 
           <div>
-            <h4>Our Company</h4>
+            <h4>Company</h4>
             <ul>
               <li><Link to="/">Home</Link></li>
-              <li><Link to="/about">About &amp; Surya Group</Link></li>
+              <li><Link to="/about">About</Link></li>
               <li><Link to="/science">Quality &amp; R&amp;D</Link></li>
-              <li><Link to="/contact">Partner With Us</Link></li>
-              <li><Link to="/admin">Admin Portal</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/admin">Admin</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4>Brands &amp; Solutions</h4>
+            <h4>Solutions</h4>
             <ul>
               <li><Link to="/solutions?brand=Surya%20Hygiene#catalogue">Surya Hygiene</Link></li>
               <li><Link to="/solutions?brand=Surya%20Luxury#catalogue">Surya Luxury</Link></li>
               <li><Link to="/solutions?brand=H2O%20Chlore#catalogue">H2O Chlore</Link></li>
-              <li><Link to="/solutions?brand=Surya%20Hygiene%20Professional#catalogue">Hygiene Professional</Link></li>
               <li><Link to="/solutions#catalogue">All 85+ Formulations →</Link></li>
             </ul>
           </div>
@@ -42,37 +40,23 @@ export default function Footer() {
           <div>
             <h4>Leadership</h4>
             <ul>
-              <li>
-                <strong>{settings.leader1}</strong>
-              </li>
-              <li>
-                <strong>{settings.leader2}</strong>
-              </li>
+              <li><strong>{settings.leader1}</strong></li>
+              <li><strong>{settings.leader2}</strong></li>
             </ul>
           </div>
 
           <div>
-            <h4>Contact Details</h4>
-            <ul className="footer-contact-list">
+            <h4>Contact</h4>
+            <ul className="saf-footer-contact">
+              <li>{settings.address}</li>
               <li>
-                <span className="footer-meta-label">Address:</span>{' '}
-                <span>{settings.address}</span>
+                <a href={`tel:${settings.phone1.replace(/\s+/g, '')}`}>{settings.phone1}</a>
               </li>
               <li>
-                <span className="footer-meta-label">Phone:</span>{' '}
-                <a href={`tel:${settings.phone1.replace(/\s+/g, '')}`} className="footer-highlight-link">
-                  {settings.phone1}
-                </a>
+                <a href={`tel:${settings.phone2.replace(/\s+/g, '')}`}>{settings.phone2}</a>
               </li>
               <li>
-                <span className="footer-meta-label">WhatsApp / Call:</span>{' '}
-                <a href={`tel:${settings.phone2.replace(/\s+/g, '')}`} className="footer-highlight-link">
-                  {settings.phone2}
-                </a>
-              </li>
-              <li>
-                <span className="footer-meta-label">Email:</span>{' '}
-                <a href={`mailto:${settings.email}`} className="footer-highlight-link">
+                <a href={`mailto:${settings.email}`} className="saf-footer-mail">
                   {settings.email}
                 </a>
               </li>
@@ -81,13 +65,13 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group.</span>
           <div className="footer-bottom-links">
-            <Link to="/science">Quality Standards</Link>
+            <Link to="/solutions">Portfolio</Link>
             <span>•</span>
-            <Link to="/solutions">Product Portfolio</Link>
+            <Link to="/science">Quality</Link>
             <span>•</span>
-            <span>Govindpura Industrial Area, Bhopal 462023</span>
+            <span>Bhopal 462023</span>
           </div>
         </div>
       </div>

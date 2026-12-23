@@ -4632,3 +4632,1783 @@ body,
     margin-bottom: 16px;
   }
 }
+
+
+/* ==========================================================================
+   SLIDING SOLUTIONS CARDS — TRANSPARENT GLASS LOOK & ANIMATION
+   ========================================================================== */
+.saf-sol-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(16, 16, 16, 0.76) 0%,
+    rgba(16, 16, 16, 0.26) 44%,
+    transparent 76%
+  ) !important;
+}
+
+.saf-sol-label {
+  left: 16px !important;
+  right: 16px !important;
+  bottom: 20px !important;
+  max-width: none !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.saf-sol-tag-anim {
+  background: rgba(20, 20, 20, 0.32) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(227, 200, 164, 0.45);
+  color: #f3dec1 !important;
+  padding: 4px 10px !important;
+  margin-bottom: 6px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.saf-sol-title-anim {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: none !important;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.saf-sol-title-anim h3 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.saf-sol-arrow {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f3dec1;
+  transform: translateX(-4px);
+  opacity: 0.85;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.saf-sol-rule {
+  display: block;
+  width: 36px;
+  height: 2px;
+  background: #c5a47e;
+  margin-top: 8px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saf-sol-card:hover .saf-sol-label {
+  transform: translateY(-6px);
+}
+
+.saf-sol-card:hover .saf-sol-tag-anim {
+  background: rgba(197, 164, 126, 0.35) !important;
+  border-color: #e3c8a4;
+}
+
+.saf-sol-card:hover .saf-sol-title-anim {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.saf-sol-card:hover .saf-sol-arrow {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+.saf-sol-card:hover .saf-sol-rule {
+  width: 100%;
+}
+
+
+/* ==========================================================================
+   UNIFIED SITE-WIDE FROSTED-GLASS & GOLD-RULE ANIMATION SYSTEM
+   ========================================================================== */
+/* 1. Hero Frosted-Glass Title Blocks & Tag */
+.saf-ed-hero-stack .saf-proj-loc-tag {
+  background: rgba(20, 20, 20, 0.36) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(227, 200, 164, 0.5);
+  color: #f3dec1 !important;
+  margin-bottom: 6px;
+}
+
+.saf-ed-title-box {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16) !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.saf-ed-title-box h1,
+.saf-ed-title-box h2 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.saf-ed-hero-stack:hover .saf-ed-title-box {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(227, 200, 164, 0.65);
+}
+
+.saf-ed-rule {
+  width: 48px !important;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saf-ed-hero-stack:hover .saf-ed-rule {
+  width: 140px !important;
+}
+
+.saf-b2b-slide-nav {
+  background: rgba(20, 20, 20, 0.38) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-left: 3px solid #c5a47e !important;
+}
+
+.saf-b2b-counter {
+  color: #ffffff !important;
+}
+
+.saf-b2b-arrows button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.saf-b2b-arrows button:hover {
+  background: #c5a47e !important;
+  border-color: #c5a47e !important;
+}
+
+/* 2. Staggered Formulations Grid Cards — Frosted Glass Overlay */
+.saf-proj-media {
+  margin-left: 0 !important;
+}
+
+.saf-proj-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(16, 16, 16, 0.72) 0%,
+    rgba(16, 16, 16, 0.22) 45%,
+    transparent 78%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.saf-proj-overlay-label {
+  left: 20px !important;
+  right: 20px !important;
+  top: auto !important;
+  bottom: 22px !important;
+  max-width: none !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.saf-proj-overlay-label .saf-proj-loc-tag {
+  background: rgba(20, 20, 20, 0.36) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(227, 200, 164, 0.48);
+  color: #f3dec1 !important;
+  padding: 5px 12px !important;
+  margin-bottom: 6px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.saf-proj-overlay-label .saf-proj-name-box {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 10px 16px !important;
+  box-shadow: none !important;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.saf-proj-overlay-label .saf-proj-name-box h3 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.saf-proj-overlay-label .saf-proj-rule {
+  width: 40px;
+  height: 2px;
+  background: #c5a47e;
+  margin-top: 8px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saf-proj-card:hover .saf-proj-overlay-label {
+  transform: translateY(-6px) !important;
+}
+
+.saf-proj-card:hover .saf-proj-overlay-label .saf-proj-loc-tag {
+  background: rgba(197, 164, 126, 0.36) !important;
+  border-color: #e3c8a4;
+}
+
+.saf-proj-card:hover .saf-proj-overlay-label .saf-proj-name-box {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+.saf-proj-card:hover .saf-proj-overlay-label .saf-proj-rule {
+  width: 100% !important;
+}
+
+.saf-status-pill {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 3. About Facility Badge & B2B Cards Frosted Polish */
+.saf-about-year {
+  background: rgba(20, 20, 20, 0.42) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-left: 3px solid #c5a47e !important;
+  color: #ffffff !important;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saf-about-year span {
+  color: #f3dec1 !important;
+}
+
+.saf-about-frame:hover .saf-about-year {
+  transform: translateY(-4px);
+}
+
+.saf-btn-bronze,
+.saf-btn-dark-outline,
+.saf-ed-white-btn {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.saf-btn-bronze:hover,
+.saf-btn-dark-outline:hover,
+.saf-ed-white-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(197, 164, 126, 0.22);
+}
+
+
+/* ==========================================================================
+   PARTNER INQUIRY SECTION — CLEAN ARCHITECTURAL POLISH & CONTRAST FIX
+   ========================================================================== */
+.unilever-callout-section {
+  background: #ffffff !important;
+  padding: 84px 0 !important;
+}
+
+.home-inquiry-shell {
+  background: #ffffff !important;
+  border: 1px solid #e4ded3 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 22px 54px rgba(20, 20, 20, 0.06) !important;
+  overflow: hidden;
+}
+
+.home-inquiry-info {
+  background: #f6f3ec !important;
+  border-right: 1px solid #e6e0d5;
+  padding: 44px 40px !important;
+}
+
+.home-inquiry-form-card {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 44px 40px !important;
+  box-shadow: none !important;
+}
+
+.saf-contact-highlight-box {
+  border-radius: 0 !important;
+  padding: 20px !important;
+  border: 1px solid #e2dcd0 !important;
+}
+
+.saf-contact-chips {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px !important;
+  margin-top: 14px;
+}
+
+.saf-contact-chip {
+  border-radius: 0 !important;
+  padding: 10px 14px !important;
+  font-size: 0.84rem !important;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.saf-contact-chip:hover {
+  border-color: #c5a47e !important;
+  transform: translateY(-1px);
+}
+
+.saf-contact-chip span {
+  color: #7c756b !important;
+  font-weight: 600;
+}
+
+.saf-contact-chip.saf-chip-gold {
+  grid-column: 1 / -1;
+  background: #c5a47e !important;
+  color: #ffffff !important;
+  border-color: #c5a47e !important;
+  justify-content: center;
+}
+
+.saf-contact-chip.saf-chip-gold span {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.home-inquiry-form-card input,
+.home-inquiry-form-card select,
+.home-inquiry-form-card textarea {
+  border-radius: 0 !important;
+  border: 1px solid #ddd6ca !important;
+  background: #faf9f6 !important;
+  color: #1f1d1a !important;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.home-inquiry-form-card input:focus,
+.home-inquiry-form-card select:focus,
+.home-inquiry-form-card textarea:focus {
+  border-color: #c5a47e !important;
+  background: #ffffff !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.home-inquiry-form-card .hero-solid-btn,
+.home-inquiry-form-card button[type='submit'] {
+  border-radius: 0 !important;
+  background: #c5a47e !important;
+  color: #ffffff !important;
+  border: 1px solid #c5a47e !important;
+  box-shadow: none !important;
+}
+
+.home-inquiry-form-card .hero-solid-btn:hover,
+.home-inquiry-form-card button[type='submit']:hover {
+  background: #a6855e !important;
+  border-color: #a6855e !important;
+}
+
+.home-inquiry-form-card .hero-ghost-dark-btn,
+.home-inquiry-form-card a[href*='wa.me'] {
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  color: #1f1d1a !important;
+  border: 1px solid #d6cfc3 !important;
+}
+
+.home-inquiry-form-card a[href*='wa.me']:hover {
+  border-color: #1f1d1a !important;
+  background: #1f1d1a !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  .home-inquiry-info,
+  .home-inquiry-form-card {
+    padding: 28px 20px !important;
+  }
+
+  .home-inquiry-info {
+    border-right: none;
+    border-bottom: 1px solid #e6e0d5;
+  }
+
+  .saf-contact-chips {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* ==========================================================================
+   ULTRA-MINIMAL INQUIRY CONTACT LIST & EDITORIAL FOOTER
+   ========================================================================== */
+.saf-min-contact-list {
+  margin-top: 28px;
+  border-top: 1px solid #e2dcd0;
+}
+
+.saf-min-contact-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #e2dcd0;
+}
+
+.saf-min-contact-item > span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e7d56;
+  margin-bottom: 4px;
+}
+
+.saf-min-contact-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #2c2925;
+}
+
+.saf-min-contact-item a {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #1f1d1a;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(197, 164, 126, 0.6);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.saf-min-contact-item a:hover {
+  color: #9e7d56;
+  border-bottom-color: #9e7d56;
+}
+
+.saf-min-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.saf-min-links span {
+  color: #b5aea2;
+}
+
+/* Minimal Editorial Footer */
+.saf-min-footer {
+  background: #faf9f6 !important;
+  border-top: 1px solid #e4ded3 !important;
+  padding: 56px 0 28px !important;
+}
+
+.saf-footer-logo {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.saf-footer-logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.saf-footer-tagline {
+  max-width: 240px;
+  font-size: 0.86rem !important;
+  line-height: 1.6 !important;
+  color: #6b665f !important;
+  margin: 0;
+}
+
+.saf-min-footer h4 {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  color: #9e7d56 !important;
+  margin-bottom: 14px !important;
+}
+
+.saf-min-footer ul li {
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+}
+
+.saf-footer-contact li {
+  color: #4a4640 !important;
+  line-height: 1.55;
+}
+
+.saf-footer-mail {
+  color: #8b6c47 !important;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(197, 164, 126, 0.55);
+}
+
+
+/* ==========================================================================
+   OPEN ARCHITECTURAL INQUIRY SECTION (MATCHING SAFRICODE EDITORIAL GRID)
+   ========================================================================== */
+.saf-inq-section {
+  background: #faf9f6;
+  padding: 88px 0;
+  border-top: 1px solid #ece7de;
+}
+
+.saf-inq-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.saf-inq-form-wrap {
+  background: #ffffff;
+  border: 1px solid #e6e0d5;
+  padding: 36px 40px;
+}
+
+.saf-inq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.saf-inq-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.saf-inq-field label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e7d56;
+  margin-bottom: 4px;
+}
+
+.saf-inq-field input,
+.saf-inq-field select,
+.saf-inq-field textarea {
+  width: 100%;
+  padding: 10px 0;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.94rem;
+  color: #1f1d1a;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #d8d1c5;
+  border-radius: 0;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s ease;
+}
+
+.saf-inq-field input::placeholder,
+.saf-inq-field textarea::placeholder {
+  color: #9c958b;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.saf-inq-field input:focus,
+.saf-inq-field select:focus,
+.saf-inq-field textarea:focus {
+  border-bottom-color: #c5a47e;
+  background: transparent;
+}
+
+.saf-inq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+@media (max-width: 960px) {
+  .saf-inq-section {
+    padding: 56px 0;
+  }
+
+  .saf-inq-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .saf-inq-form-wrap {
+    padding: 24px 20px;
+  }
+
+  .saf-inq-row-2 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+
+/* ==========================================================================
+   MINIMAL CONTACT & SEND A MESSAGE SECTION (MATCHING USER SCREENSHOT)
+   ========================================================================== */
+.wish-inq-section {
+  background: #f5f3ee;
+  padding: 76px 0;
+  border-top: 1px solid #e6e1d7;
+}
+
+.wish-inq-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.wish-inq-left {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.wish-inq-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.wish-inq-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #ebe6db;
+  color: #8b6c47;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wish-inq-item h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #141414;
+}
+
+.wish-inq-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #544f47;
+  max-width: 280px;
+}
+
+.wish-inq-item a {
+  color: #544f47;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.wish-inq-item a:hover {
+  color: #8b6c47;
+}
+
+.wish-wa-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(34, 197, 94, 0.28);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.wish-wa-pill-btn:hover {
+  background: #16a34a;
+  transform: translateY(-2px);
+}
+
+.wish-inq-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 42px;
+  box-shadow: 0 22px 54px rgba(20, 20, 20, 0.06);
+}
+
+.wish-inq-card h2 {
+  margin: 0 0 26px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #141414;
+}
+
+.wish-inq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wish-inq-form input {
+  width: 100%;
+  padding: 11px 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #141414;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #e2ddd3;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.wish-inq-form input::placeholder,
+.wish-inq-form textarea::placeholder {
+  color: #8c877e;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.wish-inq-form input:focus {
+  border-bottom-color: #c5a47e;
+}
+
+.wish-inq-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #141414;
+  background: #f5f4ef;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.wish-inq-form textarea:focus {
+  border-color: #c5a47e;
+  background: #ffffff;
+}
+
+.wish-send-btn {
+  width: 100%;
+  padding: 15px 24px;
+  border-radius: 10px;
+  border: none;
+  background: #141414;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.wish-send-btn:hover {
+  background: #c5a47e;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 960px) {
+  .wish-inq-section {
+    padding: 52px 0;
+  }
+
+  .wish-inq-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .wish-inq-card {
+    padding: 28px 22px;
+  }
+}
+
+
+/* Straight, Even Row Alignment for Formulations Photos */
+.saf-proj-grid {
+  gap: 44px 36px !important;
+  align-items: stretch !important;
+}
+
+.saf-proj-card:nth-child(even) {
+  margin-top: 0 !important;
+}
+
+
+/* ==========================================================================
+   TRANSPARENT FROSTED-GLASS NAVBAR & ACTIVE LINK / ICON CONTRAST FIX
+   ========================================================================== */
+.corp-navbar,
+.botanical-navbar {
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.08) !important;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.corp-navbar.scrolled,
+.botanical-navbar.scrolled {
+  background: rgba(255, 255, 255, 0.84) !important;
+  box-shadow: 0 8px 28px rgba(20, 20, 20, 0.06) !important;
+}
+
+.corp-brand {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(20, 20, 20, 0.08) !important;
+  border-radius: 6px !important;
+  padding: 4px 10px !important;
+}
+
+.corp-nav-desktop a {
+  background: transparent !important;
+  color: #141414 !important;
+  border-radius: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  padding: 8px 4px !important;
+}
+
+.corp-nav-desktop a:hover {
+  color: #9e7d56 !important;
+}
+
+.corp-nav-desktop a.active {
+  background: transparent !important;
+  color: #141414 !important;
+  border-bottom: 2px solid #c5a47e !important;
+}
+
+.unilever-search-btn {
+  background: rgba(255, 255, 255, 0.65) !important;
+  color: #141414 !important;
+  border: 1px solid rgba(20, 20, 20, 0.16) !important;
+  border-radius: 0 !important;
+}
+
+.unilever-search-btn:hover {
+  border-color: #c5a47e !important;
+  color: #9e7d56 !important;
+}
+
+.botanical-nav-cta {
+  border-radius: 0 !important;
+  background: rgba(197, 164, 126, 0.92) !important;
+  color: #ffffff !important;
+  border: 1px solid #c5a47e !important;
+}
+
+.botanical-nav-cta:hover {
+  background: #141414 !important;
+  border-color: #141414 !important;
+  color: #ffffff !important;
+}
+
+
+/* ==========================================================================
+   FINAL HERO & NAVBAR REFINEMENTS
+   ========================================================================== */
+.corp-nav-desktop a,
+.corp-nav-desktop a.active {
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+.saf-ed-stage {
+  min-height: 640px !important;
+}
+
+.saf-ed-title-box {
+  background: rgba(20, 20, 20, 0.36) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  padding: 16px 26px !important;
+}
+
+.saf-ed-title-box h1 {
+  line-height: 1.12 !important;
+}
+
+.saf-ed-title-box .saf-gold {
+  color: #e3c8a4 !important;
+}
+
+.saf-ed-white-btn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+.saf-ed-white-btn:hover {
+  background: #ffffff !important;
+  color: #141414 !important;
+  border-color: #ffffff !important;
+}
+
+
+/* ==========================================================================
+   VISUAL MEDIA FOR B2B PARTNERSHIP CARDS
+   ========================================================================== */
+.saf-b2b-visual-card {
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.saf-b2b-card-media {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: #ece7de;
+}
+
+.saf-b2b-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saf-b2b-visual-card:hover .saf-b2b-card-media img {
+  transform: scale(1.05);
+}
+
+.saf-b2b-card-tag {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  padding: 5px 12px;
+  background: rgba(20, 20, 20, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(227, 200, 164, 0.5);
+  color: #f3dec1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.saf-b2b-card-body {
+  padding: 24px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.saf-b2b-card-body h3 {
+  margin: 0 0 8px;
+}
+
+.saf-b2b-card-body p {
+  margin: 0 0 18px;
+}
+
+
+/* ==========================================================================
+   SAFRICODE VIDEO REFERENCE: TRANSPARENT OVERLAY NAVBAR + CLEAN FULL-BLEED HERO
+   ========================================================================== */
+.corp-navbar,
+.botanical-navbar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  transition: background-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+
+.corp-navbar:not(.scrolled) .corp-nav-desktop a {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.corp-navbar:not(.scrolled) .corp-nav-desktop a:hover,
+.corp-navbar:not(.scrolled) .corp-nav-desktop a.active {
+  color: #ffffff !important;
+  border-bottom-color: #c5a47e !important;
+}
+
+.corp-navbar:not(.scrolled) .unilever-search-btn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+}
+
+.corp-navbar:not(.scrolled) .corp-mobile-toggle {
+  color: #ffffff !important;
+}
+
+.corp-navbar.scrolled,
+.botanical-navbar.scrolled {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.08) !important;
+  box-shadow: 0 8px 28px rgba(20, 20, 20, 0.06) !important;
+}
+
+.corp-navbar.scrolled .corp-nav-desktop a {
+  color: #141414 !important;
+}
+
+.corp-brand {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-radius: 6px !important;
+  padding: 4px 10px !important;
+}
+
+.botanical-nav-cta {
+  border-radius: 999px !important;
+  padding: 10px 20px !important;
+}
+
+/* Inner pages top padding for fixed navbar */
+.page-banner {
+  padding-top: 120px !important;
+}
+
+/* Full-Bleed Hero Stage (Directly Under Transparent Navbar) */
+.saf-vid-hero {
+  background: #faf9f6;
+}
+
+.saf-vid-stage {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #141618;
+  padding-top: 96px;
+}
+
+.saf-vid-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease, transform 6.5s ease;
+}
+
+.saf-vid-bg.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.saf-vid-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 14, 16, 0.72) 0%,
+    rgba(12, 14, 16, 0.42) 52%,
+    rgba(12, 14, 16, 0.14) 100%
+  );
+  z-index: 1;
+}
+
+.saf-vid-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-bottom: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.saf-vid-copy {
+  max-width: 720px;
+}
+
+.saf-vid-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 14px;
+  animation: safFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.saf-vid-kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c5a47e;
+  display: inline-block;
+}
+
+.saf-vid-h1 {
+  font-family: 'Oswald', 'Plus Jakarta Sans', sans-serif !important;
+  font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 14px;
+  animation: safFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.saf-vid-subkicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e3c8a4;
+  margin: 0 0 10px;
+  animation: safFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.saf-vid-desc {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 560px;
+  margin: 0 0 24px;
+  animation: safFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.saf-vid-actions {
+  animation: safFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+.saf-vid-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.saf-vid-explore-btn:hover {
+  background: #ffffff;
+  color: #141414;
+  transform: translateY(-2px);
+}
+
+/* Bottom Progress Line + Circular Arrows (From Video) */
+.saf-vid-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.saf-vid-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.saf-vid-progress-track {
+  width: 120px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  position: relative;
+}
+
+.saf-vid-progress-fill {
+  height: 100%;
+  background: #ffffff;
+  animation: safVidLine 5s linear forwards;
+}
+
+@keyframes safVidLine {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.saf-vid-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.saf-vid-arrows button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.saf-vid-arrows button:hover {
+  background: #ffffff;
+  color: #141414;
+  transform: scale(1.06);
+}
+
+@media (max-width: 960px) {
+  .saf-vid-stage {
+    min-height: 82vh;
+  }
+
+  .saf-vid-h1 {
+    font-size: 2rem;
+  }
+
+  .saf-vid-progress-track {
+    width: 72px;
+  }
+}
+
+
+/* ==========================================================================
+   MOBILE-FRIENDLY RESPONSIVE POLISH (<= 768PX & <= 480PX)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .corp-nav-inner {
+    min-height: 62px !important;
+  }
+
+  .corp-brand {
+    padding: 3px 8px !important;
+  }
+
+  .corp-brand img {
+    height: 30px !important;
+  }
+
+  .corp-nav-mobile {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(16px) !important;
+    padding: 16px 20px 24px !important;
+    border-top: 1px solid #e6e0d5 !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  .corp-nav-mobile a {
+    color: #141414 !important;
+    padding: 12px 4px !important;
+    font-size: 0.96rem !important;
+    border-bottom: 1px solid #f0ece4 !important;
+  }
+
+  /* Hero Mobile */
+  .saf-vid-stage {
+    min-height: 78vh !important;
+    padding-top: 84px !important;
+  }
+
+  .saf-vid-inner {
+    padding-bottom: 28px !important;
+    gap: 28px !important;
+  }
+
+  .saf-vid-kicker {
+    font-size: 0.66rem !important;
+    letter-spacing: 0.12em !important;
+    margin-bottom: 10px !important;
+  }
+
+  .saf-vid-h1 {
+    font-size: 1.75rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .saf-vid-subkicker {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  .saf-vid-desc {
+    font-size: 0.86rem !important;
+    margin-bottom: 18px !important;
+  }
+
+  .saf-vid-explore-btn {
+    padding: 12px 22px !important;
+    font-size: 0.84rem !important;
+  }
+
+  .saf-vid-arrows button {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  /* Enterprise Trust Strip Mobile */
+  .saf-b2b-trust-strip {
+    padding: 16px 0 !important;
+  }
+
+  .saf-b2b-stat strong {
+    font-size: 1.25rem !important;
+  }
+
+  .saf-b2b-stat span {
+    font-size: 0.68rem !important;
+  }
+
+  /* Solutions & Formulations Mobile */
+  .saf-sol-section,
+  .saf-proj-section,
+  .b2b-pillars-section,
+  .wish-inq-section {
+    padding: 48px 0 !important;
+  }
+
+  .saf-cond-heading {
+    font-size: 1.75rem !important;
+  }
+
+  .saf-sol-card {
+    flex: 0 0 240px !important;
+    height: 300px !important;
+  }
+
+  .saf-proj-overlay-label {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 14px !important;
+  }
+
+  .saf-proj-overlay-label .saf-proj-name-box {
+    padding: 8px 12px !important;
+  }
+
+  .saf-proj-overlay-label .saf-proj-name-box h3 {
+    font-size: 1.05rem !important;
+  }
+
+  /* B2B Visual Cards Mobile */
+  .saf-b2b-card-media {
+    height: 185px !important;
+  }
+
+  .saf-b2b-card-body {
+    padding: 18px 20px 22px !important;
+  }
+
+  /* Contact & Form Mobile (16px font prevents iOS zoom) */
+  .wish-inq-left {
+    gap: 20px !important;
+  }
+
+  .wish-inq-card {
+    padding: 24px 18px !important;
+    border-radius: 16px !important;
+  }
+
+  .wish-inq-form input,
+  .wish-inq-form textarea {
+    font-size: 16px !important;
+  }
+
+  .wish-wa-pill-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* ==========================================================================
+   INNER PAGES THEME UNIFICATION (REMOVE LEFTOVER TEAL / BLUE GRADIENTS)
+   ========================================================================== */
+.section-purpose-dark,
+.unilever-news-section,
+.brands-editorial-section,
+.lab-gallery-section {
+  background: #faf9f6 !important;
+  background-image: none !important;
+  color: #141414 !important;
+  border-top: 1px solid #ece7de;
+}
+
+.section-purpose-dark .display-heading,
+.section-purpose-dark h2,
+.section-purpose-dark h3 {
+  color: #141414 !important;
+}
+
+.section-purpose-dark .display-heading .serif,
+.galaxy-slash {
+  color: #c5a47e !important;
+  -webkit-text-fill-color: #c5a47e !important;
+}
+
+.section-purpose-dark .lead-copy {
+  color: #5c574f !important;
+}
+
+.galaxy-counter {
+  color: #141414 !important;
+}
+
+.gallery-nav-btn {
+  background: #ffffff !important;
+  color: #141414 !important;
+  border: 1px solid #d8d1c5 !important;
+}
+
+.gallery-nav-btn:hover {
+  background: #c5a47e !important;
+  color: #ffffff !important;
+  border-color: #c5a47e !important;
+}
+
+.unilever-pillar-btn,
+.editorial-pillar {
+  background: #ffffff !important;
+  border: 1px solid #e4ded3 !important;
+  color: #141414 !important;
+  border-radius: 0 !important;
+}
+
+.unilever-pillar-btn.active,
+.editorial-pillar.active,
+.unilever-pillar-btn:hover {
+  background: #ffffff !important;
+  border-color: #c5a47e !important;
+  box-shadow: 0 12px 28px rgba(197, 164, 126, 0.14) !important;
+}
+
+.unilever-pillar-btn .pillar-index {
+  color: #9e7d56 !important;
+}
+
+.unilever-pillar-btn p {
+  color: #5c574f !important;
+}
+
+.unilever-pillar-arrow {
+  background: #c5a47e !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-radius: 0 !important;
+}
+
+.galaxy-mini-dots span.active {
+  background: #c5a47e !important;
+}
+
+.unilever-stat-pill {
+  background: rgba(197, 164, 126, 0.92) !important;
+  color: #ffffff !important;
+}
+
+.unilever-spotlight-caption h3 {
+  color: #ffffff !important;
+}
+
+.unilever-impact-strip {
+  background: #ffffff !important;
+  border: 1px solid #e4ded3 !important;
+  border-radius: 0 !important;
+}
+
+.unilever-impact-item strong {
+  color: #a6855e !important;
+}
+
+.unilever-impact-item span {
+  color: #5c574f !important;
+}
+
+.unilever-news-card,
+.lab-tile,
+.brand-pill-card {
+  background: #ffffff !important;
+  border-color: #e4ded3 !important;
+  border-radius: 0 !important;
+}
+
+
+/* ==========================================================================
+   INNER PAGE NAVBAR & SPOTLIGHT CONTRAST FIX
+   ========================================================================== */
+.corp-navbar:not(.nav-home-overlay) {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid #e6e0d5 !important;
+}
+
+.corp-navbar:not(.nav-home-overlay) .corp-nav-desktop a,
+.corp-navbar:not(.nav-home-overlay) .corp-nav-desktop a.active {
+  color: #141414 !important;
+}
+
+.corp-navbar:not(.nav-home-overlay) .unilever-search-btn {
+  background: #ffffff !important;
+  color: #141414 !important;
+  border-color: #d6cfc3 !important;
+}
+
+.corp-navbar:not(.nav-home-overlay) .corp-mobile-toggle {
+  color: #141414 !important;
+}
+
+.page-banner .kicker {
+  color: #9e7d56 !important;
+}
+
+.page-banner .display-heading,
+.page-banner .display-heading .serif {
+  color: #141414 !important;
+  -webkit-text-fill-color: #141414 !important;
+}
+
+.page-banner .lead-copy {
+  color: #544f47 !important;
+}
+
+.unilever-spotlight-caption p,
+.unilever-spotlight-caption .galaxy-read-more {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+
+/* ==========================================================================
+   END-TO-END HYGIENE SOLUTIONS — AUTOPLAY VIDEO SPLIT SECTION
+   ========================================================================== */
+.saf-video-split-section {
+  background: #ffffff;
+  padding: 84px 0;
+  border-top: 1px solid #ece7de;
+  border-bottom: 1px solid #ece7de;
+}
+
+.saf-video-split-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.saf-video-box {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #141414;
+  aspect-ratio: 4 / 3.4;
+  box-shadow: 0 24px 54px rgba(20, 20, 20, 0.1);
+}
+
+.saf-video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.saf-video-p {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #544f47;
+  margin: 0 0 14px;
+  max-width: 520px;
+}
+
+@media (max-width: 960px) {
+  .saf-video-split-section {
+    padding: 52px 0;
+  }
+
+  .saf-video-split-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .saf-video-box {
+    border-radius: 16px;
+    aspect-ratio: 16 / 11;
+  }
+}
+
+
+/* Smooth Automated Bottle-Filling Motion Reel */
+.saf-reel-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06) translateX(-1.5%);
+  transition: opacity 0.9s ease, transform 3.6s linear;
+}
+
+.saf-reel-frame.active {
+  opacity: 1;
+  transform: scale(1) translateX(1.5%);
+}
+
+.saf-reel-badge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(20, 20, 20, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.saf-reel-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  display: inline-block;
+  animation: safPulseDot 2s ease-in-out infinite;
+}
+
+
+/* Minimal Scannable Specs for Automated Production Video Section */
+.saf-video-specs {
+  margin-top: 20px;
+  border-top: 1px solid #e6e0d5;
+  max-width: 500px;
+}
+
+.saf-video-spec-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e6e0d5;
+  transition: transform 0.25s ease;
+}
+
+.saf-video-spec-row:hover {
+  transform: translateX(4px);
+}
+
+.saf-video-spec-row span {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #c5a47e;
+  line-height: 1.3;
+}
+
+.saf-video-spec-row strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #141414;
+  line-height: 1.3;
+}
+
+.saf-video-spec-row small {
+  display: block;
+  font-size: 0.82rem;
+  color: #6b665f;
+  margin-top: 2px;
+}
+
+
+/* ==========================================================================
+   ROCK-SOLID STABLE HERO & PRODUCTION VIDEO PLAYBACK
+   ========================================================================== */
+.saf-vid-stage {
+  min-height: 84vh !important;
+  max-height: 820px;
+}
+
+.saf-vid-poster,
+.saf-vid-stable {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: none !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.saf-vid-poster {
+  z-index: 0;
+}
+
+.saf-vid-stable {
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.saf-vid-stable.ready {
+  opacity: 1;
+}
+
+.saf-video-box {
+  aspect-ratio: 16 / 10 !important;
+}
+
+.saf-video-box video {
+  object-position: center center;
+  transform: none !important;
+}

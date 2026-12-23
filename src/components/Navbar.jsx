@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 
 export default function Navbar() {
   const { categories } = useStore();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
   const totalProducts = categories.reduce((sum, c) => sum + c.items.length, 0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -57,7 +59,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`corp-navbar botanical-navbar${scrolled ? ' scrolled' : ''}`}>
+      <header className={`corp-navbar botanical-navbar${isHome ? ' nav-home-overlay' : ''}${scrolled ? ' scrolled' : ''}`}>
         <div className="container corp-nav-inner">
           <Link to="/" className="corp-brand" aria-label="Surya Labs Home" onClick={closeAll}>
             <img src="/assets/logo.png" alt="Surya Labs" />

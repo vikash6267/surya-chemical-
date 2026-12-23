@@ -1,21 +1,12 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
-import CountUp from './CountUp';
-
-const CALLOUT_METRICS = [
-  { end: 85, suffix: '+', pad: 0, label: 'Formulations' },
-  { end: 14, suffix: '', pad: 0, label: 'Categories' },
-  { end: 7, suffix: '', pad: 2, label: 'Brands' },
-  { end: 1986, suffix: '', pad: 0, label: 'Est. Heritage' },
-];
 
 export default function UnileverCallout() {
   const { settings, addInquiry } = useStore();
   const [form, setForm] = useState({
     name: '',
+    email: '',
     phone: '',
-    interest: 'Bulk / Institutional Supply',
     message: '',
   });
   const [sent, setSent] = useState(false);
@@ -28,153 +19,131 @@ export default function UnileverCallout() {
     addInquiry({
       name: form.name.trim(),
       phone: form.phone.trim(),
-      email: '',
-      interest: form.interest,
-      message: form.message.trim() || 'Quick inquiry from homepage.',
+      email: form.email.trim(),
+      interest: 'Business / Bulk Inquiry',
+      message: form.message.trim() || 'Inquiry from homepage.',
     });
     setSent(true);
-    setForm({ name: '', phone: '', interest: 'Bulk / Institutional Supply', message: '' });
+    setForm({ name: '', email: '', phone: '', message: '' });
   };
 
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    `Hello Surya Labs, I am ${form.name || 'a business buyer'} interested in ${form.interest}. ${form.message}`
+    `Hello Surya Labs, I am ${form.name || 'a business buyer'}. ${form.message}`
   )}`;
 
   return (
-    <section className="section-pad unilever-callout-section" id="inquiry">
+    <section className="wish-inq-section" id="inquiry">
       <div className="container">
-        <div className="home-inquiry-shell">
-          {/* Left: Dark-Teal Corporate Partnership & Metrics */}
-          <div className="home-inquiry-info">
-            <span className="unilever-callout-kicker">Business &amp; Bulk Inquiry</span>
-            <h2 className="display-heading" style={{ color: '#ffffff' }}>
-              Partner with <span className="serif" style={{ color: '#5eead4', WebkitTextFillColor: '#5eead4' }}>Surya Labs</span>.
-            </h2>
-            <p className="home-inquiry-lead">
-              Bulk 5L–50L institutional supply, regional distributorship &amp; custom private-label
-              R&amp;D from Govindpura, Bhopal.
-            </p>
-
-            <div className="home-inquiry-metrics">
-              {CALLOUT_METRICS.map((m) => (
-                <div className="home-inquiry-metric" key={m.label}>
-                  <strong>
-                    <CountUp end={m.end} suffix={m.suffix} pad={m.pad} />
-                  </strong>
-                  <span>{m.label}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="saf-contact-highlight-box">
-              <div className="saf-contact-row">
-                <span className="saf-contact-label">Plant Address</span>
-                <strong>{settings.address}</strong>
+        <div className="wish-inq-grid">
+          {/* Left: Clean Icon Rows + Chat on WhatsApp Pill */}
+          <div className="wish-inq-left">
+            <div className="wish-inq-item">
+              <div className="wish-inq-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
               </div>
-              <div className="saf-contact-chips">
-                <a href={`tel:${settings.phone1.replace(/\s+/g, '')}`} className="saf-contact-chip">
-                  <span>Call:</span> {settings.phone1}
-                </a>
-                <a href={`tel:${settings.phone2.replace(/\s+/g, '')}`} className="saf-contact-chip">
-                  <span>WhatsApp / Call:</span> {settings.phone2}
-                </a>
-                <a href={`mailto:${settings.email}`} className="saf-contact-chip saf-chip-gold">
-                  <span>Email:</span> {settings.email}
-                </a>
+              <div>
+                <h3>Our Office</h3>
+                <p>{settings.address}</p>
               </div>
             </div>
 
-            <div style={{ marginTop: '22px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <Link to="/solutions#catalogue" className="hero-ghost-dark-btn">
-                Explore 85+ Products →
-              </Link>
+            <div className="wish-inq-item">
+              <div className="wish-inq-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </div>
+              <div>
+                <h3>Email Us</h3>
+                <p>
+                  <a href={`mailto:${settings.email}`}>{settings.email}</a>
+                </p>
+              </div>
             </div>
+
+            <div className="wish-inq-item">
+              <div className="wish-inq-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Call Us</h3>
+                <p>
+                  <a href={`tel:${settings.phone1.replace(/\s+/g, '')}`}>{settings.phone1}</a>
+                  <br />
+                  <a href={`tel:${settings.phone2.replace(/\s+/g, '')}`}>{settings.phone2}</a>
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
+              className="wish-wa-pill-btn"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              Chat on WhatsApp
+            </a>
           </div>
 
-          {/* Right: Crisp White Quick Inquiry Form */}
-          <div className="home-inquiry-form-card">
-            <div className="galaxy-section-head" style={{ marginBottom: '16px' }}>
-              <span className="galaxy-slash" aria-hidden="true" style={{ fontSize: '2rem' }}>/</span>
-              <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)' }}>Send a Quick Inquiry</h3>
-            </div>
+          {/* Right: Crisp White Rounded Send a Message Card */}
+          <div className="wish-inq-card">
+            <h2>Send a Message</h2>
 
-            <form onSubmit={handleSubmit} className="home-inquiry-form">
-              <div className="home-inquiry-row">
-                <div className="field" style={{ marginBottom: 0 }}>
-                  <label htmlFor="homeInqName">Full Name *</label>
-                  <input
-                    id="homeInqName"
-                    type="text"
-                    required
-                    placeholder="Your name or company"
-                    value={form.name}
-                    onChange={(e) => {
-                      setForm((f) => ({ ...f, name: e.target.value }));
-                      setSent(false);
-                    }}
-                  />
-                </div>
-                <div className="field" style={{ marginBottom: 0 }}>
-                  <label htmlFor="homeInqPhone">Phone / WhatsApp *</label>
-                  <input
-                    id="homeInqPhone"
-                    type="tel"
-                    required
-                    placeholder="+91 98XXX XXXXX"
-                    value={form.phone}
-                    onChange={(e) => {
-                      setForm((f) => ({ ...f, phone: e.target.value }));
-                      setSent(false);
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="homeInqInterest">Inquiry Type</label>
-                <select
-                  id="homeInqInterest"
-                  value={form.interest}
-                  onChange={(e) => setForm((f) => ({ ...f, interest: e.target.value }))}
+            {sent ? (
+              <div className="inquiry-success">
+                <strong>Thank you!</strong> Your message has been received by our Bhopal team.
+                We will get back to you shortly.
+                <button
+                  type="button"
+                  className="wish-send-btn"
+                  style={{ marginTop: '16px' }}
+                  onClick={() => setSent(false)}
                 >
-                  <option>Bulk / Institutional Supply</option>
-                  <option>Distributorship &amp; Dealership</option>
-                  <option>Private Label / Custom R&amp;D</option>
-                  <option>Product Catalogue &amp; Pricing</option>
-                </select>
-              </div>
-
-              <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="homeInqMsg">Requirement / Products</label>
-                <textarea
-                  id="homeInqMsg"
-                  rows={3}
-                  placeholder="Mention product names, pack sizes (5L/50L), or city..."
-                  value={form.message}
-                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                />
-              </div>
-
-              {sent && (
-                <p className="home-inquiry-success">
-                  ✓ Inquiry saved! Our Bhopal team will contact you shortly.
-                </p>
-              )}
-
-              <div className="home-inquiry-actions">
-                <button type="submit" className="pill-btn pill-btn-primary">
-                  Submit Inquiry →
+                  Send Another Message
                 </button>
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pill-btn pill-btn-outline"
-                >
-                  Send via WhatsApp
-                </a>
               </div>
-            </form>
+            ) : (
+              <form className="wish-inq-form" onSubmit={handleSubmit}>
+                <input
+                  type="text"
+                  required
+                  placeholder="Your Name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                />
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                />
+                <input
+                  type="tel"
+                  required
+                  placeholder="Phone Number"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                />
+                <textarea
+                  rows={4}
+                  placeholder="How can we help you?"
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                />
+                <button type="submit" className="wish-send-btn">
+                  Send Message
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>

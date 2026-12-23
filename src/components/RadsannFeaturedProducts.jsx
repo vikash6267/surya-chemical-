@@ -114,8 +114,7 @@ export default function RadsannFeaturedProducts() {
               <span className="saf-gold">OUR</span> FORMULATIONS
             </h2>
             <p className="saf-proj-lead">
-              Our formulations cater to retail households, hospitality, healthcare, and industrial
-              buyers — always crafted with batch-verified purity at our Bhopal facility.
+              Core formulations across all 14 product categories.
             </p>
 
             {/* Safricode Underline Tab Switcher + Category Selector */}
@@ -125,7 +124,7 @@ export default function RadsannFeaturedProducts() {
                 className={`saf-tab-btn${selectedCat === 'featured' ? ' active' : ''}`}
                 onClick={() => setSelectedCat('featured')}
               >
-                14 Divisions (Main)
+                14 Main Products
               </button>
               <button
                 type="button"
