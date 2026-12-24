@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useStore } from '../context/StoreContext';
 
 const FEATURED_SNOS = [
@@ -156,14 +157,22 @@ export default function RadsannFeaturedProducts() {
           </div>
         </div>
 
-        {/* Safricode Staggered 2-Column Architectural Card Grid */}
-        <div className="saf-proj-grid">
-          {displayed.map((prod) => (
-            <article
+        {/* Consistent B2B Architectural Product Grid */}
+        <div className="b2b-prod-grid">
+          {displayed.map((prod, idx) => (
+            <motion.article
               key={`${prod.categoryTitle}-${prod.sno}`}
-              className="saf-proj-card"
+              className="b2b-prod-card"
               role="button"
               tabIndex={0}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{
+                duration: 0.45,
+                delay: Math.min((idx % 3) * 0.06, 0.12),
+                ease: [0.22, 1, 0.36, 1],
+              }}
               onClick={() => setActiveProduct(prod)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -172,25 +181,26 @@ export default function RadsannFeaturedProducts() {
                 }
               }}
             >
-              <div className="saf-proj-media">
+              <div className="b2b-prod-media">
                 <img src={prod.thumb} alt={prod.name} loading="lazy" />
-                <span className="saf-status-pill">
-                  <span className="saf-status-dot" />
-                  In production
-                </span>
               </div>
 
-              {/* Overlapping Left-Edge Editorial Tag + White Title Box */}
-              <div className="saf-proj-overlay-label">
-                <span className="saf-proj-loc-tag">
-                  #{prod.sno} • {prod.brand}
-                </span>
-                <div className="saf-proj-name-box">
-                  <h3>{prod.name}</h3>
+              <div className="b2b-prod-body">
+                <h3>{prod.name}</h3>
+                <span className="b2b-prod-cat">{prod.categoryTitle}</span>
+
+                <div className="b2b-prod-foot">
+                  <span className="b2b-prod-link">View Specs &amp; Photo →</span>
+                  <Link
+                    to="/contact"
+                    className="b2b-prod-quote"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    Bulk Quote
+                  </Link>
                 </div>
-                <span className="saf-proj-rule" />
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

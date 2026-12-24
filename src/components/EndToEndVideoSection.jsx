@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 export default function EndToEndVideoSection() {
   return (
     <section className="saf-video-split-section" id="manufacturing-video">
       <div className="container">
-        <div className="saf-video-split-grid">
+        <motion.div
+          className="saf-video-split-grid"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
           {/* Left: Autoplay Looping Bottle-Filling Manufacturing Video */}
           <div className="saf-video-box">
             <video
@@ -60,7 +67,7 @@ export default function EndToEndVideoSection() {
               </Link>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

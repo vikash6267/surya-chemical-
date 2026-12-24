@@ -6412,3 +6412,396 @@ body,
   object-position: center center;
   transform: none !important;
 }
+
+
+/* ==========================================================================
+   CINEMATIC B2B HERO DEPTH + CONSISTENT PRODUCT CARDS (FRAMER MOTION READY)
+   ========================================================================== */
+.saf-hero-parallax-layer {
+  position: absolute;
+  inset: -4% 0;
+  width: 100%;
+  height: 108%;
+  pointer-events: none;
+}
+
+.saf-hero-main-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: end;
+}
+
+.saf-vid-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.saf-hero-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.saf-hero-secondary-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+}
+
+/* Layered Product Composition on Hero Right */
+.saf-hero-composition {
+  position: relative;
+  height: 330px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.saf-comp-secondary {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 220px;
+  height: 190px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+  background: #141414;
+  z-index: 1;
+}
+
+.saf-comp-secondary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.saf-comp-secondary span {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  background: rgba(20, 20, 20, 0.84);
+  color: #e3c8a4;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.saf-comp-primary {
+  position: relative;
+  width: 300px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.34);
+  z-index: 2;
+  overflow: hidden;
+}
+
+.saf-comp-primary img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.saf-comp-caption {
+  padding: 12px 16px;
+  background: #ffffff;
+  border-top: 2px solid #c5a47e;
+}
+
+.saf-comp-caption small {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #9e7d56;
+  margin-bottom: 2px;
+}
+
+.saf-comp-caption strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #141414;
+}
+
+/* Consistent, Trustworthy B2B Product Grid */
+.b2b-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.b2b-prod-card {
+  background: #ffffff;
+  border: 1px solid #e6e0d5;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(20, 20, 20, 0.04);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.b2b-prod-card:hover {
+  transform: translateY(-5px);
+  border-color: #c5a47e;
+  box-shadow: 0 18px 40px rgba(20, 20, 20, 0.09);
+}
+
+.b2b-prod-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f3efe7;
+}
+
+.b2b-prod-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.b2b-prod-card:hover .b2b-prod-media img {
+  transform: scale(1.045);
+}
+
+.b2b-prod-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-top: 1px solid #ece7de;
+}
+
+.b2b-prod-meta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9e7d56;
+  margin-bottom: 6px;
+}
+
+.b2b-prod-body h3 {
+  margin: 0 0 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #141414;
+  min-height: 2.64em;
+}
+
+.b2b-prod-cat {
+  font-size: 0.82rem;
+  color: #6b665f;
+  margin-bottom: 16px;
+}
+
+.b2b-prod-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #f0ece4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.b2b-prod-link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #141414;
+  transition: color 0.2s ease;
+}
+
+.b2b-prod-card:hover .b2b-prod-link {
+  color: #9e7d56;
+}
+
+.b2b-prod-quote {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6b665f;
+  text-decoration: none;
+  border-bottom: 1px solid #d6cfc3;
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.b2b-prod-quote:hover {
+  color: #141414;
+  border-color: #c5a47e;
+}
+
+/* Override heavy opacity-0 CSS reveal on cards handled by Framer Motion */
+.b2b-card,
+.saf-b2b-visual-card {
+  opacity: 1 !important;
+  transform: none;
+}
+
+.b2b-card:hover {
+  transform: translateY(-5px) !important;
+}
+
+@media (max-width: 1080px) {
+  .saf-hero-main-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .saf-hero-composition {
+    display: none;
+  }
+
+  .b2b-prod-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 680px) {
+  .saf-hero-parallax-layer {
+    transform: none !important;
+  }
+
+  .b2b-prod-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .b2b-prod-body h3 {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saf-hero-parallax-layer,
+  .saf-vid-bg,
+  .b2b-prod-card,
+  .b2b-prod-media img {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* Remove leftover "/" slash across all sections & fix catalogue count badge contrast */
+.galaxy-slash {
+  display: none !important;
+}
+
+.catalogue-count-badge {
+  background: #c5a47e !important;
+  color: #ffffff !important;
+}
+
+.catalogue-count-badge strong,
+.catalogue-count-badge span {
+  color: #ffffff !important;
+}
+
+
+/* Refined Send a Message Card Polish */
+.wish-inq-card-pro {
+  border: 1px solid #e6e0d5;
+  border-top: 3px solid #c5a47e;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 58px rgba(20, 20, 20, 0.07) !important;
+}
+
+.wish-card-head {
+  margin-bottom: 22px;
+}
+
+.wish-card-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #9e7d56;
+  margin-bottom: 6px;
+}
+
+.wish-card-head h2 {
+  margin: 0 0 6px !important;
+}
+
+.wish-card-head p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #6b665f;
+}
+
+.wish-topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wish-topic-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #ded8cc;
+  background: #faf9f6;
+  color: #544f47;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wish-topic-pill:hover {
+  border-color: #c5a47e;
+  color: #141414;
+}
+
+.wish-topic-pill.active {
+  background: #141414;
+  border-color: #141414;
+  color: #ffffff;
+}
+
+.wish-form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.wish-send-btn-pro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.wish-send-arrow {
+  transition: transform 0.25s ease;
+}
+
+.wish-send-btn-pro:hover .wish-send-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 680px) {
+  .wish-form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

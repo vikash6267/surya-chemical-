@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 const B2B_PILLARS = [
   {
@@ -43,11 +44,17 @@ export default function B2BSolutions() {
         </div>
 
         <div className="b2b-grid-3">
-          {B2B_PILLARS.map((item) => (
-            <article key={item.code} className="b2b-card saf-b2b-visual-card">
+          {B2B_PILLARS.map((item, idx) => (
+            <motion.article
+              key={item.code}
+              className="b2b-card saf-b2b-visual-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            >
               <div className="saf-b2b-card-media">
                 <img src={item.image} alt={item.title} loading="lazy" />
-                <span className="saf-b2b-card-tag">{item.code}</span>
               </div>
 
               <div className="saf-b2b-card-body">
@@ -57,7 +64,7 @@ export default function B2BSolutions() {
                   {item.cta}
                 </Link>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

@@ -73,7 +73,6 @@ export default function ProductCatalogue() {
         <div className="catalogue-header reveal">
           <div>
             <div className="galaxy-section-head" style={{ marginBottom: '8px' }}>
-              <span className="galaxy-slash" aria-hidden="true">/</span>
               <h2 className="display-heading">
                 Complete Product <span className="serif">Portfolio</span> across {CATEGORIES.length} categories.
               </h2>

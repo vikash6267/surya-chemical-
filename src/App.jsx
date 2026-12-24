@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { StoreProvider } from './context/StoreContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -76,8 +77,9 @@ function ScrollProgressBar() {
 
 export default function App() {
   return (
-    <StoreProvider>
-      <BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <StoreProvider>
+        <BrowserRouter>
         <IntroLoader />
         <ScrollProgressBar />
         <ScrollAndRevealHandler />
@@ -96,5 +98,6 @@ export default function App() {
         <ChatWidget />
       </BrowserRouter>
     </StoreProvider>
+  </MotionConfig>
   );
 }

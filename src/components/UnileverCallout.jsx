@@ -1,5 +1,8 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useStore } from '../context/StoreContext';
+
+const INQUIRY_TOPICS = ['Bulk / Institutional', 'Distributorship', 'OEM / Private Label'];
 
 export default function UnileverCallout() {
   const { settings, addInquiry } = useStore();
@@ -7,6 +10,7 @@ export default function UnileverCallout() {
     name: '',
     email: '',
     phone: '',
+    topic: 'Bulk / Institutional',
     message: '',
   });
   const [sent, setSent] = useState(false);
@@ -20,15 +24,15 @@ export default function UnileverCallout() {
       name: form.name.trim(),
       phone: form.phone.trim(),
       email: form.email.trim(),
-      interest: 'Business / Bulk Inquiry',
+      interest: form.topic,
       message: form.message.trim() || 'Inquiry from homepage.',
     });
     setSent(true);
-    setForm({ name: '', email: '', phone: '', message: '' });
+    setForm({ name: '', email: '', phone: '', topic: 'Bulk / Institutional', message: '' });
   };
 
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    `Hello Surya Labs, I am ${form.name || 'a business buyer'}. ${form.message}`
+    `Hello Surya Labs, I am ${form.name || 'a business buyer'} interested in ${form.topic}. ${form.message}`
   )}`;
 
   return (
@@ -94,9 +98,19 @@ export default function UnileverCallout() {
             </a>
           </div>
 
-          {/* Right: Crisp White Rounded Send a Message Card */}
-          <div className="wish-inq-card">
-            <h2>Send a Message</h2>
+          {/* Right: Refined Architectural Send a Message Card */}
+          <motion.div
+            className="wish-inq-card wish-inq-card-pro"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="wish-card-head">
+              <span className="wish-card-kicker">• DIRECT FACTORY DESK</span>
+              <h2>Send a Message</h2>
+              <p>Direct response from our Bhopal plant team within 24 hours.</p>
+            </div>
 
             {sent ? (
               <div className="inquiry-success">
@@ -113,38 +127,57 @@ export default function UnileverCallout() {
               </div>
             ) : (
               <form className="wish-inq-form" onSubmit={handleSubmit}>
-                <input
-                  type="text"
-                  required
-                  placeholder="Your Name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
+                <div className="wish-topic-pills" role="group" aria-label="Inquiry topic">
+                  {INQUIRY_TOPICS.map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      className={`wish-topic-pill${form.topic === t ? ' active' : ''}`}
+                      onClick={() => setForm({ ...form, topic: t })}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="wish-form-row-2">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your Name *"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  />
+                  <input
+                    type="tel"
+                    required
+                    placeholder="Phone Number *"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  />
+                </div>
+
                 <input
                   type="email"
                   placeholder="Email Address"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                 />
-                <input
-                  type="tel"
-                  required
-                  placeholder="Phone Number"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                />
+
                 <textarea
-                  rows={4}
-                  placeholder="How can we help you?"
+                  rows={3}
+                  placeholder="How can we help you? (Product names, 5L/50L pack size, city...)"
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                 />
-                <button type="submit" className="wish-send-btn">
-                  Send Message
+
+                <button type="submit" className="wish-send-btn wish-send-btn-pro">
+                  <span>Send Message</span>
+                  <span className="wish-send-arrow" aria-hidden="true">→</span>
                 </button>
               </form>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
