@@ -6805,3 +6805,658 @@ body,
     gap: 14px;
   }
 }
+
+
+/* ==========================================================================
+   3-PER-ROW PRODUCT CARDS ON BOTH DESKTOP & MOBILE (COMPACT SCROLLING)
+   ========================================================================== */
+.b2b-prod-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px;
+}
+
+@media (max-width: 1080px) {
+  .b2b-prod-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .b2b-prod-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .b2b-prod-media {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .b2b-prod-body {
+    padding: 10px 8px 10px !important;
+  }
+
+  .b2b-prod-body h3 {
+    font-size: 0.78rem !important;
+    line-height: 1.25 !important;
+    min-height: 2.5em !important;
+    margin-bottom: 4px !important;
+    overflow-wrap: anywhere;
+  }
+
+  .b2b-prod-cat {
+    font-size: 0.65rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .b2b-prod-foot {
+    padding-top: 8px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  .b2b-prod-link,
+  .b2b-prod-quote {
+    font-size: 0.66rem !important;
+  }
+}
+
+
+/* ==========================================================================
+   BRANDWIDTH-STYLE TWO-TONE SURYALABS WORDMARK (NAVBAR & MEGA FOOTER)
+   ========================================================================== */
+.saf-brand-lockup {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.saf-brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.saf-brand-name {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+}
+
+.saf-brand-name span {
+  font-weight: 400;
+  color: #c5a47e;
+}
+
+.saf-brand-name strong {
+  font-weight: 800;
+  color: #141414;
+}
+
+.saf-brand-wordmark small {
+  margin-top: 3px;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #6b665f;
+}
+
+/* Giant Edge-to-Edge Footer Wordmark */
+.saf-min-footer {
+  padding-bottom: 0 !important;
+  overflow: hidden;
+}
+
+.saf-footer-mega-wordmark {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  font-size: clamp(4.2rem, 18.5vw, 16.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  margin-top: 28px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.saf-footer-mega-wordmark span {
+  font-weight: 300;
+  color: rgba(197, 164, 126, 0.55);
+}
+
+.saf-footer-mega-wordmark strong {
+  font-weight: 800;
+  color: rgba(20, 20, 20, 0.14) !important;
+}
+
+@media (max-width: 680px) {
+  .saf-brand-wordmark small {
+    display: none;
+  }
+
+  .saf-brand-name {
+    font-size: 1rem;
+  }
+
+  .saf-footer-mega-wordmark {
+    margin-top: 20px;
+  }
+}
+
+
+/* Giant Architectural Surya Labs Logo in Footer */
+.saf-footer-mega-logo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 28px 20px 18px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.saf-footer-mega-logo img {
+  width: min(680px, 82vw);
+  height: auto;
+  opacity: 0.24;
+  filter: grayscale(15%);
+  display: block;
+}
+
+
+/* ==========================================================================
+   GIANT TRANSPARENT 3D EDGE-TO-EDGE "suryalabs" FOOTER WORDMARK
+   ========================================================================== */
+.saf-footer-3d-wordmark {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(4.2rem, 18.8vw, 17.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  margin-top: 24px;
+  padding: 0 12px;
+  user-select: none;
+  pointer-events: none;
+  perspective: 800px;
+}
+
+.saf-footer-3d-wordmark span {
+  font-weight: 300;
+  color: rgba(197, 164, 126, 0.28);
+  -webkit-text-stroke: 1.5px rgba(197, 164, 126, 0.65);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85),
+    0 3px 0 rgba(197, 164, 126, 0.22),
+    0 6px 0 rgba(197, 164, 126, 0.14),
+    0 14px 28px rgba(20, 20, 20, 0.1);
+}
+
+.saf-footer-3d-wordmark strong {
+  font-weight: 800;
+  color: rgba(20, 20, 20, 0.08) !important;
+  -webkit-text-stroke: 1.5px rgba(20, 20, 20, 0.24);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 0 rgba(20, 20, 20, 0.08),
+    0 6px 0 rgba(20, 20, 20, 0.05),
+    0 14px 28px rgba(20, 20, 20, 0.12);
+}
+
+
+/* ==========================================================================
+   ANIMATED 3D GLASS "Surya Lab" FOOTER WORDMARK (ZERO CLIPPING)
+   ========================================================================== */
+.saf-footer-3d-glass-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 26px 20px 14px;
+  perspective: 900px;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.saf-footer-3d-glass {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(3.4rem, 13.5vw, 12.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  transform: rotateX(10deg);
+  transform-style: preserve-3d;
+  animation: safFloat3d 6s ease-in-out infinite;
+}
+
+@keyframes safFloat3d {
+  0%,
+  100% {
+    transform: rotateX(10deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(5deg) translateY(-6px);
+  }
+}
+
+.saf-3d-surya {
+  font-weight: 400;
+  background: linear-gradient(
+    115deg,
+    rgba(197, 164, 126, 0.55) 0%,
+    rgba(255, 255, 255, 0.92) 38%,
+    rgba(197, 164, 126, 0.72) 60%,
+    rgba(166, 133, 94, 0.55) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(197, 164, 126, 0.65);
+  filter: drop-shadow(0 2px 0 rgba(197, 164, 126, 0.35))
+    drop-shadow(0 5px 0 rgba(166, 133, 94, 0.22))
+    drop-shadow(0 14px 24px rgba(20, 20, 20, 0.14));
+  animation: safGlassSheen 5.5s ease-in-out infinite;
+}
+
+.saf-3d-lab {
+  font-weight: 800;
+  background: linear-gradient(
+    115deg,
+    rgba(20, 20, 20, 0.26) 0%,
+    rgba(255, 255, 255, 0.86) 42%,
+    rgba(20, 20, 20, 0.22) 65%,
+    rgba(20, 20, 20, 0.34) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-stroke: 1px rgba(20, 20, 20, 0.26);
+  filter: drop-shadow(0 2px 0 rgba(20, 20, 20, 0.14))
+    drop-shadow(0 5px 0 rgba(20, 20, 20, 0.08))
+    drop-shadow(0 14px 26px rgba(20, 20, 20, 0.16));
+  animation: safGlassSheen 5.5s ease-in-out infinite 0.4s;
+}
+
+@keyframes safGlassSheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saf-footer-3d-glass,
+  .saf-3d-surya,
+  .saf-3d-lab {
+    animation: none !important;
+  }
+}
+
+
+/* Full-Page Width & Translucent 3D Glass Fix for "Lab" */
+.saf-footer-3d-glass-wrap {
+  padding: 20px 16px 10px !important;
+}
+
+.saf-footer-3d-glass {
+  width: 100%;
+  font-size: clamp(3.5rem, 17.6vw, 20rem) !important;
+}
+
+.footer .saf-footer-3d-glass .saf-3d-lab {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background: linear-gradient(
+    115deg,
+    rgba(20, 20, 20, 0.22) 0%,
+    rgba(255, 255, 255, 0.9) 40%,
+    rgba(20, 20, 20, 0.18) 65%,
+    rgba(20, 20, 20, 0.3) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+
+/* ==========================================================================
+   3D GLASS "Surya Lab" LETTER-BY-LETTER OPENING INTRO LOADER
+   ========================================================================== */
+.saf-intro-3d {
+  background: #faf9f6 !important;
+  perspective: 1000px;
+}
+
+.saf-intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.saf-intro-3d-word {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(3.1rem, 11.5vw, 7.8rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  margin-bottom: 22px;
+  transform-style: preserve-3d;
+}
+
+.saf-intro-char {
+  display: inline-block;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+.saf-intro-gap {
+  display: inline-block;
+  width: 0.24em;
+}
+
+
+/* ==========================================================================
+   REFINED INTRO 3D GLASS COLOR COMBINATION & LOGO BADGE
+   ========================================================================== */
+.saf-intro-3d-word .saf-3d-surya {
+  background: linear-gradient(
+    120deg,
+    rgba(166, 124, 78, 0.88) 0%,
+    rgba(248, 232, 208, 0.96) 42%,
+    rgba(184, 142, 94, 0.92) 66%,
+    rgba(140, 98, 54, 0.9) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-stroke: 1px rgba(145, 102, 56, 0.55) !important;
+  filter: drop-shadow(0 2px 0 rgba(166, 124, 78, 0.35))
+    drop-shadow(0 6px 0 rgba(140, 98, 54, 0.18))
+    drop-shadow(0 16px 28px rgba(20, 20, 20, 0.14)) !important;
+}
+
+.saf-intro-3d-word .saf-3d-lab {
+  background: linear-gradient(
+    120deg,
+    rgba(24, 23, 21, 0.84) 0%,
+    rgba(140, 134, 126, 0.9) 42%,
+    rgba(28, 27, 25, 0.88) 66%,
+    rgba(16, 16, 16, 0.92) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-stroke: 1px rgba(20, 20, 20, 0.28) !important;
+  filter: drop-shadow(0 2px 0 rgba(20, 20, 20, 0.2))
+    drop-shadow(0 6px 0 rgba(20, 20, 20, 0.1))
+    drop-shadow(0 16px 28px rgba(20, 20, 20, 0.18)) !important;
+}
+
+.saf-intro-logo-badge {
+  margin-top: 22px;
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid #e4ded3;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(20, 20, 20, 0.06);
+}
+
+.saf-intro-logo-badge img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+
+/* ==========================================================================
+   KUMO-STYLE INTERACTIVE 14-CATEGORY SHOWCASE
+   ========================================================================== */
+.kumo-cat-section {
+  background: #faf9f6;
+  padding: 84px 0;
+  border-bottom: 1px solid #ece7de;
+  overflow: hidden;
+}
+
+.kumo-stage {
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 420px) 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.kumo-orbit-col {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: center;
+}
+
+.kumo-orbit-left .kumo-orbit-tile:first-child {
+  align-self: flex-end;
+}
+
+.kumo-orbit-left .kumo-orbit-tile:last-child {
+  align-self: flex-start;
+  margin-left: 24px;
+}
+
+.kumo-orbit-right .kumo-orbit-tile:first-child {
+  align-self: flex-start;
+}
+
+.kumo-orbit-right .kumo-orbit-tile:last-child {
+  align-self: flex-end;
+  margin-right: 24px;
+}
+
+.kumo-orbit-tile {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  padding: 6px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e4ded3;
+  box-shadow: 0 16px 34px rgba(20, 20, 20, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.kumo-orbit-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+.kumo-orbit-tile span {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.78);
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.kumo-center-card {
+  background: #ffffff;
+  border: 1px solid #e4ded3;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 26px 56px rgba(20, 20, 20, 0.09);
+}
+
+.kumo-center-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #ece7de;
+}
+
+.kumo-center-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kumo-center-num {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #141414;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.kumo-center-body {
+  padding: 22px 24px 24px;
+  text-align: center;
+}
+
+.kumo-center-body h3 {
+  margin: 0 0 6px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #141414;
+}
+
+.kumo-center-body p {
+  margin: 0 0 16px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #6b665f;
+}
+
+.kumo-center-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #141414;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.kumo-center-cta:hover {
+  background: #c5a47e;
+  transform: translateY(-2px);
+}
+
+.kumo-pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kumo-cat-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #e2dcd0;
+  background: #ffffff;
+  color: #4a4640;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.kumo-cat-pill span {
+  color: #9e7d56;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.kumo-cat-pill:hover {
+  border-color: #c5a47e;
+  color: #141414;
+}
+
+.kumo-cat-pill.active {
+  background: #c5a47e;
+  border-color: #c5a47e;
+  color: #ffffff;
+}
+
+.kumo-cat-pill.active span {
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .kumo-cat-section {
+    padding: 52px 0;
+  }
+
+  .kumo-stage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .kumo-orbit-col {
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .kumo-orbit-left .kumo-orbit-tile:last-child,
+  .kumo-orbit-right .kumo-orbit-tile:last-child {
+    margin: 0;
+  }
+
+  .kumo-orbit-tile {
+    width: 78px;
+    height: 78px;
+    border-radius: 14px;
+  }
+
+  .kumo-orbit-tile img {
+    border-radius: 10px;
+  }
+
+  .kumo-pill-strip {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .kumo-cat-pill {
+    flex-shrink: 0;
+  }
+}

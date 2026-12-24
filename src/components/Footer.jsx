@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useStore } from '../context/StoreContext';
 
 export default function Footer() {
@@ -33,7 +34,7 @@ export default function Footer() {
               <li><Link to="/solutions?brand=Surya%20Hygiene#catalogue">Surya Hygiene</Link></li>
               <li><Link to="/solutions?brand=Surya%20Luxury#catalogue">Surya Luxury</Link></li>
               <li><Link to="/solutions?brand=H2O%20Chlore#catalogue">H2O Chlore</Link></li>
-              <li><Link to="/solutions#catalogue">All 85+ Formulations →</Link></li>
+              <li><Link to="/solutions#catalogue">All Products →</Link></li>
             </ul>
           </div>
 
@@ -75,6 +76,22 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      {/* Giant Animated 3D Glass "Surya Lab" Wordmark */}
+      <motion.div
+        className="saf-footer-3d-glass-wrap"
+        aria-hidden="true"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="saf-footer-3d-glass">
+          <span className="saf-3d-surya">Surya</span>
+          <span className="saf-3d-space">&nbsp;</span>
+          <strong className="saf-3d-lab">Lab</strong>
+        </div>
+      </motion.div>
     </footer>
   );
 }

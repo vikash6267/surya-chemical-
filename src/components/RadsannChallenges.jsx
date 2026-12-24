@@ -2,43 +2,36 @@ import { Link } from 'react-router-dom';
 
 const SOLUTIONS_CARDS = [
   {
-    tag: 'DIVISION 02',
     title: 'FLOOR CARE',
     image: '/assets/indian-floor-care.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
-    tag: 'DIVISION 05',
     title: 'HAND HYGIENE',
     image: '/assets/real-hand-wash.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
-    tag: 'DIVISION 03',
     title: 'BATHROOM CARE',
     image: '/assets/indian-bathroom-care.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
-    tag: 'DIVISION 04',
     title: 'KITCHEN CARE',
     image: '/assets/real-dishwash-kitchen.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
-    tag: 'DIVISION 06',
     title: 'AIR CARE',
     image: '/assets/indian-air-care.jpg',
     to: '/solutions?brand=Surya%20Luxury#catalogue',
   },
   {
-    tag: 'DIVISION 01',
     title: 'LAUNDRY CARE',
     image: '/assets/indian-laundry-care.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
-    tag: 'DIVISION 08',
     title: 'WATER & POOL',
     image: '/assets/real-pool-water.jpg',
     to: '/solutions?brand=H2O%20Chlore#catalogue',
@@ -69,7 +62,7 @@ export default function RadsannChallenges() {
               </h2>
             </div>
             <Link to="/solutions#catalogue" className="saf-tab-link">
-              Explore all 85+ products →
+              Explore all products →
             </Link>
           </div>
         </div>

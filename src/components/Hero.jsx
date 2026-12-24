@@ -8,7 +8,7 @@ const B2B_SLIDES = [
     kicker: 'SURYA LABS • GOVINDPURA, BHOPAL',
     title: 'SURYA HYGIENE: FORMULATION EXCELLENCE FOR EVERY SURFACE',
     subkicker: 'AN ISO-DISCIPLINED MANUFACTURING PLANT SINCE 1986',
-    desc: '85+ batch-verified home care, institutional, and specialty chemical formulations crafted for wholesale distributors and OEM partners.',
+    desc: 'Batch-verified home care, institutional, and specialty chemical formulations crafted for wholesale distributors and OEM partners.',
     photo: '/assets/facility.jpg',
     productPrimary: {
       src: '/assets/indian-floor-care.jpg',
@@ -137,7 +137,7 @@ export default function Hero() {
 
               <div className="saf-vid-actions">
                 <Link to={current.to} className="saf-vid-explore-btn">
-                  Explore {totalProducts}+ Formulations →
+                  Explore Products →
                 </Link>
                 <Link to="/contact" className="saf-hero-secondary-link">
                   Request Bulk Quote
@@ -172,8 +172,8 @@ export default function Hero() {
             <span>Surya Group Heritage</span>
           </div>
           <div className="saf-b2b-stat">
-            <strong>{totalProducts}+</strong>
-            <span>Batch-Verified Formulations</span>
+            <strong>Batch-Verified</strong>
+            <span>Products &amp; Formulations</span>
           </div>
           <div className="saf-b2b-stat">
             <strong>5L – 50L</strong>

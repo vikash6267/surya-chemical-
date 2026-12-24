@@ -67,7 +67,7 @@ export default function Navbar() {
 
           <nav className="corp-nav-desktop" aria-label="Primary Navigation">
             <NavLink to="/" end onClick={closeAll}>Home</NavLink>
-            <NavLink to="/solutions" onClick={closeAll}>Products ({totalProducts})</NavLink>
+            <NavLink to="/solutions" onClick={closeAll}>Products</NavLink>
             <NavLink to="/science" onClick={closeAll}>Quality &amp; R&amp;D</NavLink>
             <NavLink to="/about" onClick={closeAll}>Company</NavLink>
             <NavLink to="/contact" onClick={closeAll}>Contact</NavLink>
@@ -115,7 +115,7 @@ export default function Navbar() {
         {mobileOpen && (
           <div className="corp-mobile-drawer">
             <NavLink to="/" end onClick={closeAll}>Home</NavLink>
-            <NavLink to="/solutions" onClick={closeAll}>Products ({totalProducts})</NavLink>
+            <NavLink to="/solutions" onClick={closeAll}>Products</NavLink>
             <NavLink to="/science" onClick={closeAll}>Quality &amp; R&amp;D</NavLink>
             <NavLink to="/about" onClick={closeAll}>Company &amp; Surya Group</NavLink>
             <NavLink to="/contact" onClick={closeAll}>Contact</NavLink>
@@ -151,7 +151,7 @@ export default function Navbar() {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={`Search ${totalProducts} formulations, brands (e.g. H2O Chlore, Surya Luxury, Disinfectant)...`}
+                placeholder="Search products, brands (e.g. H2O Chlore, Surya Luxury, Disinfectant)..."
               />
               <button
                 type="button"

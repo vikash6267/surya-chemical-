@@ -16,13 +16,13 @@ const NEWSROOM_STORIES = [
   {
     id: 'story-2',
     tag: 'BRAND PORTFOLIO',
-    date: '85+ Formulations',
+    date: 'Product Portfolio',
     src: '/assets/mosaic-formulation-craft.jpg',
     title: 'Seven specialized brands built for homes & hospitality.',
     summary: 'From Surya Hygiene and Surya Luxury to H2O Chlore and Hygiene Professional.',
-    body: 'Surya Labs brings together 85+ batch-verified formulations across 14 product categories serving everyday households, luxury personal care, swimming pool sanitation, and 5L–50L institutional cleaning.',
+    body: 'Surya Labs brings together batch-verified formulations across 14 product categories serving everyday households, luxury personal care, swimming pool sanitation, and 5L–50L institutional cleaning.',
     to: '/solutions#catalogue',
-    cta: 'Explore All 85+ Products →',
+    cta: 'Explore All Products →',
   },
   {
     id: 'story-3',

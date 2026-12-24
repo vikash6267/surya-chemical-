@@ -132,7 +132,7 @@ export default function RadsannFeaturedProducts() {
                 className={`saf-tab-btn${selectedCat === 'all' ? ' active' : ''}`}
                 onClick={() => setSelectedCat('all')}
               >
-                All {totalProducts} products
+                All Products
               </button>
 
               <select

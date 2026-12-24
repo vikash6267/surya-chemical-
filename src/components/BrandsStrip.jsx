@@ -62,7 +62,7 @@ export default function BrandsStrip() {
             </p>
           </div>
           <Link to="/solutions#catalogue" className="pill-btn pill-btn-primary">
-            Explore All 85+ Products →
+            Explore All Products →
           </Link>
         </div>
 

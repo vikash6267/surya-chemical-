@@ -10,7 +10,7 @@ export default function SafricodeAbout() {
             PRECISION FORMULATIONS. <span>SINCE 1986.</span>
           </h2>
           <p className="saf-about-text">
-            Manufacturing 85+ batch-verified hygiene, personal care, and specialty chemical
+            Manufacturing batch-verified hygiene, personal care, and specialty chemical
             solutions across 14 divisions from Govindpura Industrial Area, Bhopal.
           </p>
 

@@ -93,7 +93,7 @@ export default function ProductCatalogue() {
             <input
               type="search"
               className="catalogue-search"
-              placeholder="Search 85 products (e.g. Hand Wash, TCCA, Phenyl, S1, 001)..."
+              placeholder="Search products (e.g. Hand Wash, TCCA, Phenyl, S1, 001)..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search products"
@@ -117,7 +117,7 @@ export default function ProductCatalogue() {
               onChange={(e) => setSelectedBrand(e.target.value)}
               aria-label="Filter by brand"
             >
-              <option value="All">All 7 Brands (85)</option>
+              <option value="All">All 7 Brands</option>
               {BRANDS.map((brand) => (
                 <option key={brand.name} value={brand.name}>
                   {brand.name}

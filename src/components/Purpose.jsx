@@ -8,7 +8,7 @@ const PILLARS = [
     title: 'Evidence-Led Formulations',
     desc: 'Balanced actives tested for pH, viscosity, and stability.',
     image: '/assets/mosaic-editorial-lab.jpg',
-    stat: '85+ Tested Formulas',
+    stat: 'Tested Formulas',
   },
   {
     index: '02 / SAFETY',
@@ -131,8 +131,8 @@ export default function Purpose() {
         {/* Unilever-Style Impact & Sustainability Strip */}
         <div className="unilever-impact-strip reveal">
           <div className="unilever-impact-item">
-            <strong><CountUp end={85} suffix="+" /></strong>
-            <span>Batch-tested hygiene &amp; care formulations</span>
+            <strong>Batch-Verified</strong>
+            <span>Hygiene &amp; care formulations</span>
           </div>
           <div className="unilever-impact-item">
             <strong><CountUp end={100} suffix="%" /></strong>

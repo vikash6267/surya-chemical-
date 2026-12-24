@@ -16,7 +16,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: 'Welcome to Surya Labs AI. Ask about our 85+ formulations, 7 brands, bulk 5L–50L supply, or Bhopal contact details.',
+      text: 'Welcome to Surya Labs AI. Ask about our products, 7 brands, bulk 5L–50L supply, or Bhopal contact details.',
     },
   ]);
 
@@ -72,7 +72,7 @@ export default function ChatWidget() {
     return {
       text: `We manufacture ${totalProducts}+ formulations across 14 categories and 7 brands (Surya Hygiene, Surya Luxury, H2O Chlore, Surya Hygiene Professional, Surya Public Health, Surya Essentials & Surya Labs).`,
       waText: `Hello Surya Labs, I have an inquiry regarding: ${text}`,
-      link: { to: '/solutions#catalogue', label: 'Explore 85+ Products →' },
+      link: { to: '/solutions#catalogue', label: 'Explore Products →' },
     };
   };
 
@@ -95,7 +95,7 @@ export default function ChatWidget() {
           <div className="ai-chat-head">
             <div>
               <strong>Surya Labs AI</strong>
-              <span>85+ Formulations &amp; B2B Support</span>
+              <span>Products &amp; B2B Support</span>
             </div>
             <button
               type="button"
