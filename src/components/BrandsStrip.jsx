@@ -58,7 +58,7 @@ export default function BrandsStrip() {
               </h2>
             </div>
             <p className="lead-copy" style={{ maxWidth: '600px' }}>
-              7 specialized brands across home hygiene, personal care, water treatment &amp; industrial solutions.
+              Specialized brands across home hygiene, personal care, water treatment &amp; industrial solutions.
             </p>
           </div>
           <Link to="/solutions#catalogue" className="pill-btn pill-btn-primary">

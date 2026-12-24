@@ -5,14 +5,14 @@ const B2B_PILLARS = [
   {
     code: '01 / DISTRIBUTION',
     title: 'Regional Distributorship',
-    desc: '7 specialized brand lines with reliable factory margins and steady Bhopal dispatch.',
+    desc: 'Specialized brand lines with reliable factory margins and steady Bhopal dispatch.',
     image: '/assets/indian-floor-care.jpg',
     to: '/contact',
     cta: 'Apply Now →',
   },
   {
     code: '02 / INSTITUTIONAL',
-    title: '5L–50L Bulk Concentrates',
+    title: 'Bulk Concentrates',
     desc: 'High-dilution S1–S9 commercial systems and H2O Chlore water treatment supply.',
     image: '/assets/facility.jpg',
     to: '/solutions?brand=Surya%20Hygiene%20Professional#catalogue',

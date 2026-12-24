@@ -85,7 +85,7 @@ export default function RadsannFeaturedProducts() {
           }
         }
       }
-      return list.slice(0, 14);
+      return list.slice(0, 6);
     }
 
     for (const cat of categories) {
@@ -115,7 +115,7 @@ export default function RadsannFeaturedProducts() {
               <span className="saf-gold">OUR</span> FORMULATIONS
             </h2>
             <p className="saf-proj-lead">
-              Core formulations across all 14 product categories.
+              Core formulations across all product categories.
             </p>
 
             {/* Safricode Underline Tab Switcher + Category Selector */}
@@ -125,7 +125,7 @@ export default function RadsannFeaturedProducts() {
                 className={`saf-tab-btn${selectedCat === 'featured' ? ' active' : ''}`}
                 onClick={() => setSelectedCat('featured')}
               >
-                14 Main Products
+                Main Products
               </button>
               <button
                 type="button"
@@ -141,8 +141,8 @@ export default function RadsannFeaturedProducts() {
                 onChange={(e) => setSelectedCat(e.target.value)}
                 aria-label="Filter by product category"
               >
-                <option value="featured">Filter: All 14 Main Products</option>
-                <option value="all">Filter: All 14 Categories</option>
+                <option value="featured">Filter: Main Products</option>
+                <option value="all">Filter: All Categories</option>
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
                     {cat.id} — {cat.title} ({cat.items.length})
@@ -236,7 +236,7 @@ export default function RadsannFeaturedProducts() {
               batch-verified at Surya Labs, Govindpura Industrial Area, Bhopal.
             </p>
             <p>
-              Available in standard retail packs as well as 5L, 25L, and 50L institutional bulk
+              Available in standard retail packs as well as bulk institutional
               containers, with OEM / private-label formulation support.
             </p>
             <div className="product-modal-actions">

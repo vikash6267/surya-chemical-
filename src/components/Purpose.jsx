@@ -20,9 +20,9 @@ const PILLARS = [
   {
     index: '03 / SCALE',
     title: 'Sustainable Bulk & Packaging',
-    desc: '5L–50L high-dilution concentrates reducing plastic waste.',
+    desc: 'High-dilution bulk concentrates reducing plastic waste.',
     image: '/assets/facility.jpg',
-    stat: '5L–50L Bulk Ready',
+    stat: 'Bulk Ready',
   },
   {
     index: '04 / COMMUNITY',
@@ -139,7 +139,7 @@ export default function Purpose() {
             <span>pH, viscosity &amp; stability verified</span>
           </div>
           <div className="unilever-impact-item">
-            <strong>5L–50L</strong>
+            <strong>Bulk Ready</strong>
             <span>Bulk concentrates reducing plastic waste</span>
           </div>
           <div className="unilever-impact-item">

@@ -8,7 +8,7 @@ export default function SolutionsPage() {
         <div className="container">
           <span className="kicker">Product Portfolio</span>
           <h1 className="display-heading">
-            Products across <span className="serif">14 categories</span> &amp; 7 brands.
+            Products across <span className="serif">all categories</span> &amp; brands.
           </h1>
           <p className="lead-copy">
             Filter by category, brand, or product name across Home Care, Personal Care,

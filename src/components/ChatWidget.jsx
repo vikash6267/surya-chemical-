@@ -4,7 +4,7 @@ import { useStore } from '../context/StoreContext';
 
 const QUICK_PROMPTS = [
   'Show Hand Wash & Personal Care',
-  'Bulk 5L–50L Institutional Cleaners',
+  'Bulk Institutional Cleaners',
   'H2O Chlore Pool & Water Care',
   'Bhopal Address & Contact',
 ];
@@ -16,7 +16,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: 'Welcome to Surya Labs AI. Ask about our products, 7 brands, bulk 5L–50L supply, or Bhopal contact details.',
+      text: 'Welcome to Surya Labs AI. Ask about our products, brands, bulk supply, or Bhopal contact details.',
     },
   ]);
 
@@ -39,8 +39,8 @@ export default function ChatWidget() {
 
     if (q.includes('bulk') || q.includes('institutional') || q.includes('private') || q.includes('distributor') || q.includes('5l')) {
       return {
-        text: 'We supply 5L–50L institutional concentrates (S1–S9 under Surya Hygiene Professional) and turnkey private-label manufacturing from Govindpura, Bhopal.',
-        waText: 'Hello Surya Labs, I am interested in bulk 5L-50L institutional / private-label supply.',
+        text: 'We supply bulk institutional concentrates (S1–S9 under Surya Hygiene Professional) and turnkey private-label manufacturing from Govindpura, Bhopal.',
+        waText: 'Hello Surya Labs, I am interested in bulk institutional / private-label supply.',
         link: { to: '/solutions?brand=Surya%20Hygiene%20Professional#catalogue', label: 'View Institutional S1–S9 →' },
       };
     }
@@ -70,7 +70,7 @@ export default function ChatWidget() {
     }
 
     return {
-      text: `We manufacture ${totalProducts}+ formulations across 14 categories and 7 brands (Surya Hygiene, Surya Luxury, H2O Chlore, Surya Hygiene Professional, Surya Public Health, Surya Essentials & Surya Labs).`,
+      text: 'We manufacture batch-verified formulations across our product categories and brands (Surya Hygiene, Surya Luxury, H2O Chlore, Surya Hygiene Professional, Surya Public Health, Surya Essentials & Surya Labs).',
       waText: `Hello Surya Labs, I have an inquiry regarding: ${text}`,
       link: { to: '/solutions#catalogue', label: 'Explore Products →' },
     };

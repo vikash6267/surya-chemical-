@@ -104,7 +104,7 @@ export default function ProductCatalogue() {
               onChange={(e) => setSelectedCategory(e.target.value)}
               aria-label="Filter by category"
             >
-              <option value="All">All 14 Categories</option>
+              <option value="All">All Categories</option>
               {CATEGORIES.map((cat) => (
                 <option key={cat.id} value={cat.id}>
                   {cat.id} — {cat.title}
@@ -117,7 +117,7 @@ export default function ProductCatalogue() {
               onChange={(e) => setSelectedBrand(e.target.value)}
               aria-label="Filter by brand"
             >
-              <option value="All">All 7 Brands</option>
+              <option value="All">All Brands</option>
               {BRANDS.map((brand) => (
                 <option key={brand.name} value={brand.name}>
                   {brand.name}
@@ -278,7 +278,7 @@ export default function ProductCatalogue() {
                 Formulated under <strong>{activeProduct.brand}</strong> at Surya Labs, Govindpura Industrial Area, Bhopal. Batch-verified for pH balance, viscosity, and consistent performance.
               </p>
               <div className="product-modal-specs">
-                <span>✓ Retail &amp; 5L–50L Bulk Packs</span>
+                <span>✓ Retail &amp; Bulk Packs</span>
                 <span>✓ Batch-Tested Quality</span>
                 <span>✓ Private Label Ready</span>
               </div>

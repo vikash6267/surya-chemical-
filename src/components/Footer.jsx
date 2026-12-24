@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useStore } from '../context/StoreContext';
 
+const FOOTER_SURYA = ['S', 'u', 'r', 'y', 'a'];
+const FOOTER_LAB = ['L', 'a', 'b'];
+
 export default function Footer() {
   const { settings } = useStore();
   return (
@@ -64,7 +67,64 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+      </div>
 
+      {/* Giant Animated 3D Glass "Surya Lab" Wordmark (Above Copyright Bar) */}
+      <motion.div
+        className="saf-footer-3d-glass-wrap"
+        aria-hidden="true"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.2 }}
+      >
+        <div className="saf-footer-3d-glass">
+          {FOOTER_SURYA.map((ch, idx) => (
+            <motion.span
+              key={`fs-${idx}`}
+              className="saf-3d-surya saf-intro-char"
+              variants={{
+                hidden: { opacity: 0, y: -95 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: {
+                    type: 'spring',
+                    stiffness: 260,
+                    damping: 18,
+                    delay: idx * 0.09,
+                  },
+                },
+              }}
+            >
+              {ch}
+            </motion.span>
+          ))}
+          <span className="saf-3d-space">&nbsp;</span>
+          {FOOTER_LAB.map((ch, idx) => (
+            <motion.strong
+              key={`fl-${idx}`}
+              className="saf-3d-lab saf-intro-char"
+              variants={{
+                hidden: { opacity: 0, y: -95 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: {
+                    type: 'spring',
+                    stiffness: 260,
+                    damping: 18,
+                    delay: (FOOTER_SURYA.length + idx) * 0.09,
+                  },
+                },
+              }}
+            >
+              {ch}
+            </motion.strong>
+          ))}
+        </div>
+      </motion.div>
+
+      <div className="container" style={{ paddingBottom: '22px' }}>
         <div className="footer-bottom">
           <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group.</span>
           <div className="footer-bottom-links">
@@ -76,22 +136,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-
-      {/* Giant Animated 3D Glass "Surya Lab" Wordmark */}
-      <motion.div
-        className="saf-footer-3d-glass-wrap"
-        aria-hidden="true"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="saf-footer-3d-glass">
-          <span className="saf-3d-surya">Surya</span>
-          <span className="saf-3d-space">&nbsp;</span>
-          <strong className="saf-3d-lab">Lab</strong>
-        </div>
-      </motion.div>
     </footer>
   );
 }

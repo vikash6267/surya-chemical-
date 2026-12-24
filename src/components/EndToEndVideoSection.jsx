@@ -24,37 +24,37 @@ export default function EndToEndVideoSection() {
             />
           </div>
 
-          {/* Right: Clean Minimal Copy + Scannable Key Specs */}
+          {/* Right: Clean Minimal Eco-Friendly Copy + Scannable Key Specs */}
           <div className="saf-video-copy">
-            <span className="saf-dot-kicker">• AUTOMATED PRODUCTION &amp; OEM</span>
+            <span className="saf-dot-kicker">• ECO-CONSCIOUS MANUFACTURING</span>
             <h2 className="saf-cond-heading" style={{ marginTop: '10px' }}>
-              <span className="saf-gold">FROM LAB FORMULA</span> TO YOUR LABEL.
+              <span className="saf-gold">CLEANER FORMULAS.</span> GREENER FUTURE.
             </h2>
             <p className="saf-video-p">
-              Turnkey private-label and bulk manufacturing at our Govindpura, Bhopal plant —
-              built for consistent quality at scale.
+              Eco-friendly formulations, biodegradable actives, and high-dilution concentrates
+              crafted responsibly at our Govindpura, Bhopal plant.
             </p>
 
             <div className="saf-video-specs">
               <div className="saf-video-spec-row">
                 <span>01</span>
                 <div>
-                  <strong>Automated Filling &amp; Capping</strong>
-                  <small>500ml retail bottles to 5L–50L institutional cans</small>
+                  <strong>Biodegradable &amp; Eco-Safe Actives</strong>
+                  <small>Gentle on surfaces, waterways &amp; everyday environments</small>
                 </div>
               </div>
               <div className="saf-video-spec-row">
                 <span>02</span>
                 <div>
-                  <strong>Batch-Verified Quality</strong>
-                  <small>pH, viscosity &amp; analytical stability tested</small>
+                  <strong>High-Dilution Concentrates</strong>
+                  <small>Engineered to reduce single-use plastic &amp; packaging waste</small>
                 </div>
               </div>
               <div className="saf-video-spec-row">
                 <span>03</span>
                 <div>
-                  <strong>Custom Formulation &amp; Dispatch</strong>
-                  <small>Fragrance matching, labeling &amp; pan-India delivery</small>
+                  <strong>Batch-Verified Purity &amp; Safety</strong>
+                  <small>pH-balanced, analytical stability tested &amp; ready for scale</small>
                 </div>
               </div>
             </div>

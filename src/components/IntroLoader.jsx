@@ -32,12 +32,13 @@ export default function IntroLoader() {
             <motion.span
               key={`s-${idx}`}
               className="saf-3d-surya saf-intro-char"
-              initial={{ opacity: 0, y: 34, rotateX: -70, scale: 0.86 }}
-              animate={{ opacity: 1, y: 0, rotateX: 8, scale: 1 }}
+              initial={{ opacity: 0, y: -85 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.45,
-                delay: idx * 0.08,
-                ease: [0.22, 1, 0.36, 1],
+                type: 'spring',
+                stiffness: 260,
+                damping: 18,
+                delay: idx * 0.09,
               }}
             >
               {ch}
@@ -50,12 +51,13 @@ export default function IntroLoader() {
             <motion.span
               key={`l-${idx}`}
               className="saf-3d-lab saf-intro-char"
-              initial={{ opacity: 0, y: 34, rotateX: -70, scale: 0.86 }}
-              animate={{ opacity: 1, y: 0, rotateX: 8, scale: 1 }}
+              initial={{ opacity: 0, y: -85 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.45,
-                delay: (SURYA_LETTERS.length + idx) * 0.08,
-                ease: [0.22, 1, 0.36, 1],
+                type: 'spring',
+                stiffness: 260,
+                damping: 18,
+                delay: (SURYA_LETTERS.length + idx) * 0.09,
               }}
             >
               {ch}
