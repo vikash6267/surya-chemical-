@@ -4,49 +4,46 @@ import { CATEGORIES as DEFAULT_CATEGORIES } from '../data/products';
 const StoreContext = createContext(null);
 
 const STORAGE_KEYS = {
-  CATEGORIES: 'surya_labs_categories_v1',
+  CATEGORIES: 'surya_labs_categories_v2',
   INQUIRIES: 'surya_labs_inquiries_v1',
   SETTINGS: 'surya_labs_settings_v1',
-  SERVICES: 'surya_labs_services_v1',
+  SERVICES: 'surya_labs_services_v2',
   GALLERY: 'surya_labs_gallery_v1',
 };
 
 const DEFAULT_SERVICES = [
   {
-    id: 'home-hygiene',
-    category: 'home',
-    image: '/assets/home-hygiene.jpg',
-    tag: 'Home & Surface',
-    title: 'Home Hygiene & Surface Care',
-    desc: 'High-efficacy disinfectants, multi-surface cleaners, and fabric care liquids engineered for spotless, fresh living spaces.',
-    meta: ['Surface & floor sanitizers', 'Kitchen & glass care', 'Botanical freshness'],
-  },
-  {
-    id: 'personal-care',
-    category: 'personal',
-    image: '/assets/products-care.jpg',
-    tag: 'Personal Wellness',
-    title: 'Skin & Personal Care',
-    desc: 'pH-balanced cleansers, moisturizing liquid hand washes, and gentle daily formulations crafted for everyday skin comfort.',
-    meta: ['pH-balanced bases', 'Gentle hydration', 'Refined fragrances'],
-  },
-  {
-    id: 'institutional-care',
+    id: 'srv-distribution',
     category: 'b2b',
-    image: '/assets/institutional-care.jpg',
-    tag: 'Commercial Grade',
-    title: 'Institutional & Hospitality',
-    desc: 'Concentrated hygiene systems tailored for hospitals, corporate offices, campuses, and hospitality partners.',
-    meta: ['High-dilution efficiency', '5L to 50L bulk packs', 'Reliable dispatch'],
+    image: '/assets/indian-floor-care.jpg',
+    tag: '01 / DISTRIBUTION',
+    title: 'Regional Distributorship',
+    desc: 'Specialized brand lines with reliable factory margins and steady Bhopal dispatch.',
+    meta: ['Pan-India supply', 'Factory margins', 'Steady dispatch'],
+    to: '/contact',
+    cta: 'Apply Now →',
   },
   {
-    id: 'private-label',
+    id: 'srv-institutional',
     category: 'b2b',
-    image: '/assets/private-label.jpg',
-    tag: 'Custom R&D',
-    title: 'Contract & Private Label',
-    desc: 'End-to-end bespoke formulation, stability testing, and turnkey manufacturing for emerging and established brands.',
+    image: '/assets/facility.jpg',
+    tag: '02 / INSTITUTIONAL',
+    title: 'Bulk Concentrates',
+    desc: 'High-dilution S1–S9 commercial systems and H2O Chlore water treatment supply.',
+    meta: ['S1–S9 concentrates', '5L to 50L bulk packs', 'H2O Chlore'],
+    to: '/solutions?brand=Surya%20Hygiene%20Professional#catalogue',
+    cta: 'View Bulk Range →',
+  },
+  {
+    id: 'srv-oem',
+    category: 'b2b',
+    image: '/assets/rnd-quality.jpg',
+    tag: '03 / CONTRACT MFG',
+    title: 'OEM & Private Label',
+    desc: 'Custom formulation, stability testing, and compliant packaging under your brand.',
     meta: ['Custom formula R&D', 'Batch documentation', 'Flexible MOQ'],
+    to: '/contact',
+    cta: 'Start OEM →',
   },
 ];
 
@@ -271,11 +268,13 @@ export function StoreProvider({ children }) {
       ...prev,
       {
         id: `srv-${Date.now()}`,
-        category: service.category || 'home',
-        image: service.image || '/assets/home-hygiene.jpg',
+        category: service.category || 'b2b',
+        image: service.image || '/assets/facility.jpg',
         tag: service.tag.trim(),
         title: service.title.trim(),
         desc: service.desc.trim(),
+        to: service.to?.trim() || '/contact',
+        cta: service.cta?.trim() || 'Inquire Now →',
         meta: service.metaText
           ? service.metaText.split(',').map((m) => m.trim()).filter(Boolean)
           : [],

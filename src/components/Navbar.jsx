@@ -139,9 +139,14 @@ export default function Navbar() {
               </svg>
             </button>
 
-            <Link to="/solutions#catalogue" className="botanical-nav-cta nav-cta-desktop" onClick={closeAll}>
-              Explore Catalog
-            </Link>
+            <a
+              href="/Surya-Labs-Catalog.pdf"
+              download="Surya-Labs-Catalog.pdf"
+              className="botanical-nav-cta nav-cta-desktop"
+              onClick={closeAll}
+            >
+              Download Catalog ↓
+            </a>
 
             <button
               type="button"
@@ -169,14 +174,15 @@ export default function Navbar() {
             <NavLink to="/about" onClick={closeAll}>About Us</NavLink>
             <NavLink to="/contact" onClick={closeAll}>Contact</NavLink>
             <NavLink to="/admin" onClick={closeAll}>Admin</NavLink>
-            <Link
-              to="/solutions#catalogue"
+            <a
+              href="/Surya-Labs-Catalog.pdf"
+              download="Surya-Labs-Catalog.pdf"
               className="botanical-nav-cta"
               style={{ justifyContent: 'center', marginTop: '8px' }}
               onClick={closeAll}
             >
-              Explore Catalog
-            </Link>
+              Download Catalog ↓
+            </a>
           </div>
         )}
       </header>

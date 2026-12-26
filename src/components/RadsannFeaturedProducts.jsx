@@ -127,13 +127,6 @@ export default function RadsannFeaturedProducts() {
               >
                 Main Products
               </button>
-              <button
-                type="button"
-                className={`saf-tab-btn${selectedCat === 'all' ? ' active' : ''}`}
-                onClick={() => setSelectedCat('all')}
-              >
-                All Products
-              </button>
 
               <select
                 className="saf-proj-select"
@@ -142,7 +135,6 @@ export default function RadsannFeaturedProducts() {
                 aria-label="Filter by product category"
               >
                 <option value="featured">Filter: Main Products</option>
-                <option value="all">Filter: All Categories</option>
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
                     {cat.id} — {cat.title} ({cat.items.length})

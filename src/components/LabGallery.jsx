@@ -32,8 +32,8 @@ export default function LabGallery() {
   const visibleProducts = useMemo(() => {
     if (!activeCategory) return [];
     const catPhoto =
-      CATEGORY_GALLERY_PHOTOS[activeCategory.id] ||
       activeCategory.image ||
+      CATEGORY_GALLERY_PHOTOS[activeCategory.id] ||
       '/assets/rnd-quality.jpg';
     return (activeCategory.items || []).map((item, idx) => ({
       ...item,
@@ -45,7 +45,18 @@ export default function LabGallery() {
   }, [activeCategory]);
 
   const handleSelectCategory = (id) => {
-    setActiveCatId((prev) => (prev === id ? null : id));
+    setActiveCatId((prev) => {
+      const next = prev === id ? null : id;
+      if (next) {
+        setTimeout(() => {
+          document.getElementById('gallery-products')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }, 60);
+      }
+      return next;
+    });
   };
 
   return (
@@ -68,7 +79,7 @@ export default function LabGallery() {
         <div className="saf-gal-cat-grid">
           {categories.map((cat) => {
             const isActive = activeCatId === cat.id;
-            const photo = CATEGORY_GALLERY_PHOTOS[cat.id] || cat.image || '/assets/rnd-quality.jpg';
+            const photo = cat.image || CATEGORY_GALLERY_PHOTOS[cat.id] || '/assets/rnd-quality.jpg';
             return (
               <button
                 key={cat.id}

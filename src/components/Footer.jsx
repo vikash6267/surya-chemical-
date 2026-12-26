@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useStore } from '../context/StoreContext';
 
@@ -7,6 +7,8 @@ const FOOTER_LAB = ['L', 'a', 'b'];
 
 export default function Footer() {
   const { settings } = useStore();
+  const { pathname } = useLocation();
+  const showSignatureBand = pathname === '/' || pathname === '/about';
   return (
     <footer className="footer saf-min-footer">
       <div className="container">
@@ -69,8 +71,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Final Deep Navy "Surya Lab" Brand-Signature Band */}
-      <div className="saf-navy-signature">
+      {/* Final "Surya Lab" Brand-Signature Band (Home & About Us only) */}
+      {showSignatureBand && (
+        <div className="saf-navy-signature">
         <div className="saf-navy-transition" aria-hidden="true" />
         <div className="saf-navy-glow" aria-hidden="true" />
 
@@ -192,17 +195,18 @@ export default function Footer() {
             </div>
           </motion.div>
         </motion.div>
+        </div>
+      )}
 
-        <div className="container saf-navy-bottom-container">
-          <div className="footer-bottom saf-navy-copyright">
-            <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group.</span>
-            <div className="footer-bottom-links">
-              <Link to="/solutions">Portfolio</Link>
-              <span>•</span>
-              <Link to="/science">Quality</Link>
-              <span>•</span>
-              <span>Bhopal 462023</span>
-            </div>
+      <div className="container saf-navy-bottom-container">
+        <div className="footer-bottom saf-navy-copyright">
+          <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group.</span>
+          <div className="footer-bottom-links">
+            <Link to="/solutions">Portfolio</Link>
+            <span>•</span>
+            <Link to="/science">Quality</Link>
+            <span>•</span>
+            <span>Bhopal 462023</span>
           </div>
         </div>
       </div>

@@ -4,20 +4,8 @@ import ProductCatalogue from '../components/ProductCatalogue';
 export default function SolutionsPage() {
   return (
     <>
-      <section className="page-banner">
-        <div className="container">
-          <span className="kicker">Product Portfolio</span>
-          <h1 className="display-heading">
-            Products across <span className="serif">all categories</span> &amp; brands.
-          </h1>
-          <p className="lead-copy">
-            Filter by category, brand, or product name across Home Care, Personal Care,
-            Institutional Cleaning, Water Treatment, and Specialty Chemicals.
-          </p>
-        </div>
-      </section>
-      <BrandsStrip />
       <ProductCatalogue />
+      <BrandsStrip />
     </>
   );
 }

@@ -53,21 +53,24 @@ export default function AdminPage() {
 
   // Service form state
   const [srvForm, setSrvForm] = useState({
-    category: 'home',
+    category: 'b2b',
     tag: '',
     title: '',
     desc: '',
+    cta: 'Inquire Now →',
+    to: '/contact',
     metaText: '',
-    image: '/assets/home-hygiene.jpg',
+    image: '/assets/facility.jpg',
   });
   const [srvNotice, setSrvNotice] = useState('');
 
-  // Gallery form state
-  const [galForm, setGalForm] = useState({
-    tag: '',
-    title: '',
-    desc: '',
-    image: '/assets/lab-glassware.jpg',
+  // Gallery product photo form state
+  const [galProdForm, setGalProdForm] = useState({
+    categoryId: '01',
+    sno: '',
+    name: '',
+    brand: BRANDS[0].name,
+    image: '/assets/gal-cat-01.jpg',
   });
   const [galNotice, setGalNotice] = useState('');
 
@@ -148,39 +151,40 @@ export default function AdminPage() {
     e.preventDefault();
     if (!srvForm.title.trim() || !srvForm.tag.trim()) return;
     addService(srvForm);
-    setSrvNotice(`Added service "${srvForm.title.trim()}".`);
+    setSrvNotice(`Added service "${srvForm.title.trim()}" to Home B2B section.`);
     setSrvForm({
-      category: 'home',
+      category: 'b2b',
       tag: '',
       title: '',
       desc: '',
+      cta: 'Inquire Now →',
+      to: '/contact',
       metaText: '',
-      image: '/assets/home-hygiene.jpg',
+      image: '/assets/facility.jpg',
     });
     setTimeout(() => setSrvNotice(''), 3500);
   };
 
-  const handleAddGallery = (e) => {
+  const handleAddGalleryProduct = (e) => {
     e.preventDefault();
-    if (!galForm.title.trim() || !galForm.tag.trim()) return;
-    addGalleryItem(galForm);
-    setGalNotice(`Added "${galForm.title.trim()}" to Gallery.`);
-    setGalForm({
-      tag: '',
-      title: '',
-      desc: '',
-      image: '/assets/lab-glassware.jpg',
-    });
+    if (!galProdForm.sno.trim() || !galProdForm.name.trim()) return;
+    addProduct(galProdForm.categoryId, galProdForm);
+    setGalNotice(`Added "${galProdForm.name.trim()}" with photo to Category ${galProdForm.categoryId} in Gallery.`);
+    setGalProdForm((prev) => ({
+      ...prev,
+      sno: '',
+      name: '',
+    }));
     setTimeout(() => setGalNotice(''), 3500);
   };
 
-  const handleGalleryFileUpload = (e) => {
+  const handleGalProdFileUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        setGalForm((g) => ({ ...g, image: reader.result }));
+        setGalProdForm((g) => ({ ...g, image: reader.result }));
       }
     };
     reader.readAsDataURL(file);
@@ -759,26 +763,37 @@ export default function AdminPage() {
                     />
                   </div>
                   <div className="field">
-                    <label htmlFor="srvTag">Badge Tag *</label>
+                    <label htmlFor="srvTag">Code / Badge Tag *</label>
                     <input
                       id="srvTag"
                       type="text"
-                      placeholder="e.g. Industrial R&D"
+                      placeholder="e.g. 04 / EXPORT SUPPLY"
                       value={srvForm.tag}
                       onChange={(e) => setSrvForm((s) => ({ ...s, tag: e.target.value }))}
                       required
                     />
                   </div>
                   <div className="field">
-                    <label htmlFor="srvCat">Division Filter</label>
+                    <label htmlFor="srvCta">Button Label</label>
+                    <input
+                      id="srvCta"
+                      type="text"
+                      placeholder="e.g. Apply Now →"
+                      value={srvForm.cta}
+                      onChange={(e) => setSrvForm((s) => ({ ...s, cta: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="srvTo">Button Link</label>
                     <select
-                      id="srvCat"
-                      value={srvForm.category}
-                      onChange={(e) => setSrvForm((s) => ({ ...s, category: e.target.value }))}
+                      id="srvTo"
+                      value={srvForm.to}
+                      onChange={(e) => setSrvForm((s) => ({ ...s, to: e.target.value }))}
                     >
-                      <option value="home">Home &amp; Hygiene</option>
-                      <option value="personal">Personal Care</option>
-                      <option value="b2b">Institutional &amp; B2B</option>
+                      <option value="/contact">Contact / Quote Form</option>
+                      <option value="/solutions">Products Catalog</option>
+                      <option value="/gallery">Gallery</option>
+                      <option value="/science">Quality &amp; R&amp;D</option>
                     </select>
                   </div>
                   <div className="field">
@@ -895,84 +910,85 @@ export default function AdminPage() {
               <div className="admin-panel-card">
                 <div className="admin-card-head">
                   <div>
-                    <h3>Add Laboratory / Product Gallery Photo</h3>
-                    <p>Upload a photo from your device or choose from existing assets.</p>
+                    <h3>Add Product Photo to Gallery Category</h3>
+                    <p>Adds a new product with its photo directly to the selected Gallery &amp; Products category.</p>
                   </div>
-                  <button type="button" onClick={resetGallery} className="pill-btn pill-btn-outline pill-btn-sm">
+                  <button type="button" onClick={resetCatalog} className="pill-btn pill-btn-outline pill-btn-sm">
                     Reset Default Gallery
                   </button>
                 </div>
 
-                <form onSubmit={handleAddGallery} className="admin-add-grid">
+                <form onSubmit={handleAddGalleryProduct} className="admin-add-grid">
                   <div className="field">
-                    <label htmlFor="galTitle">Photo Title *</label>
-                    <input
-                      id="galTitle"
-                      type="text"
-                      placeholder="e.g. Quality Testing Bench"
-                      value={galForm.title}
-                      onChange={(e) => setGalForm((g) => ({ ...g, title: e.target.value }))}
-                      required
-                    />
-                  </div>
-                  <div className="field">
-                    <label htmlFor="galTag">Category Tag *</label>
-                    <input
-                      id="galTag"
-                      type="text"
-                      placeholder="e.g. Lab Equipment"
-                      value={galForm.tag}
-                      onChange={(e) => setGalForm((g) => ({ ...g, tag: e.target.value }))}
-                      required
-                    />
-                  </div>
-                  <div className="field">
-                    <label htmlFor="galSelect">Select Asset Photo</label>
+                    <label htmlFor="galCatSelect">Gallery Category *</label>
                     <select
-                      id="galSelect"
-                      value={galForm.image.startsWith('data:') ? '' : galForm.image}
-                      onChange={(e) => setGalForm((g) => ({ ...g, image: e.target.value }))}
+                      id="galCatSelect"
+                      value={galProdForm.categoryId}
+                      onChange={(e) => setGalProdForm((g) => ({ ...g, categoryId: e.target.value }))}
                     >
-                      <option value="/assets/lab-glassware.jpg">Lab Glassware</option>
-                      <option value="/assets/lab-testing.jpg">Analytical Testing</option>
-                      <option value="/assets/pg-lifestyle.jpg">Home Lifestyle</option>
-                      <option value="/assets/cat-chemicals-lab.jpg">Specialty Chemicals Lab</option>
-                      <option value="/assets/cat-laundry.jpg">Laundry &amp; Fabric Care</option>
-                      <option value="/assets/cat-auto-care.jpg">Automotive Care</option>
-                      <option value="/assets/facility.jpg">Manufacturing Facility</option>
+                      {categories.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.id} — {c.title}
+                        </option>
+                      ))}
                     </select>
                   </div>
                   <div className="field">
-                    <label htmlFor="galUpload">Or Upload Photo from Device</label>
+                    <label htmlFor="galProdSno">Product Code *</label>
+                    <input
+                      id="galProdSno"
+                      type="text"
+                      placeholder="e.g. 086"
+                      value={galProdForm.sno}
+                      onChange={(e) => setGalProdForm((g) => ({ ...g, sno: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="galProdName">Product Name *</label>
+                    <input
+                      id="galProdName"
+                      type="text"
+                      placeholder="e.g. Surya Power Gel"
+                      value={galProdForm.name}
+                      onChange={(e) => setGalProdForm((g) => ({ ...g, name: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="galProdBrand">Brand *</label>
+                    <select
+                      id="galProdBrand"
+                      value={galProdForm.brand}
+                      onChange={(e) => setGalProdForm((g) => ({ ...g, brand: e.target.value }))}
+                    >
+                      {BRANDS.map((b) => (
+                        <option key={b.name} value={b.name}>
+                          {b.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="galUpload">Upload Photo from Device *</label>
                     <input
                       id="galUpload"
                       type="file"
                       accept="image/*"
-                      onChange={handleGalleryFileUpload}
+                      onChange={handleGalProdFileUpload}
                     />
                   </div>
-                  <div className="field full" style={{ flexDirection: 'row', alignItems: 'center', gap: '14px' }}>
+                  <div className="field" style={{ flexDirection: 'row', alignItems: 'center', gap: '14px' }}>
                     <img
-                      src={galForm.image}
+                      src={galProdForm.image}
                       alt="Gallery preview"
                       style={{ width: '96px', height: '64px', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--hairline)' }}
                     />
-                    <span className="admin-sub-meta">Selected gallery photo preview</span>
-                  </div>
-                  <div className="field full">
-                    <label htmlFor="galDesc">Caption / Description *</label>
-                    <textarea
-                      id="galDesc"
-                      rows="2"
-                      placeholder="Describe what this photo shows..."
-                      value={galForm.desc}
-                      onChange={(e) => setGalForm((g) => ({ ...g, desc: e.target.value }))}
-                      required
-                    />
+                    <span className="admin-sub-meta">Selected photo preview</span>
                   </div>
                   <div className="field full" style={{ marginBottom: 0 }}>
                     <button type="submit" className="pill-btn pill-btn-primary pill-btn-sm">
-                      + Add to Gallery
+                      + Add Product Photo to Gallery
                     </button>
                   </div>
                 </form>
@@ -981,23 +997,30 @@ export default function AdminPage() {
 
               <div className="admin-panel-card">
                 <div className="admin-card-head">
-                  <h3>Gallery Items ({gallery.length})</h3>
+                  <div>
+                    <h3>14 Category Gallery Photos ({categories.length})</h3>
+                    <p>Change the cover photo of any category shown on the Gallery &amp; Products pages.</p>
+                  </div>
                 </div>
                 <div className="admin-gallery-grid">
-                  {gallery.map((item) => (
-                    <div className="admin-gallery-item" key={item.id}>
-                      <img src={item.image} alt={item.title} />
+                  {categories.map((cat) => (
+                    <div className="admin-gallery-item" key={cat.id}>
+                      <img src={cat.image} alt={cat.title} />
                       <div className="admin-gallery-body">
-                        <span className="admin-sub-meta">{item.tag}</span>
-                        <strong>{item.title}</strong>
-                        <button
-                          type="button"
-                          onClick={() => deleteGalleryItem(item.id)}
-                          className="admin-delete-btn"
-                          style={{ marginTop: '8px', width: 'fit-content' }}
+                        <span className="admin-sub-meta">Category {cat.id} • {cat.items.length} Products</span>
+                        <strong>{cat.title}</strong>
+                        <label
+                          className="pill-btn pill-btn-outline pill-btn-sm"
+                          style={{ marginTop: '8px', width: 'fit-content', cursor: 'pointer' }}
                         >
-                          Remove
-                        </button>
+                          Change Photo
+                          <input
+                            type="file"
+                            accept="image/*"
+                            style={{ display: 'none' }}
+                            onChange={(e) => handleCategoryFileUpload(cat.id, e)}
+                          />
+                        </label>
                       </div>
                     </div>
                   ))}

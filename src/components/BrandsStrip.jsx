@@ -61,9 +61,6 @@ export default function BrandsStrip() {
               Specialized brands across home hygiene, personal care, water treatment &amp; industrial solutions.
             </p>
           </div>
-          <Link to="/solutions#catalogue" className="pill-btn pill-btn-primary">
-            Explore All Products →
-          </Link>
         </div>
 
         <div className="filter-bar" role="tablist" aria-label="Filter brands by business group" style={{ marginBottom: '28px' }}>

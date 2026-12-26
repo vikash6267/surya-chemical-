@@ -1,40 +1,38 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BRANDS } from '../data/products';
 import { useStore } from '../context/StoreContext';
 
-const BRAND_MAP = Object.fromEntries(BRANDS.map((b) => [b.name, b]));
-
-const CATEGORY_REAL_PHOTO = {
-  '01': '/assets/indian-laundry-care.jpg',
-  '02': '/assets/indian-floor-care.jpg',
-  '03': '/assets/indian-bathroom-care.jpg',
-  '04': '/assets/real-dishwash-kitchen.jpg',
-  '05': '/assets/real-hand-wash.jpg',
-  '06': '/assets/indian-air-care.jpg',
-  '07': '/assets/real-deep-phenyl.jpg',
-  '08': '/assets/real-pool-water.jpg',
-  '09': '/assets/rnd-quality.jpg',
-  '10': '/assets/real-deep-phenyl.jpg',
-  '11': '/assets/cat-auto-care.jpg',
-  '12': '/assets/cat-chemicals-lab.jpg',
-  '13': '/assets/mosaic-water-purity.jpg',
-  '14': '/assets/mosaic-home-luxury.jpg',
+const CATEGORY_GALLERY_PHOTOS = {
+  '01': '/assets/gal-cat-01.jpg',
+  '02': '/assets/gal-cat-02.jpg?v=2',
+  '03': '/assets/gal-cat-03.jpg?v=2',
+  '04': '/assets/gal-cat-04.jpg',
+  '05': '/assets/gal-cat-05.jpg',
+  '06': '/assets/gal-cat-06.jpg',
+  '07': '/assets/gal-cat-07.jpg',
+  '08': '/assets/gal-cat-08.jpg',
+  '09': '/assets/gal-cat-09.jpg',
+  '10': '/assets/gal-cat-10.jpg',
+  '11': '/assets/gal-cat-11.jpg',
+  '12': '/assets/gal-cat-12.jpg',
+  '13': '/assets/gal-cat-13.jpg',
+  '14': '/assets/gal-cat-14.jpg',
 };
 
 export default function ProductCatalogue() {
-  const { categories: CATEGORIES } = useStore();
+  const { categories: CATEGORIES = [] } = useStore();
   const [searchParams] = useSearchParams();
   const initialBrand = searchParams.get('brand') || 'All';
 
   const [selectedBrand, setSelectedBrand] = useState(initialBrand);
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [activeCatId, setActiveCatId] = useState('01');
   const [query, setQuery] = useState('');
-  const [activeProduct, setActiveProduct] = useState(null);
+  const [lightboxItem, setLightboxItem] = useState(null);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setActiveProduct(null);
+      if (e.key === 'Escape') setLightboxItem(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -46,199 +44,188 @@ export default function ProductCatalogue() {
   }, [searchParams]);
 
   const normalizedQuery = query.trim().toLowerCase();
+  const isSearchingOrBranded = Boolean(normalizedQuery || selectedBrand !== 'All');
 
-  const filteredCategories = CATEGORIES.filter(
-    (cat) => selectedCategory === 'All' || cat.id === selectedCategory
-  )
-    .map((cat) => {
-      const items = cat.items.filter((item) => {
+  const activeCategory = useMemo(
+    () => CATEGORIES.find((c) => c.id === activeCatId) || CATEGORIES[0] || null,
+    [CATEGORIES, activeCatId]
+  );
+
+  const visibleProducts = useMemo(() => {
+    const list = [];
+    CATEGORIES.forEach((cat) => {
+      if (!isSearchingOrBranded && activeCategory && cat.id !== activeCategory.id) return;
+      const catPhoto =
+        cat.image || CATEGORY_GALLERY_PHOTOS[cat.id] || '/assets/rnd-quality.jpg';
+      (cat.items || []).forEach((item, idx) => {
         const matchesBrand = selectedBrand === 'All' || item.brand === selectedBrand;
         const matchesQuery =
           !normalizedQuery ||
           item.name.toLowerCase().includes(normalizedQuery) ||
           item.brand.toLowerCase().includes(normalizedQuery) ||
-          item.sno.includes(normalizedQuery) ||
+          (item.sno && item.sno.includes(normalizedQuery)) ||
           cat.title.toLowerCase().includes(normalizedQuery);
-        return matchesBrand && matchesQuery;
+        if (matchesBrand && matchesQuery) {
+          list.push({
+            ...item,
+            key: `${cat.id}-${item.sno || idx}`,
+            catId: cat.id,
+            catTitle: cat.title,
+            photo: item.image || catPhoto,
+          });
+        }
       });
-      return { ...cat, items };
-    })
-    .filter((cat) => cat.items.length > 0);
+    });
+    return list;
+  }, [CATEGORIES, activeCategory, selectedBrand, normalizedQuery, isSearchingOrBranded]);
 
-  const totalShown = filteredCategories.reduce((sum, c) => sum + c.items.length, 0);
+  const resetFilters = () => {
+    setSelectedBrand('All');
+    setQuery('');
+    setActiveCatId('01');
+  };
 
   return (
-    <section className="section-pad section-stone" id="catalogue">
-      <div className="container">
-        <div className="catalogue-header reveal">
-          <div>
-            <div className="galaxy-section-head" style={{ marginBottom: '8px' }}>
-              <h2 className="display-heading">
-                Complete Product <span className="serif">Portfolio</span> across {CATEGORIES.length} categories.
-              </h2>
-            </div>
-            <p className="lead-copy" style={{ marginTop: '12px' }}>
-              Filter by any of our 7 Surya Labs brands, browse by category, or search by product name
-              and serial number.
-            </p>
-          </div>
-          <div className="catalogue-count-badge">
-            <strong>{totalShown}</strong>
-            <span>Products Shown</span>
-          </div>
-        </div>
-
-        <div className="catalogue-controls reveal visible">
-          <div className="catalogue-search-row catalogue-3col">
+    <section className="saf-cat-directory" id="catalogue">
+      <div className="saf-container">
+        {/* Search & Brand Filter Bar */}
+        <div className="saf-cat-toolbar">
+          <div className="saf-cat-search-wrap">
             <input
               type="search"
               className="catalogue-search"
-              placeholder="Search products (e.g. Hand Wash, TCCA, Phenyl, S1, 001)..."
+              placeholder="Search products by name, brand, or code (e.g. Hand Wash, TCCA, Phenyl)..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search products"
             />
-            <select
-              className="catalogue-select"
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              aria-label="Filter by category"
-            >
-              <option value="All">All Categories</option>
-              {CATEGORIES.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {cat.id} — {cat.title}
-                </option>
-              ))}
-            </select>
-            <select
-              className="catalogue-select"
-              value={selectedBrand}
-              onChange={(e) => setSelectedBrand(e.target.value)}
-              aria-label="Filter by brand"
-            >
-              <option value="All">All Brands</option>
-              {BRANDS.map((brand) => (
-                <option key={brand.name} value={brand.name}>
-                  {brand.name}
-                </option>
-              ))}
-            </select>
           </div>
-
-          {(selectedCategory !== 'All' || selectedBrand !== 'All' || query.trim()) && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '12px', flexWrap: 'wrap', gap: '10px' }}>
-              <span style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                Showing {totalShown} product{totalShown === 1 ? '' : 's'}
-                {selectedBrand !== 'All' ? ` • ${selectedBrand}` : ''}
-                {selectedCategory !== 'All' ? ` • Category ${selectedCategory}` : ''}
-              </span>
-              <button
-                type="button"
-                className="pill-btn pill-btn-outline pill-btn-sm"
-                onClick={() => {
-                  setSelectedBrand('All');
-                  setSelectedCategory('All');
-                  setQuery('');
-                }}
-              >
-                Reset Filters ✕
-              </button>
-            </div>
+          <select
+            className="saf-proj-select"
+            value={selectedBrand}
+            onChange={(e) => setSelectedBrand(e.target.value)}
+            aria-label="Filter by brand"
+          >
+            <option value="All">All Brands</option>
+            {BRANDS.map((b) => (
+              <option key={b.name} value={b.name}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+          {isSearchingOrBranded && (
+            <button type="button" className="saf-gal-reset-btn" onClick={resetFilters}>
+              Clear Filter ✕
+            </button>
           )}
         </div>
 
-        {filteredCategories.length === 0 ? (
-          <div className="catalogue-empty">
-            <p>No products matched your current filter. Try clearing the search or selecting All Brands.</p>
-            <button
-              type="button"
-              className="pill-btn pill-btn-primary pill-btn-sm"
-              onClick={() => {
-                setSelectedBrand('All');
-                setSelectedCategory('All');
-                setQuery('');
-              }}
-            >
-              Reset Filters
-            </button>
+        {/* Horizontal Category Pill Tabs (distinct from Gallery) */}
+        {!isSearchingOrBranded && (
+          <div className="saf-cat-pill-bar" role="tablist" aria-label="Product Categories">
+            {CATEGORIES.map((cat) => {
+              const isActive = activeCategory?.id === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCatId(cat.id)}
+                  className={`saf-cat-pill ${isActive ? 'active' : ''}`}
+                >
+                  <span className="saf-cat-pill-num">{cat.id}</span>
+                  <span>{cat.title}</span>
+                </button>
+              );
+            })}
           </div>
+        )}
+
+        {/* Active Category Spotlight Banner */}
+        {!isSearchingOrBranded && activeCategory && (
+          <div className="saf-cat-spotlight">
+            <div className="saf-cat-spotlight-img">
+              <img
+                src={
+                  activeCategory.image ||
+                  CATEGORY_GALLERY_PHOTOS[activeCategory.id] ||
+                  '/assets/rnd-quality.jpg'
+                }
+                alt={activeCategory.title}
+              />
+            </div>
+            <div className="saf-cat-spotlight-info">
+              <span className="saf-gal-prod-eyebrow">CATEGORY {activeCategory.id}</span>
+              <h3>{activeCategory.title}</h3>
+              <p>
+                Batch-verified formulations available in retail packs, institutional cans, and bulk OEM supply.
+              </p>
+              <div className="saf-cat-spotlight-meta">
+                <span>{visibleProducts.length} Formulations</span>
+                <Link to="/contact" className="saf-gal-inq-link">
+                  Request Category Quote →
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Search/Brand Results Header */}
+        {isSearchingOrBranded && (
+          <div className="saf-gal-prod-header" style={{ borderTop: 'none', paddingTop: 0 }}>
+            <div>
+              <span className="saf-gal-prod-eyebrow">CATALOG SEARCH</span>
+              <h3 className="saf-gal-prod-heading">
+                Matching Formulations
+                <span className="saf-gal-prod-badge">{visibleProducts.length} Items</span>
+              </h3>
+            </div>
+          </div>
+        )}
+
+        {/* Product Cards Grid */}
+        {visibleProducts.length === 0 ? (
+          <p className="saf-gal-sub" style={{ padding: '24px 0' }}>
+            No products matched your current search or brand filter.
+          </p>
         ) : (
-          <div className={`catalogue-grid${filteredCategories.length === 1 ? ' single-category' : ''}`}>
-            {filteredCategories.map((cat) => (
-              <article className="catalogue-card reveal visible" key={cat.id}>
-                {(CATEGORY_REAL_PHOTO[cat.id] || cat.image) && (
-                  <div className="catalogue-card-media">
-                    <img src={cat.image?.startsWith('data:') ? cat.image : CATEGORY_REAL_PHOTO[cat.id] || cat.image} alt={cat.title} />
-                  </div>
-                )}
-                <div className="catalogue-card-head">
-                  <div>
-                    <span className="cat-num">{cat.id}</span>
-                    <h3>{cat.title}</h3>
-                  </div>
-                  <span className="cat-count">{cat.items.length} items</span>
+          <div className="saf-gal-prod-grid">
+            {visibleProducts.map((prod) => (
+              <article key={prod.key} className="saf-gal-prod-card">
+                <div
+                  className="saf-gal-prod-img-wrap"
+                  onClick={() => setLightboxItem(prod)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setLightboxItem(prod);
+                    }
+                  }}
+                  aria-label={`View ${prod.name}`}
+                >
+                  <img src={prod.photo} alt={prod.name} loading="lazy" />
+                  <span className="saf-gal-prod-brand">{prod.brand}</span>
                 </div>
-
-                <div className="catalogue-table">
-                  {cat.items.map((item) => {
-                    const style = BRAND_MAP[item.brand] || {
-                      color: '#3d5a47',
-                      bg: '#ece7df',
-                    };
-                    const itemPhoto = item.image?.startsWith('data:')
-                      ? item.image
-                      : CATEGORY_REAL_PHOTO[cat.id] || item.image || cat.image;
-
-                    return (
-                      <div
-                        className="catalogue-row catalogue-row-clickable"
-                        key={item.sno}
-                        role="button"
-                        tabIndex={0}
-                        onClick={() =>
-                          setActiveProduct({
-                            ...item,
-                            photo: itemPhoto,
-                            categoryId: cat.id,
-                            categoryTitle: cat.title,
-                          })
-                        }
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            setActiveProduct({
-                              ...item,
-                              photo: itemPhoto,
-                              categoryId: cat.id,
-                              categoryTitle: cat.title,
-                            });
-                          }
-                        }}
-                      >
-                        <span className="item-sno">{item.sno}</span>
-                        <div className="item-main-wrap">
-                          <img
-                            src={itemPhoto}
-                            alt={item.name}
-                            className="item-thumb"
-                          />
-                          <div className="item-main">
-                            <span className="item-name">{item.name}</span>
-                            <span
-                              className="item-brand-pill"
-                              style={{ color: style.color, backgroundColor: style.bg }}
-                            >
-                              {item.brand}
-                            </span>
-                          </div>
-                        </div>
-                        <span className="item-inquire">
-                          View →
-                        </span>
-                      </div>
-                    );
-                  })}
+                <div className="saf-gal-prod-body">
+                  <span className="saf-gal-prod-cat">
+                    #{prod.sno} · {prod.catTitle}
+                  </span>
+                  <h4 className="saf-gal-prod-name">{prod.name}</h4>
+                  <div className="saf-gal-prod-footer">
+                    <button
+                      type="button"
+                      className="saf-gal-zoom-btn"
+                      onClick={() => setLightboxItem(prod)}
+                    >
+                      Quick View
+                    </button>
+                    <Link to="/contact" className="saf-gal-inq-link">
+                      Bulk Quote →
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}
@@ -246,61 +233,44 @@ export default function ProductCatalogue() {
         )}
       </div>
 
-      {/* Product Detail Modal for All 85 Products */}
-      {activeProduct && (
+      {/* Lightbox Modal */}
+      {lightboxItem && (
         <div
-          className="unilever-story-modal-backdrop"
+          className="saf-gal-lightbox"
+          onClick={() => setLightboxItem(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={activeProduct.name}
-          onClick={() => setActiveProduct(null)}
         >
-          <div className="unilever-story-modal product-detail-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="saf-gal-lightbox-card"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
-              className="unilever-story-close"
-              onClick={() => setActiveProduct(null)}
-              aria-label="Close product details"
+              className="saf-gal-lightbox-close"
+              onClick={() => setLightboxItem(null)}
+              aria-label="Close preview"
             >
               ✕
             </button>
-            <img src={activeProduct.photo} alt={activeProduct.name} />
-            <div className="unilever-story-modal-body">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '10px' }}>
-                <span className="kicker" style={{ marginBottom: 0 }}>
-                  #{activeProduct.sno} • {activeProduct.categoryId} {activeProduct.categoryTitle}
-                </span>
-              </div>
-              <h3 style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: '1.55rem', fontWeight: 500 }}>
-                {activeProduct.name}
-              </h3>
-              <p style={{ marginBottom: '16px' }}>
-                Formulated under <strong>{activeProduct.brand}</strong> at Surya Labs, Govindpura Industrial Area, Bhopal. Batch-verified for pH balance, viscosity, and consistent performance.
+            <div className="saf-gal-lightbox-img">
+              <img src={lightboxItem.photo} alt={lightboxItem.name} />
+            </div>
+            <div className="saf-gal-lightbox-info">
+              <span className="saf-gal-prod-cat">
+                #{lightboxItem.sno} · {lightboxItem.catTitle}
+              </span>
+              <h3>{lightboxItem.name}</h3>
+              <p>
+                Brand: <strong>{lightboxItem.brand}</strong> • Bulk &amp; Private Label Available
               </p>
-              <div className="product-modal-specs">
-                <span>✓ Retail &amp; Bulk Packs</span>
-                <span>✓ Batch-Tested Quality</span>
-                <span>✓ Private Label Ready</span>
-              </div>
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '20px' }}>
-                <Link
-                  to="/contact"
-                  className="pill-btn pill-btn-primary"
-                  onClick={() => setActiveProduct(null)}
-                >
-                  Request Bulk Quote →
-                </Link>
-                <a
-                  href={`https://wa.me/919303136088?text=${encodeURIComponent(
-                    `Hello Surya Labs, I would like pricing and pack details for #${activeProduct.sno} ${activeProduct.name} (${activeProduct.brand}).`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pill-btn pill-btn-outline"
-                >
-                  Inquire on WhatsApp
-                </a>
-              </div>
+              <Link
+                to="/contact"
+                className="saf-btn saf-btn-gold"
+                onClick={() => setLightboxItem(null)}
+              >
+                Request Bulk Quote →
+              </Link>
             </div>
           </div>
         </div>

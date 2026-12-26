@@ -1,34 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-
-const B2B_PILLARS = [
-  {
-    code: '01 / DISTRIBUTION',
-    title: 'Regional Distributorship',
-    desc: 'Specialized brand lines with reliable factory margins and steady Bhopal dispatch.',
-    image: '/assets/indian-floor-care.jpg',
-    to: '/contact',
-    cta: 'Apply Now →',
-  },
-  {
-    code: '02 / INSTITUTIONAL',
-    title: 'Bulk Concentrates',
-    desc: 'High-dilution S1–S9 commercial systems and H2O Chlore water treatment supply.',
-    image: '/assets/facility.jpg',
-    to: '/solutions?brand=Surya%20Hygiene%20Professional#catalogue',
-    cta: 'View Bulk Range →',
-  },
-  {
-    code: '03 / CONTRACT MFG',
-    title: 'OEM & Private Label',
-    desc: 'Custom formulation, stability testing, and compliant packaging under your brand.',
-    image: '/assets/rnd-quality.jpg',
-    to: '/contact',
-    cta: 'Start OEM →',
-  },
-];
+import { useStore } from '../context/StoreContext';
 
 export default function B2BSolutions() {
+  const { services = [] } = useStore();
+
   return (
     <section className="zoo-section zoo-section-light b2b-pillars-section" id="b2b">
       <div className="container">
@@ -44,9 +20,9 @@ export default function B2BSolutions() {
         </div>
 
         <div className="b2b-grid-3">
-          {B2B_PILLARS.map((item, idx) => (
+          {services.map((item, idx) => (
             <motion.article
-              key={item.code}
+              key={item.id || item.tag || idx}
               className="b2b-card saf-b2b-visual-card"
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -58,10 +34,11 @@ export default function B2BSolutions() {
               </div>
 
               <div className="saf-b2b-card-body">
+                <span className="saf-b2b-code">{item.tag || `0${idx + 1} / SERVICE`}</span>
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
-                <Link to={item.to} className="b2b-card-link">
-                  {item.cta}
+                <Link to={item.to || '/contact'} className="saf-b2b-link">
+                  {item.cta || 'Inquire Now →'}
                 </Link>
               </div>
             </motion.article>
