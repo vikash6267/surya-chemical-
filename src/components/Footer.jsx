@@ -69,70 +69,140 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant Animated 3D Glass "Surya Lab" Wordmark (Above Copyright Bar) */}
-      <motion.div
-        className="saf-footer-3d-glass-wrap"
-        aria-hidden="true"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: false, amount: 0.2 }}
-      >
-        <div className="saf-footer-3d-glass">
-          {FOOTER_SURYA.map((ch, idx) => (
-            <motion.span
-              key={`fs-${idx}`}
-              className="saf-3d-surya saf-intro-char"
-              variants={{
-                hidden: { opacity: 0, y: -95 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: {
-                    type: 'spring',
-                    stiffness: 260,
-                    damping: 18,
-                    delay: idx * 0.09,
-                  },
-                },
-              }}
-            >
-              {ch}
-            </motion.span>
-          ))}
-          <span className="saf-3d-space">&nbsp;</span>
-          {FOOTER_LAB.map((ch, idx) => (
-            <motion.strong
-              key={`fl-${idx}`}
-              className="saf-3d-lab saf-intro-char"
-              variants={{
-                hidden: { opacity: 0, y: -95 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: {
-                    type: 'spring',
-                    stiffness: 260,
-                    damping: 18,
-                    delay: (FOOTER_SURYA.length + idx) * 0.09,
-                  },
-                },
-              }}
-            >
-              {ch}
-            </motion.strong>
-          ))}
-        </div>
-      </motion.div>
+      {/* Final Deep Navy "Surya Lab" Brand-Signature Band */}
+      <div className="saf-navy-signature">
+        <div className="saf-navy-transition" aria-hidden="true" />
+        <div className="saf-navy-glow" aria-hidden="true" />
 
-      <div className="container" style={{ paddingBottom: '22px' }}>
-        <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group.</span>
-          <div className="footer-bottom-links">
-            <Link to="/solutions">Portfolio</Link>
-            <span>•</span>
-            <Link to="/science">Quality</Link>
-            <span>•</span>
-            <span>Bhopal 462023</span>
+        {/* Thin Golden Flowing Wave Lines Behind & Beneath Text */}
+        <svg
+          className="saf-navy-waves"
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="safGoldWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(212, 175, 55, 0)" />
+              <stop offset="30%" stopColor="rgba(247, 227, 181, 0.45)" />
+              <stop offset="50%" stopColor="rgba(212, 175, 55, 0.75)" />
+              <stop offset="70%" stopColor="rgba(247, 227, 181, 0.45)" />
+              <stop offset="100%" stopColor="rgba(212, 175, 55, 0)" />
+            </linearGradient>
+            <linearGradient id="safGoldWave2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(197, 164, 126, 0)" />
+              <stop offset="35%" stopColor="rgba(227, 200, 164, 0.3)" />
+              <stop offset="65%" stopColor="rgba(247, 227, 181, 0.55)" />
+              <stop offset="100%" stopColor="rgba(197, 164, 126, 0)" />
+            </linearGradient>
+          </defs>
+          <path
+            className="saf-wave-path saf-wave-a"
+            d="M-60,168 C220,96 480,236 760,154 C1040,72 1260,210 1500,142"
+            fill="none"
+            stroke="url(#safGoldWave1)"
+            strokeWidth="1.4"
+          />
+          <path
+            className="saf-wave-path saf-wave-b"
+            d="M-60,206 C260,268 540,118 820,196 C1100,274 1300,138 1500,188"
+            fill="none"
+            stroke="url(#safGoldWave2)"
+            strokeWidth="1.15"
+          />
+          <path
+            className="saf-wave-path saf-wave-c"
+            d="M-60,254 C300,210 560,286 880,242 C1180,198 1340,268 1500,236"
+            fill="none"
+            stroke="url(#safGoldWave1)"
+            strokeWidth="0.95"
+          />
+        </svg>
+
+        <motion.div
+          className="saf-navy-wordmark-wrap"
+          aria-hidden="true"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.25 }}
+        >
+          <div className="saf-navy-wordmark">
+            {FOOTER_SURYA.map((ch, idx) => (
+              <motion.span
+                key={`fs-${idx}`}
+                className="saf-navy-surya saf-intro-char"
+                variants={{
+                  hidden: { opacity: 0, y: -90 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: {
+                      type: 'spring',
+                      stiffness: 260,
+                      damping: 18,
+                      delay: idx * 0.09,
+                    },
+                  },
+                }}
+              >
+                {ch}
+              </motion.span>
+            ))}
+            <span className="saf-navy-space">&nbsp;</span>
+            {FOOTER_LAB.map((ch, idx) => (
+              <motion.strong
+                key={`fl-${idx}`}
+                className="saf-navy-lab saf-intro-char"
+                variants={{
+                  hidden: { opacity: 0, y: -90 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: {
+                      type: 'spring',
+                      stiffness: 260,
+                      damping: 18,
+                      delay: (FOOTER_SURYA.length + idx) * 0.09,
+                    },
+                  },
+                }}
+              >
+                {ch}
+              </motion.strong>
+            ))}
+          </div>
+
+          <motion.div
+            className="saf-footer-sig-meta"
+            variants={{
+              hidden: { opacity: 0, y: 12 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.5, delay: 0.65, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+          >
+            <div className="intro-line">
+              <span className="intro-line-fill" />
+            </div>
+            <p className="intro-tagline">Precision Formulations • Under Surya Group</p>
+            <div className="saf-intro-logo-badge">
+              <img src="/assets/logo.png" alt="Surya Labs" />
+            </div>
+          </motion.div>
+        </motion.div>
+
+        <div className="container saf-navy-bottom-container">
+          <div className="footer-bottom saf-navy-copyright">
+            <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group.</span>
+            <div className="footer-bottom-links">
+              <Link to="/solutions">Portfolio</Link>
+              <span>•</span>
+              <Link to="/science">Quality</Link>
+              <span>•</span>
+              <span>Bhopal 462023</span>
+            </div>
           </div>
         </div>
       </div>

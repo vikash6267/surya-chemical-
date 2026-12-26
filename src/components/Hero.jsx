@@ -105,24 +105,24 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Crisp Light Ivory Enterprise Trust Strip */}
+      {/* Crisp Light Ivory Enterprise B2B Trust Strip */}
       <div className="saf-b2b-trust-strip">
         <div className="container saf-b2b-trust-grid">
           <div className="saf-b2b-stat">
             <strong>1986</strong>
-            <span>Surya Group Heritage</span>
+            <span>Surya Group Manufacturing</span>
           </div>
           <div className="saf-b2b-stat">
-            <strong>Batch-Verified</strong>
-            <span>Products &amp; Formulations</span>
+            <strong>B2B Bulk Supply</strong>
+            <span>Direct Factory &amp; Wholesale</span>
           </div>
           <div className="saf-b2b-stat">
-            <strong>Bulk &amp; OEM</strong>
-            <span>Institutional Packaging</span>
+            <strong>Lab-Tested Quality</strong>
+            <span>Batch-Verified Formulations</span>
           </div>
           <div className="saf-b2b-stat">
-            <strong>Product Categories</strong>
-            <span>Specialized Brands</span>
+            <strong>Pan-India Dispatch</strong>
+            <span>Bulk &amp; Institutional Supply</span>
           </div>
         </div>
       </div>

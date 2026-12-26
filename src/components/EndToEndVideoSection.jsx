@@ -24,43 +24,45 @@ export default function EndToEndVideoSection() {
             />
           </div>
 
-          {/* Right: Clean Minimal Eco-Friendly Copy + Scannable Key Specs */}
+          {/* Right: Clean Premium B2B Copy + Glass Feature Cards */}
           <div className="saf-video-copy">
-            <span className="saf-dot-kicker">• ECO-CONSCIOUS MANUFACTURING</span>
+            <span className="saf-dot-kicker">• PRECISION MANUFACTURING</span>
             <h2 className="saf-cond-heading" style={{ marginTop: '10px' }}>
-              <span className="saf-gold">CLEANER FORMULAS.</span> GREENER FUTURE.
+              <span className="saf-gold">PURE SCIENCE.</span>
+              <br />
+              TRUSTED SUPPLY.
             </h2>
             <p className="saf-video-p">
-              Eco-friendly formulations, biodegradable actives, and high-dilution concentrates
-              crafted responsibly at our Govindpura, Bhopal plant.
+              Formulated and filled at our Govindpura, Bhopal facility — combining eco-safe
+              chemistry with dependable bulk delivery across India.
             </p>
 
-            <div className="saf-video-specs">
-              <div className="saf-video-spec-row">
-                <span>01</span>
+            <div className="saf-video-specs saf-video-specs-cards">
+              <div className="saf-video-spec-row saf-video-spec-card">
+                <span className="saf-spec-pill">01</span>
                 <div>
-                  <strong>Biodegradable &amp; Eco-Safe Actives</strong>
-                  <small>Gentle on surfaces, waterways &amp; everyday environments</small>
+                  <strong>Automated Filling &amp; Sealing</strong>
+                  <small>Precision volume control &amp; leak-proof packaging in every batch</small>
                 </div>
               </div>
-              <div className="saf-video-spec-row">
-                <span>02</span>
+              <div className="saf-video-spec-row saf-video-spec-card">
+                <span className="saf-spec-pill">02</span>
                 <div>
-                  <strong>High-Dilution Concentrates</strong>
-                  <small>Engineered to reduce single-use plastic &amp; packaging waste</small>
+                  <strong>Eco-Safe, High-Strength Formulas</strong>
+                  <small>Biodegradable actives built for deep cleaning &amp; surface safety</small>
                 </div>
               </div>
-              <div className="saf-video-spec-row">
-                <span>03</span>
+              <div className="saf-video-spec-row saf-video-spec-card">
+                <span className="saf-spec-pill">03</span>
                 <div>
-                  <strong>Batch-Verified Purity &amp; Safety</strong>
-                  <small>pH-balanced, analytical stability tested &amp; ready for scale</small>
+                  <strong>Pan-India B2B &amp; Bulk Supply</strong>
+                  <small>Ready for distributors, hotels, hospitals &amp; institutional buyers</small>
                 </div>
               </div>
             </div>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '22px' }}>
               <Link to="/contact" className="saf-btn-bronze">
-                START PRIVATE LABEL →
+                REQUEST BULK QUOTE →
               </Link>
               <Link to="/science" className="saf-btn-dark-outline">
                 QUALITY &amp; R&amp;D

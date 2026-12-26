@@ -9,6 +9,7 @@ import IntroLoader from './components/IntroLoader';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import SolutionsPage from './pages/SolutionsPage';
+import GalleryPage from './pages/GalleryPage';
 import SciencePage from './pages/SciencePage';
 import ContactPage from './pages/ContactPage';
 import AdminPage from './pages/AdminPage';
@@ -89,6 +90,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/science" element={<SciencePage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/admin" element={<AdminPage />} />

@@ -11,7 +11,7 @@ export default function SafricodeAbout() {
           </h2>
           <p className="saf-about-text">
             Manufacturing batch-verified hygiene, personal care, and specialty chemical
-            solutions across 14 divisions from Govindpura Industrial Area, Bhopal.
+            solutions across diverse product categories from Govindpura Industrial Area, Bhopal.
           </p>
 
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '20px' }}>

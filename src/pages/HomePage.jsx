@@ -1,4 +1,5 @@
 import Hero from '../components/Hero';
+import SafricodeAbout from '../components/SafricodeAbout';
 import RadsannChallenges from '../components/RadsannChallenges';
 import RadsannFeaturedProducts from '../components/RadsannFeaturedProducts';
 import EndToEndVideoSection from '../components/EndToEndVideoSection';
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <SafricodeAbout />
       <RadsannChallenges />
       <RadsannFeaturedProducts />
       <EndToEndVideoSection />
