@@ -63,16 +63,14 @@ export default function LabGallery() {
     <section id="gallery" className="saf-section saf-gallery-section">
       <div className="saf-container">
         {/* Section Header */}
-        <div className="saf-gal-header">
-          <div>
-            <div className="saf-eyebrow">• GALLERY &amp; PRODUCT CATEGORIES</div>
-            <h2 className="saf-gal-title">
-              Surya Lab <span>14 Specialized Categories</span>
-            </h2>
-            <p className="saf-gal-sub">
-              Explore all 14 specialized formulation categories manufactured at our facility. Click any category to view its products.
-            </p>
-          </div>
+        <div className="saf-gal-header saf-gal-header-centered">
+          <span className="saf-formu-pill">• GALLERY &amp; PRODUCT CATEGORIES</span>
+          <h1 className="saf-gal-title">
+            Surya Lab <span>Product Gallery</span>
+          </h1>
+          <p className="saf-gal-sub">
+            Explore all 14 specialized formulation categories manufactured at our Bhopal facility. Click any category to view its products.
+          </p>
         </div>
 
         {/* 14 Categories Visual Grid */}

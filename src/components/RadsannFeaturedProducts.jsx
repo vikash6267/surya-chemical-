@@ -4,20 +4,12 @@ import { motion } from 'framer-motion';
 import { useStore } from '../context/StoreContext';
 
 const FEATURED_SNOS = [
-  '001', // 01 Laundry & Fabric Care
-  '046', // 02 Floor & Surface Care
-  '009', // 03 Bathroom & Toilet Care
-  '055', // 04 Dish & Kitchen Care
-  '058', // 05 Hand & Personal Care
-  '015', // 06 Air Care & Fragrance
-  '022', // 07 Professional & Institutional Cleaning
-  '070', // 08 Water Treatment & Swimming Pool
-  '075', // 09 Public Health & Pest Control
-  '038', // 10 Specialty & Household Products
-  '078', // 11 Automotive Care
-  '081', // 12 Industrial & Specialty Chemicals
-  '043', // 13 Battery & Demineralised Water
-  '044', // 14 Bath & Wellness
+  '001', // Surya Hygiene - Laundry & Fabric Care
+  '046', // Surya Hygiene - Floor & Surface Care
+  '015', // Surya Luxury - Air Care & Fragrance
+  '022', // Surya Hygiene Professional - S1 Concentrate
+  '070', // H2O Chlore - TCCA Water Treatment
+  '081', // Surya Labs - IPA Industrial Chemical
 ];
 
 const REAL_LIFE_MAP = {
@@ -78,9 +70,7 @@ export default function RadsannFeaturedProducts() {
       for (const cat of categories) {
         for (const item of cat.items) {
           if (FEATURED_SNOS.includes(item.sno)) {
-            const thumb = item.image?.startsWith('data:')
-              ? item.image
-              : REAL_LIFE_MAP[item.sno] || CAT_REAL_MAP[cat.id] || item.image || cat.image;
+            const thumb = item.image || REAL_LIFE_MAP[item.sno] || CAT_REAL_MAP[cat.id] || cat.image;
             list.push({ ...item, thumb, categoryId: cat.id, categoryTitle: cat.title });
           }
         }
@@ -102,59 +92,54 @@ export default function RadsannFeaturedProducts() {
   }, [categories, selectedCat]);
 
   return (
-    <section className="saf-proj-section" id="featured-products">
+    <section className="saf-proj-section saf-formu-section" id="featured-products">
       <div className="container">
-        {/* Safricode 2-Column Editorial Section Header */}
-        <div className="saf-proj-header">
-          <div className="saf-proj-kicker-col">
-            <span className="saf-dot-kicker">• OUR LATEST FORMULATIONS</span>
-          </div>
+        {/* Centered Reference-Style Section Header */}
+        <div className="saf-formu-head">
+          <span className="saf-formu-pill">• INTEGRATED FORMULATION PLANT • GOVINDPURA, BHOPAL</span>
+          <h2 className="saf-formu-title">
+            OUR <span>FORMULATIONS</span>
+          </h2>
+          <p className="saf-formu-sub">
+            Surya Labs manufactures batch-verified hygiene, personal care, and specialty chemical
+            formulations at our Bhopal facility. Explore our core product lines.
+          </p>
 
-          <div className="saf-proj-title-col">
-            <h2 className="saf-cond-heading">
-              <span className="saf-gold">OUR</span> FORMULATIONS
-            </h2>
-            <p className="saf-proj-lead">
-              Core formulations across all product categories.
-            </p>
+          <div className="saf-formu-controls">
+            <button
+              type="button"
+              className={`saf-formu-tab${selectedCat === 'featured' ? ' active' : ''}`}
+              onClick={() => setSelectedCat('featured')}
+            >
+              ✦ Main Products
+            </button>
 
-            {/* Safricode Underline Tab Switcher + Category Selector */}
-            <div className="saf-proj-tabs">
-              <button
-                type="button"
-                className={`saf-tab-btn${selectedCat === 'featured' ? ' active' : ''}`}
-                onClick={() => setSelectedCat('featured')}
-              >
-                Main Products
-              </button>
+            <select
+              className="saf-formu-select"
+              value={selectedCat}
+              onChange={(e) => setSelectedCat(e.target.value)}
+              aria-label="Filter by product category"
+            >
+              <option value="featured">Filter: Main Products</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.id} — {cat.title} ({cat.items.length})
+                </option>
+              ))}
+            </select>
 
-              <select
-                className="saf-proj-select"
-                value={selectedCat}
-                onChange={(e) => setSelectedCat(e.target.value)}
-                aria-label="Filter by product category"
-              >
-                <option value="featured">Filter: Main Products</option>
-                {categories.map((cat) => (
-                  <option key={cat.id} value={cat.id}>
-                    {cat.id} — {cat.title} ({cat.items.length})
-                  </option>
-                ))}
-              </select>
-
-              <Link to="/solutions#catalogue" className="saf-tab-link">
-                Full directory →
-              </Link>
-            </div>
+            <Link to="/solutions#catalogue" className="saf-formu-dir-link">
+              Full Directory →
+            </Link>
           </div>
         </div>
 
-        {/* Consistent B2B Architectural Product Grid */}
-        <div className="b2b-prod-grid">
+        {/* 3-Column Reference-Style Product Cards */}
+        <div className="saf-formu-grid">
           {displayed.map((prod, idx) => (
             <motion.article
               key={`${prod.categoryTitle}-${prod.sno}`}
-              className="b2b-prod-card"
+              className="saf-formu-card"
               role="button"
               tabIndex={0}
               initial={{ opacity: 0, y: 18 }}
@@ -173,24 +158,34 @@ export default function RadsannFeaturedProducts() {
                 }
               }}
             >
-              <div className="b2b-prod-media">
+              <div className="saf-formu-media">
                 <img src={prod.thumb} alt={prod.name} loading="lazy" />
+                <div className="saf-formu-scrim" />
+                <div className="saf-formu-badges">
+                  <span className="saf-formu-brand-badge">{prod.brand}</span>
+                  <span className="saf-formu-cat-badge">{prod.categoryTitle}</span>
+                </div>
+                <h3 className="saf-formu-card-title">{prod.name}</h3>
               </div>
 
-              <div className="b2b-prod-body">
-                <h3>{prod.name}</h3>
-                <span className="b2b-prod-cat">{prod.categoryTitle}</span>
+              <div className="saf-formu-body">
+                <p className="saf-formu-desc">
+                  Batch-verified {prod.categoryTitle.toLowerCase()} formulation engineered at our Bhopal plant for consistent retail and institutional performance.
+                </p>
 
-                <div className="b2b-prod-foot">
-                  <span className="b2b-prod-link">View Specs &amp; Photo →</span>
-                  <Link
-                    to="/contact"
-                    className="b2b-prod-quote"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    Bulk Quote
-                  </Link>
+                <div className="saf-formu-tags">
+                  <span>✓ Batch-Verified QC</span>
+                  <span>✓ Bulk &amp; Retail Packs</span>
+                  <span>✓ Code #{prod.sno}</span>
                 </div>
+
+                <Link
+                  to="/contact"
+                  className="saf-formu-cta"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  REQUEST BULK QUOTE / SPECS ↗
+                </Link>
               </div>
             </motion.article>
           ))}

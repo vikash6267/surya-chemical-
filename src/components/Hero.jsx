@@ -4,20 +4,29 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 
 const B2B_SLIDES = [
   {
-    kicker: 'SURYA LABS • GOVINDPURA, BHOPAL',
-    title: 'SURYA HYGIENE: FORMULATION EXCELLENCE FOR EVERY SURFACE',
+    badge: 'SURYA GROUP (EST. 1986) • GOVINDPURA, BHOPAL',
+    titleLead: 'PRECISION FORMULATIONS &',
+    titleAccent: 'AUTOMATED HYGIENE',
+    titleTail: 'MANUFACTURING',
+    sub: 'Batch-verified household, institutional, and specialty chemical solutions engineered at our Bhopal manufacturing plant.',
     photo: '/assets/facility.jpg',
     to: '/solutions#catalogue',
   },
   {
-    kicker: 'INSTITUTIONAL CONCENTRATES • S1–S9',
-    title: 'HIGH-DILUTION SYSTEMS FOR HOSPITALS & HOSPITALITY',
+    badge: 'ANALYTICAL R&D • QUALITY ASSURANCE',
+    titleLead: 'CALIBRATED LAB TESTING',
+    titleAccent: 'FOR EVERY SINGLE',
+    titleTail: 'PRODUCTION BATCH',
+    sub: 'Strict pH, viscosity, active-strength, and stability verification across all 14 specialized formulation divisions.',
     photo: '/assets/hero-lab.jpg',
-    to: '/solutions?brand=Surya%20Hygiene%20Professional#catalogue',
+    to: '/science',
   },
   {
-    kicker: 'ANALYTICAL R&D • CONTRACT MANUFACTURING',
-    title: 'TURNKEY OEM & PRIVATE-LABEL PARTNERSHIPS',
+    badge: 'OEM & BULK SUPPLY • PAN-INDIA DISPATCH',
+    titleLead: 'TRUSTED PRIVATE-LABEL &',
+    titleAccent: 'BULK INSTITUTIONAL',
+    titleTail: 'PARTNERSHIPS',
+    sub: 'Direct factory supply in retail packs and 5L–50L commercial drums for distributors, hospitals, and hospitality.',
     photo: '/assets/rnd-quality.jpg',
     to: '/contact',
   },
@@ -41,19 +50,19 @@ export default function Hero() {
   }, []);
 
   const current = B2B_SLIDES[active];
-  const prevSlide = () => setActive((prev) => (prev - 1 + B2B_SLIDES.length) % B2B_SLIDES.length);
-  const nextSlide = () => setActive((prev) => (prev + 1) % B2B_SLIDES.length);
 
   return (
     <section className="saf-vid-hero">
-      {/* Full-Bleed Edge-to-Edge 3-Photo Stage */}
       <div className="saf-vid-stage" ref={stageRef}>
         <motion.div className="saf-hero-parallax-layer" style={{ y: bgParallaxY }}>
           {B2B_SLIDES.map((s, idx) => (
             <img
-              key={s.title}
+              key={s.photo}
               src={s.photo}
-              alt={s.title}
+              alt={`${s.titleLead} ${s.titleAccent}`}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={idx === 0 ? 'high' : 'auto'}
               className={`saf-vid-bg${idx === active ? ' active' : ''}`}
             />
           ))}
@@ -61,20 +70,27 @@ export default function Hero() {
         <div className="saf-vid-scrim" />
 
         <div className="container saf-vid-inner">
-          {/* Crisp Editorial Typography */}
           <AnimatePresence mode="wait">
             <motion.div
-              key={`vid-${active}`}
-              className="saf-vid-copy"
+              className="saf-vid-copy saf-hero-min-copy"
+              key={`slide-${active}`}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="saf-vid-kicker">
-                <i /> {current.kicker}
+              <span className="saf-hero-glass-pill">
+                <span className="saf-hero-dot" aria-hidden="true" />
+                {current.badge}
               </span>
-              <h1 className="saf-vid-h1" style={{ marginBottom: '26px' }}>{current.title}</h1>
+
+              <h1 className="saf-vid-h1 saf-hero-2tone">
+                {current.titleLead}{' '}
+                <span className="saf-hero-accent">{current.titleAccent}</span>{' '}
+                {current.titleTail}
+              </h1>
+
+              <p className="saf-hero-min-sub">{current.sub}</p>
 
               <div className="saf-vid-actions">
                 <Link to={current.to} className="saf-vid-explore-btn">
@@ -84,46 +100,14 @@ export default function Hero() {
                   Request Bulk Quote
                 </Link>
               </div>
+
+              <div className="saf-hero-trust-pills">
+                <span>✦ Est. 1986 Heritage</span>
+                <span>✓ Batch-Verified QC</span>
+                <span>◈ 14 Product Divisions</span>
+              </div>
             </motion.div>
           </AnimatePresence>
-
-          {/* Bottom Bar: 01 ─── 03 Progress Line + Circular Arrows */}
-          <div className="saf-vid-bottom">
-            <div className="saf-vid-progress-wrap">
-              <span>0{active + 1}</span>
-              <div className="saf-vid-progress-track">
-                <div className="saf-vid-progress-fill" key={`bar-${active}`} style={{ animationDuration: '5.5s' }} />
-              </div>
-              <span>0{B2B_SLIDES.length}</span>
-            </div>
-
-            <div className="saf-vid-arrows">
-              <button type="button" onClick={prevSlide} aria-label="Previous slide">←</button>
-              <button type="button" onClick={nextSlide} aria-label="Next slide">→</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Crisp Light Ivory Enterprise B2B Trust Strip */}
-      <div className="saf-b2b-trust-strip">
-        <div className="container saf-b2b-trust-grid">
-          <div className="saf-b2b-stat">
-            <strong>1986</strong>
-            <span>Surya Group Manufacturing</span>
-          </div>
-          <div className="saf-b2b-stat">
-            <strong>B2B Bulk Supply</strong>
-            <span>Direct Factory &amp; Wholesale</span>
-          </div>
-          <div className="saf-b2b-stat">
-            <strong>Lab-Tested Quality</strong>
-            <span>Batch-Verified Formulations</span>
-          </div>
-          <div className="saf-b2b-stat">
-            <strong>Pan-India Dispatch</strong>
-            <span>Bulk &amp; Institutional Supply</span>
-          </div>
         </div>
       </div>
     </section>

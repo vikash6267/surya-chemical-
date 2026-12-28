@@ -28,6 +28,7 @@ export default function Leadership() {
               <div className="leader-top">
                 <div className="leader-monogram">RC</div>
                 <div>
+                  <span className="saf-leader-role">MANAGING PARTNER • SURYA LABS</span>
                   <h3>{settings.leader1}</h3>
                 </div>
               </div>
@@ -50,6 +51,7 @@ export default function Leadership() {
               <div className="leader-top">
                 <div className="leader-monogram">AC</div>
                 <div>
+                  <span className="saf-leader-role">MANAGING PARTNER • SURYA LABS</span>
                   <h3>{settings.leader2}</h3>
                 </div>
               </div>

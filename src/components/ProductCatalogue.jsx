@@ -88,149 +88,171 @@ export default function ProductCatalogue() {
   return (
     <section className="saf-cat-directory" id="catalogue">
       <div className="saf-container">
-        {/* Search & Brand Filter Bar */}
-        <div className="saf-cat-toolbar">
-          <div className="saf-cat-search-wrap">
-            <input
-              type="search"
-              className="catalogue-search"
-              placeholder="Search products by name, brand, or code (e.g. Hand Wash, TCCA, Phenyl)..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              aria-label="Search products"
-            />
+        {/* Top Editorial Heading + Unified Search & Brand Toolbar */}
+        <div className="saf-cat-top-bar">
+          <div>
+            <span className="saf-eyebrow">• SURYA LABS PORTFOLIO</span>
+            <h1 className="saf-cat-page-title">
+              Formulation <span>Product Directory</span>
+            </h1>
           </div>
-          <select
-            className="saf-proj-select"
-            value={selectedBrand}
-            onChange={(e) => setSelectedBrand(e.target.value)}
-            aria-label="Filter by brand"
-          >
-            <option value="All">All Brands</option>
-            {BRANDS.map((b) => (
-              <option key={b.name} value={b.name}>
-                {b.name}
-              </option>
-            ))}
-          </select>
-          {isSearchingOrBranded && (
-            <button type="button" className="saf-gal-reset-btn" onClick={resetFilters}>
-              Clear Filter ✕
-            </button>
-          )}
-        </div>
 
-        {/* Horizontal Category Pill Tabs (distinct from Gallery) */}
-        {!isSearchingOrBranded && (
-          <div className="saf-cat-pill-bar" role="tablist" aria-label="Product Categories">
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory?.id === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveCatId(cat.id)}
-                  className={`saf-cat-pill ${isActive ? 'active' : ''}`}
-                >
-                  <span className="saf-cat-pill-num">{cat.id}</span>
-                  <span>{cat.title}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Active Category Spotlight Banner */}
-        {!isSearchingOrBranded && activeCategory && (
-          <div className="saf-cat-spotlight">
-            <div className="saf-cat-spotlight-img">
-              <img
-                src={
-                  activeCategory.image ||
-                  CATEGORY_GALLERY_PHOTOS[activeCategory.id] ||
-                  '/assets/rnd-quality.jpg'
-                }
-                alt={activeCategory.title}
+          <div className="saf-cat-toolbar saf-cat-toolbar-unified">
+            <div className="saf-cat-search-wrap">
+              <input
+                type="search"
+                className="saf-cat-input"
+                placeholder="Search products by name, brand, or code..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search products"
               />
             </div>
-            <div className="saf-cat-spotlight-info">
-              <span className="saf-gal-prod-eyebrow">CATEGORY {activeCategory.id}</span>
-              <h3>{activeCategory.title}</h3>
-              <p>
-                Batch-verified formulations available in retail packs, institutional cans, and bulk OEM supply.
-              </p>
-              <div className="saf-cat-spotlight-meta">
-                <span>{visibleProducts.length} Formulations</span>
-                <Link to="/contact" className="saf-gal-inq-link">
-                  Request Category Quote →
-                </Link>
-              </div>
-            </div>
+            <select
+              className="saf-cat-select"
+              value={selectedBrand}
+              onChange={(e) => setSelectedBrand(e.target.value)}
+              aria-label="Filter by brand"
+            >
+              <option value="All">All Brands</option>
+              {BRANDS.map((b) => (
+                <option key={b.name} value={b.name}>
+                  {b.name}
+                </option>
+              ))}
+            </select>
+            {isSearchingOrBranded && (
+              <button type="button" className="saf-gal-reset-btn" onClick={resetFilters}>
+                Reset ✕
+              </button>
+            )}
           </div>
-        )}
+        </div>
 
-        {/* Search/Brand Results Header */}
-        {isSearchingOrBranded && (
-          <div className="saf-gal-prod-header" style={{ borderTop: 'none', paddingTop: 0 }}>
-            <div>
-              <span className="saf-gal-prod-eyebrow">CATALOG SEARCH</span>
-              <h3 className="saf-gal-prod-heading">
-                Matching Formulations
-                <span className="saf-gal-prod-badge">{visibleProducts.length} Items</span>
-              </h3>
+        {/* Executive Split Layout: Sticky Category Sidebar + Spotlight & Product Grid */}
+        <div className="saf-cat-split">
+          <aside className="saf-cat-sidebar" aria-label="Product Categories">
+            <div className="saf-cat-sidebar-head">
+              <span>CATEGORIES</span>
+              <small>{CATEGORIES.length} Divisions</small>
             </div>
-          </div>
-        )}
+            <div className="saf-cat-sidebar-list" role="tablist">
+              {CATEGORIES.map((cat) => {
+                const isActive = !isSearchingOrBranded && activeCategory?.id === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setSelectedBrand('All');
+                      setQuery('');
+                      setActiveCatId(cat.id);
+                    }}
+                    className={`saf-cat-side-item ${isActive ? 'active' : ''}`}
+                  >
+                    <span className="saf-cat-side-num">{cat.id}</span>
+                    <span className="saf-cat-side-name">{cat.title}</span>
+                    <span className="saf-cat-side-count">{cat.items?.length || 0}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
 
-        {/* Product Cards Grid */}
-        {visibleProducts.length === 0 ? (
-          <p className="saf-gal-sub" style={{ padding: '24px 0' }}>
-            No products matched your current search or brand filter.
-          </p>
-        ) : (
-          <div className="saf-gal-prod-grid">
-            {visibleProducts.map((prod) => (
-              <article key={prod.key} className="saf-gal-prod-card">
-                <div
-                  className="saf-gal-prod-img-wrap"
-                  onClick={() => setLightboxItem(prod)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setLightboxItem(prod);
+          <div className="saf-cat-main">
+            {/* Active Category Spotlight Banner */}
+            {!isSearchingOrBranded && activeCategory && (
+              <div className="saf-cat-spotlight">
+                <div className="saf-cat-spotlight-img">
+                  <img
+                    src={
+                      activeCategory.image ||
+                      CATEGORY_GALLERY_PHOTOS[activeCategory.id] ||
+                      '/assets/rnd-quality.jpg'
                     }
-                  }}
-                  aria-label={`View ${prod.name}`}
-                >
-                  <img src={prod.photo} alt={prod.name} loading="lazy" />
-                  <span className="saf-gal-prod-brand">{prod.brand}</span>
+                    alt={activeCategory.title}
+                  />
                 </div>
-                <div className="saf-gal-prod-body">
-                  <span className="saf-gal-prod-cat">
-                    #{prod.sno} · {prod.catTitle}
-                  </span>
-                  <h4 className="saf-gal-prod-name">{prod.name}</h4>
-                  <div className="saf-gal-prod-footer">
-                    <button
-                      type="button"
-                      className="saf-gal-zoom-btn"
-                      onClick={() => setLightboxItem(prod)}
-                    >
-                      Quick View
-                    </button>
+                <div className="saf-cat-spotlight-info">
+                  <span className="saf-gal-prod-eyebrow">CATEGORY {activeCategory.id}</span>
+                  <h2>{activeCategory.title}</h2>
+                  <p>
+                    Batch-verified formulations available in retail packs, institutional cans, and bulk OEM supply.
+                  </p>
+                  <div className="saf-cat-spotlight-meta">
+                    <span className="saf-gal-prod-badge">{visibleProducts.length} Formulations</span>
                     <Link to="/contact" className="saf-gal-inq-link">
-                      Bulk Quote →
+                      Request Category Quote →
                     </Link>
                   </div>
                 </div>
-              </article>
-            ))}
+              </div>
+            )}
+
+            {/* Search / Brand Results Header */}
+            {isSearchingOrBranded && (
+              <div className="saf-gal-prod-header" style={{ borderTop: 'none', paddingTop: 0 }}>
+                <div>
+                  <span className="saf-gal-prod-eyebrow">CATALOG SEARCH</span>
+                  <h2 className="saf-gal-prod-heading">
+                    Matching Formulations
+                    <span className="saf-gal-prod-badge">{visibleProducts.length} Items</span>
+                  </h2>
+                </div>
+              </div>
+            )}
+
+            {/* Product Cards Grid */}
+            {visibleProducts.length === 0 ? (
+              <p className="saf-gal-sub" style={{ padding: '24px 0' }}>
+                No products matched your current search or brand filter.
+              </p>
+            ) : (
+              <div className="saf-cat-prod-grid">
+                {visibleProducts.map((prod) => (
+                  <article key={prod.key} className="saf-gal-prod-card">
+                    <div
+                      className="saf-gal-prod-img-wrap"
+                      onClick={() => setLightboxItem(prod)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setLightboxItem(prod);
+                        }
+                      }}
+                      aria-label={`View ${prod.name}`}
+                    >
+                      <img src={prod.photo} alt={prod.name} loading="lazy" />
+                      <span className="saf-gal-prod-brand">{prod.brand}</span>
+                    </div>
+                    <div className="saf-gal-prod-body">
+                      <span className="saf-gal-prod-cat">
+                        #{prod.sno} · {prod.catTitle}
+                      </span>
+                      <h4 className="saf-gal-prod-name">{prod.name}</h4>
+                      <div className="saf-gal-prod-footer">
+                        <button
+                          type="button"
+                          className="saf-gal-zoom-btn"
+                          onClick={() => setLightboxItem(prod)}
+                        >
+                          Quick View
+                        </button>
+                        <Link to="/contact" className="saf-gal-inq-link">
+                          Bulk Quote →
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
 
       {/* Lightbox Modal */}

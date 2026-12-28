@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { StoreProvider } from './context/StoreContext';
@@ -7,12 +7,16 @@ import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
 import IntroLoader from './components/IntroLoader';
 import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import SolutionsPage from './pages/SolutionsPage';
-import GalleryPage from './pages/GalleryPage';
-import SciencePage from './pages/SciencePage';
-import ContactPage from './pages/ContactPage';
-import AdminPage from './pages/AdminPage';
+
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const SolutionsPage = lazy(() => import('./pages/SolutionsPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const UpdatesPage = lazy(() => import('./pages/UpdatesPage'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const CareerPage = lazy(() => import('./pages/CareerPage'));
+const SciencePage = lazy(() => import('./pages/SciencePage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 function ScrollAndRevealHandler() {
   const { pathname, hash } = useLocation();
@@ -86,15 +90,20 @@ export default function App() {
         <ScrollAndRevealHandler />
         <Navbar />
         <main id="top" className="page-transition">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/solutions" element={<SolutionsPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/science" element={<SciencePage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/admin" element={<AdminPage />} />
-          </Routes>
+          <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/solutions" element={<SolutionsPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/updates" element={<UpdatesPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/career" element={<CareerPage />} />
+              <Route path="/science" element={<SciencePage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/admin" element={<AdminPage />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
         <ChatWidget />
