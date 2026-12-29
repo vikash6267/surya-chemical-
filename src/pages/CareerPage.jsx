@@ -1,44 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 
-const OPEN_ROLES = [
-  {
-    id: 'role-qc',
-    dept: 'QUALITY & R&D',
-    title: 'Quality Control Chemist',
-    location: 'Govindpura Industrial Area, Bhopal',
-    type: 'Full-Time',
-    desc: 'Oversee batch-level pH, viscosity, active-matter titration, and stability testing across home care and institutional formulations.',
-  },
-  {
-    id: 'role-prod',
-    dept: 'MANUFACTURING',
-    title: 'Production & Bottling Supervisor',
-    location: 'Govindpura Industrial Area, Bhopal',
-    type: 'Full-Time',
-    desc: 'Manage daily blending schedules, automated filling & sealing lines, and dispatch readiness for bulk and retail packs.',
-  },
-  {
-    id: 'role-sales',
-    dept: 'B2B & DISTRIBUTION',
-    title: 'Area Sales Executive (B2B / Institutional)',
-    location: 'Madhya Pradesh & Central India',
-    type: 'Full-Time',
-    desc: 'Build regional distributor networks and institutional partnerships across hotels, hospitals, and commercial buyers.',
-  },
-  {
-    id: 'role-pack',
-    dept: 'SUPPLY CHAIN',
-    title: 'Packaging & Dispatch Coordinator',
-    location: 'Govindpura Industrial Area, Bhopal',
-    type: 'Full-Time',
-    desc: 'Coordinate bottle/jar inventory, labeling compliance, and pan-India transport scheduling.',
-  },
-];
-
 export default function CareerPage() {
-  const { addInquiry } = useStore();
-  const [selectedRole, setSelectedRole] = useState(OPEN_ROLES[0].title);
+  const { careers: OPEN_ROLES = [], addInquiry } = useStore();
+  const [selectedRole, setSelectedRole] = useState(OPEN_ROLES[0]?.title || '');
+
+  useEffect(() => {
+    if (OPEN_ROLES.length > 0 && !OPEN_ROLES.some((r) => r.title === selectedRole)) {
+      setSelectedRole(OPEN_ROLES[0].title);
+    }
+  }, [OPEN_ROLES, selectedRole]);
   const [form, setForm] = useState({
     name: '',
     phone: '',

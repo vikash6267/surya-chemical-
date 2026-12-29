@@ -1,43 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-
-const NEWSROOM_STORIES = [
-  {
-    id: 'story-1',
-    tag: 'SCIENCE & R&D',
-    date: 'Surya Labs Bhopal',
-    src: '/assets/mosaic-editorial-lab.jpg',
-    title: 'Precision pH, viscosity & stability testing in every batch.',
-    summary: 'Every formulation undergoes calibrated analytical verification before dispatch.',
-    body: 'Every batch manufactured at our Govindpura Industrial Area facility undergoes calibrated analytical verification—including pH balancing, viscosity profiling, and accelerated stability trials—ensuring consistent efficacy across households and institutions.',
-    to: '/science',
-    cta: 'Explore Science & R&D →',
-  },
-  {
-    id: 'story-2',
-    tag: 'BRAND PORTFOLIO',
-    date: 'Product Portfolio',
-    src: '/assets/mosaic-formulation-craft.jpg',
-    title: 'Seven specialized brands built for homes & hospitality.',
-    summary: 'From Surya Hygiene and Surya Luxury to H2O Chlore and Hygiene Professional.',
-    body: 'Surya Labs brings together batch-verified formulations across product categories serving everyday households, luxury personal care, swimming pool sanitation, and bulk institutional cleaning.',
-    to: '/solutions#catalogue',
-    cta: 'Explore All Products →',
-  },
-  {
-    id: 'story-3',
-    tag: 'PARTNERSHIPS',
-    date: 'Since 1986',
-    src: '/assets/mosaic-home-luxury.jpg',
-    title: 'Scalable private-label & bulk manufacturing.',
-    summary: 'Turnkey custom formulation and regional distribution from Govindpura.',
-    body: 'Partner with Surya Labs for turnkey private-label formulation, bulk institutional supply, and regional distributorships backed by Surya Group (Since 1986) in Bhopal.',
-    to: '/contact',
-    cta: 'Partner With Us →',
-  },
-];
+import { useStore } from '../context/StoreContext';
 
 export default function LatestAtSurya() {
+  const { updates: NEWSROOM_STORIES = [] } = useStore();
   const [activeStory, setActiveStory] = useState(null);
 
   return (

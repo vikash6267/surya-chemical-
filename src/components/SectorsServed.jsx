@@ -4,37 +4,37 @@ const SECTORS = [
   {
     code: '01',
     title: 'Hospitals & Healthcare',
-    desc: 'High-efficacy disinfectants, hand sanitizers, and S1–S9 clinical-grade hygiene concentrates.',
+    desc: 'Disinfectants, sanitizers & S1–S9 concentrates.',
     to: '/solutions?brand=Surya%20Hygiene%20Professional#catalogue',
   },
   {
     code: '02',
     title: 'Hotels & Hospitality',
-    desc: 'Streak-free glass, marble, dishwash, laundry, and luxury fragrance systems for properties.',
+    desc: 'Glass, marble, dishwash & fragrance systems.',
     to: '/solutions?brand=Surya%20Luxury#catalogue',
   },
   {
     code: '03',
     title: 'Corporate & Campuses',
-    desc: 'Cost-efficient 5L–50L bulk surface, washroom, and floor care for offices and institutions.',
+    desc: '5L–50L bulk surface & washroom care.',
     to: '/solutions#catalogue',
   },
   {
     code: '04',
     title: 'Water & Swimming Pools',
-    desc: 'H2O Chlore TCCA, sodium hypochlorite, pH boosters, and PAC for pools and treatment plants.',
+    desc: 'H2O Chlore TCCA, hypo & pool treatment.',
     to: '/solutions?brand=H2O%20Chlore#catalogue',
   },
   {
     code: '05',
     title: 'Municipal & Public Health',
-    desc: 'Anti-larva oils, malaria oils, and herbal deodorizing powders for vector-control programs.',
+    desc: 'Anti-larva oils & vector-control formulations.',
     to: '/solutions?brand=Surya%20Public%20Health#catalogue',
   },
   {
     code: '06',
     title: 'Retail & OEM Brands',
-    desc: 'Ready-to-sell consumer packs and turnkey private-label formulation under your own brand.',
+    desc: 'Consumer packs & custom OEM branding.',
     to: '/contact',
   },
 ];
@@ -51,10 +51,6 @@ export default function SectorsServed() {
             <h2 className="saf-cond-heading">
               <span className="saf-gold">TRUSTED ACROSS</span> SECTORS
             </h2>
-            <p className="saf-proj-lead">
-              Delivering batch-verified chemical and hygiene solutions tailored for institutional,
-              commercial, and retail buyers across India.
-            </p>
           </div>
         </div>
       </div>

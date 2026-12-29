@@ -54,13 +54,15 @@ export default function Footer() {
 
       <div className="container saf-navy-bottom-container">
         <div className="footer-bottom saf-navy-copyright">
-          <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group.</span>
+          <span>&copy; {new Date().getFullYear()} Surya Labs &nbsp;&bull;&nbsp; Surya Group</span>
           <div className="footer-bottom-links">
             <Link to="/solutions">Portfolio</Link>
-            <span>•</span>
+            <span>&bull;</span>
             <Link to="/science">Quality</Link>
-            <span>•</span>
+            <span>&bull;</span>
             <span>Bhopal 462023</span>
+            <span>&bull;</span>
+            <Link to="/admin">Admin</Link>
           </div>
         </div>
       </div>

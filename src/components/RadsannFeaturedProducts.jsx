@@ -81,9 +81,7 @@ export default function RadsannFeaturedProducts() {
     for (const cat of categories) {
       if (selectedCat === 'all' || cat.id === selectedCat) {
         for (const item of cat.items) {
-          const thumb = item.image?.startsWith('data:')
-            ? item.image
-            : REAL_LIFE_MAP[item.sno] || CAT_REAL_MAP[cat.id] || item.image || cat.image;
+          const thumb = item.image || REAL_LIFE_MAP[item.sno] || CAT_REAL_MAP[cat.id] || cat.image;
           list.push({ ...item, thumb, categoryId: cat.id, categoryTitle: cat.title });
         }
       }
@@ -168,15 +166,9 @@ export default function RadsannFeaturedProducts() {
                 <h3 className="saf-formu-card-title">{prod.name}</h3>
               </div>
 
-              <div className="saf-formu-body">
-                <p className="saf-formu-desc">
-                  Batch-verified {prod.categoryTitle.toLowerCase()} formulation engineered at our Bhopal plant for consistent retail and institutional performance.
-                </p>
-
+              <div className="saf-formu-body" style={{ padding: '14px 16px 16px', gap: '10px' }}>
                 <div className="saf-formu-tags">
-                  <span>✓ Batch-Verified QC</span>
-                  <span>✓ Bulk &amp; Retail Packs</span>
-                  <span>✓ Code #{prod.sno}</span>
+                  <span>{prod.brand}</span>
                 </div>
 
                 <Link
@@ -184,7 +176,7 @@ export default function RadsannFeaturedProducts() {
                   className="saf-formu-cta"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  REQUEST BULK QUOTE / SPECS ↗
+                  REQUEST BULK QUOTE ↗
                 </Link>
               </div>
             </motion.article>

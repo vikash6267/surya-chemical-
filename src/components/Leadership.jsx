@@ -13,12 +13,12 @@ export default function Leadership() {
           <div className="galaxy-section-head" style={{ marginBottom: '8px' }}>
             <span className="galaxy-slash" aria-hidden="true">/</span>
             <h2 className="display-heading">
-              Guided by <span className="serif">hands-on</span> stewardship.
+              Led by <span className="serif">dedicated</span> partners.
             </h2>
           </div>
           <p className="lead-copy" style={{ marginTop: '12px' }}>
-            Surya Labs combines experienced operational governance with dedicated commercial
-            execution—giving our distributors and institutional partners direct accountability.
+            Surya Labs is led directly by its managing partners — ensuring consistent quality,
+            transparent pricing, and dependable support for every distributor and business client.
           </p>
         </div>
 

@@ -9,7 +9,80 @@ const STORAGE_KEYS = {
   SETTINGS: 'surya_labs_settings_v1',
   SERVICES: 'surya_labs_services_v2',
   GALLERY: 'surya_labs_gallery_v1',
+  UPDATES: 'surya_labs_updates_v1',
+  CAREERS: 'surya_labs_careers_v1',
 };
+
+const DEFAULT_UPDATES = [
+  {
+    id: 'story-1',
+    tag: 'SCIENCE & R&D',
+    date: 'Surya Labs Bhopal',
+    src: '/assets/mosaic-editorial-lab.jpg',
+    title: 'Precision pH, viscosity & stability testing in every batch.',
+    summary: 'Every formulation undergoes calibrated analytical verification before dispatch.',
+    body: 'Every batch manufactured at our Govindpura Industrial Area facility undergoes calibrated analytical verification—including pH balancing, viscosity profiling, and accelerated stability trials—ensuring consistent efficacy across households and institutions.',
+    to: '/science',
+    cta: 'Explore Science & R&D →',
+  },
+  {
+    id: 'story-2',
+    tag: 'BRAND PORTFOLIO',
+    date: 'Product Portfolio',
+    src: '/assets/mosaic-formulation-craft.jpg',
+    title: 'Seven specialized brands built for homes & hospitality.',
+    summary: 'From Surya Hygiene and Surya Luxury to H2O Chlore and Hygiene Professional.',
+    body: 'Surya Labs brings together batch-verified formulations across product categories serving everyday households, luxury personal care, swimming pool sanitation, and bulk institutional cleaning.',
+    to: '/solutions#catalogue',
+    cta: 'Explore All Products →',
+  },
+  {
+    id: 'story-3',
+    tag: 'PARTNERSHIPS',
+    date: 'Since 1986',
+    src: '/assets/mosaic-home-luxury.jpg',
+    title: 'Scalable private-label & bulk manufacturing.',
+    summary: 'Turnkey custom formulation and regional distribution from Govindpura.',
+    body: 'Partner with Surya Labs for turnkey private-label formulation, bulk institutional supply, and regional distributorships backed by Surya Group (Since 1986) in Bhopal.',
+    to: '/contact',
+    cta: 'Partner With Us →',
+  },
+];
+
+const DEFAULT_CAREERS = [
+  {
+    id: 'role-qc',
+    dept: 'QUALITY & R&D',
+    title: 'Quality Control Chemist',
+    location: 'Govindpura Industrial Area, Bhopal',
+    type: 'Full-Time',
+    desc: 'Oversee batch-level pH, viscosity, active-matter titration, and stability testing across home care and institutional formulations.',
+  },
+  {
+    id: 'role-prod',
+    dept: 'MANUFACTURING',
+    title: 'Production & Bottling Supervisor',
+    location: 'Govindpura Industrial Area, Bhopal',
+    type: 'Full-Time',
+    desc: 'Manage daily blending schedules, automated filling & sealing lines, and dispatch readiness for bulk and retail packs.',
+  },
+  {
+    id: 'role-sales',
+    dept: 'B2B & DISTRIBUTION',
+    title: 'Area Sales Executive (B2B / Institutional)',
+    location: 'Madhya Pradesh & Central India',
+    type: 'Full-Time',
+    desc: 'Build regional distributor networks and institutional partnerships across hotels, hospitals, and commercial buyers.',
+  },
+  {
+    id: 'role-pack',
+    dept: 'SUPPLY CHAIN',
+    title: 'Packaging & Dispatch Coordinator',
+    location: 'Govindpura Industrial Area, Bhopal',
+    type: 'Full-Time',
+    desc: 'Coordinate bottle/jar inventory, labeling compliance, and pan-India transport scheduling.',
+  },
+];
 
 const DEFAULT_SERVICES = [
   {
@@ -149,25 +222,79 @@ export function StoreProvider({ children }) {
     }
   });
 
+  const [updates, setUpdates] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.UPDATES);
+      return saved ? JSON.parse(saved) : DEFAULT_UPDATES;
+    } catch {
+      return DEFAULT_UPDATES;
+    }
+  });
+
+  const [careers, setCareers] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.CAREERS);
+      return saved ? JSON.parse(saved) : DEFAULT_CAREERS;
+    } catch {
+      return DEFAULT_CAREERS;
+    }
+  });
+
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
+    try {
+      localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
+    } catch (err) {
+      console.warn('Could not persist categories to localStorage:', err);
+    }
   }, [categories]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.INQUIRIES, JSON.stringify(inquiries));
+    try {
+      localStorage.setItem(STORAGE_KEYS.INQUIRIES, JSON.stringify(inquiries));
+    } catch (err) {
+      console.warn('Could not persist inquiries to localStorage:', err);
+    }
   }, [inquiries]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+    try {
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+    } catch (err) {
+      console.warn('Could not persist settings to localStorage:', err);
+    }
   }, [settings]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(services));
+    try {
+      localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(services));
+    } catch (err) {
+      console.warn('Could not persist services to localStorage:', err);
+    }
   }, [services]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.GALLERY, JSON.stringify(gallery));
+    try {
+      localStorage.setItem(STORAGE_KEYS.GALLERY, JSON.stringify(gallery));
+    } catch (err) {
+      console.warn('Could not persist gallery to localStorage:', err);
+    }
   }, [gallery]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.UPDATES, JSON.stringify(updates));
+    } catch (err) {
+      console.warn('Could not persist updates to localStorage:', err);
+    }
+  }, [updates]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.CAREERS, JSON.stringify(careers));
+    } catch (err) {
+      console.warn('Could not persist careers to localStorage:', err);
+    }
+  }, [careers]);
 
   const addProduct = (categoryId, { sno, name, brand, image }) => {
     setCategories((prev) =>
@@ -313,6 +440,49 @@ export function StoreProvider({ children }) {
 
   const resetGallery = () => setGallery(DEFAULT_GALLERY);
 
+  const addUpdate = (u) => {
+    setUpdates((prev) => [
+      {
+        id: `upd-${Date.now()}`,
+        tag: (u.tag || 'NEWS').trim().toUpperCase(),
+        date: (u.date || 'Surya Labs Bhopal').trim(),
+        src: u.src || '/assets/mosaic-editorial-lab.jpg',
+        title: u.title.trim(),
+        summary: u.summary.trim(),
+        body: (u.body || u.summary).trim(),
+        to: u.to || '/contact',
+        cta: (u.cta || 'Learn More →').trim(),
+      },
+      ...prev,
+    ]);
+  };
+
+  const deleteUpdate = (id) => {
+    setUpdates((prev) => prev.filter((u) => u.id !== id));
+  };
+
+  const resetUpdates = () => setUpdates(DEFAULT_UPDATES);
+
+  const addCareer = (c) => {
+    setCareers((prev) => [
+      {
+        id: `role-${Date.now()}`,
+        dept: (c.dept || 'OPERATIONS').trim().toUpperCase(),
+        title: c.title.trim(),
+        location: (c.location || 'Govindpura Industrial Area, Bhopal').trim(),
+        type: (c.type || 'Full-Time').trim(),
+        desc: c.desc.trim(),
+      },
+      ...prev,
+    ]);
+  };
+
+  const deleteCareer = (id) => {
+    setCareers((prev) => prev.filter((c) => c.id !== id));
+  };
+
+  const resetCareers = () => setCareers(DEFAULT_CAREERS);
+
   return (
     <StoreContext.Provider
       value={{
@@ -321,6 +491,8 @@ export function StoreProvider({ children }) {
         settings,
         services,
         gallery,
+        updates,
+        careers,
         addProduct,
         addCategory,
         deleteProduct,
@@ -338,6 +510,12 @@ export function StoreProvider({ children }) {
         addGalleryItem,
         deleteGalleryItem,
         resetGallery,
+        addUpdate,
+        deleteUpdate,
+        resetUpdates,
+        addCareer,
+        deleteCareer,
+        resetCareers,
       }}
     >
       {children}

@@ -4,6 +4,46 @@ import { useStore } from '../context/StoreContext';
 
 const ADMIN_PASSCODE = 'surya2026';
 
+/**
+ * Resize and compress uploaded image files so multiple category and product
+ * photos fit comfortably inside browser localStorage.
+ */
+function compressImageFile(file, maxSize = 900, quality = 0.78) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== 'string') {
+        resolve('');
+        return;
+      }
+      if (file.type === 'image/svg+xml') {
+        resolve(reader.result);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(reader.result);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => resolve(reader.result);
+      img.src = reader.result;
+    };
+    reader.onerror = () => resolve('');
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function AdminPage() {
   const {
     categories,
@@ -27,6 +67,14 @@ export default function AdminPage() {
     addGalleryItem,
     deleteGalleryItem,
     resetGallery,
+    updates,
+    careers,
+    addUpdate,
+    deleteUpdate,
+    resetUpdates,
+    addCareer,
+    deleteCareer,
+    resetCareers,
   } = useStore();
 
   const [authed, setAuthed] = useState(() => sessionStorage.getItem('surya_admin_auth') === '1');
@@ -73,6 +121,29 @@ export default function AdminPage() {
     image: '/assets/gal-cat-01.jpg',
   });
   const [galNotice, setGalNotice] = useState('');
+
+  // New Updates form state
+  const [updForm, setUpdForm] = useState({
+    tag: '',
+    date: 'Surya Labs Bhopal',
+    title: '',
+    summary: '',
+    body: '',
+    src: '/assets/mosaic-editorial-lab.jpg',
+    to: '/contact',
+    cta: 'Learn More →',
+  });
+  const [updNotice, setUpdNotice] = useState('');
+
+  // Careers / Job Roles form state
+  const [carForm, setCarForm] = useState({
+    dept: '',
+    title: '',
+    type: 'Full-Time',
+    location: 'Govindpura Industrial Area, Bhopal',
+    desc: '',
+  });
+  const [carNotice, setCarNotice] = useState('');
 
   // Settings form state
   const [settingsForm, setSettingsForm] = useState(settings);
@@ -190,6 +261,51 @@ export default function AdminPage() {
     reader.readAsDataURL(file);
   };
 
+  const handleAddUpdate = (e) => {
+    e.preventDefault();
+    if (!updForm.title.trim() || !updForm.summary.trim()) return;
+    addUpdate(updForm);
+    setUpdNotice(`Published update "${updForm.title.trim()}" to New Updates.`);
+    setUpdForm({
+      tag: '',
+      date: 'Surya Labs Bhopal',
+      title: '',
+      summary: '',
+      body: '',
+      src: '/assets/mosaic-editorial-lab.jpg',
+      to: '/contact',
+      cta: 'Learn More →',
+    });
+    setTimeout(() => setUpdNotice(''), 3500);
+  };
+
+  const handleUpdateFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setUpdForm((u) => ({ ...u, src: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleAddCareer = (e) => {
+    e.preventDefault();
+    if (!carForm.title.trim() || !carForm.desc.trim()) return;
+    addCareer(carForm);
+    setCarNotice(`Added job role "${carForm.title.trim()}" to Career page.`);
+    setCarForm({
+      dept: '',
+      title: '',
+      type: 'Full-Time',
+      location: 'Govindpura Industrial Area, Bhopal',
+      desc: '',
+    });
+    setTimeout(() => setCarNotice(''), 3500);
+  };
+
   const handleServiceFileUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -202,46 +318,67 @@ export default function AdminPage() {
     reader.readAsDataURL(file);
   };
 
-  const handleCategoryFileUpload = (categoryId, e) => {
+  const handleCategoryFileUpload = async (categoryId, e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateCategoryImage(categoryId, reader.result);
-        setProdNotice(`Updated photo for Category ${categoryId}.`);
-        setTimeout(() => setProdNotice(''), 3500);
-      }
-    };
-    reader.readAsDataURL(file);
+    const dataUrl = await compressImageFile(file);
+    if (!dataUrl) return;
+    updateCategoryImage(categoryId, dataUrl);
+    setProdNotice(`Updated photo for Category ${categoryId}.`);
+    setGalNotice(`Updated photo for Category ${categoryId}.`);
+    setTimeout(() => {
+      setProdNotice('');
+      setGalNotice('');
+    }, 3500);
   };
 
-  const handleProductFileUpload = (categoryId, sno, e) => {
+  const handleProductFileUpload = async (categoryId, sno, e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateProductImage(categoryId, sno, reader.result);
-        setProdNotice(`Updated photo for Product #${sno}.`);
-        setTimeout(() => setProdNotice(''), 3500);
-      }
-    };
-    reader.readAsDataURL(file);
+    const dataUrl = await compressImageFile(file);
+    if (!dataUrl) return;
+    updateProductImage(categoryId, sno, dataUrl);
+    setProdNotice(`Updated photo for Product #${sno}.`);
+    setTimeout(() => setProdNotice(''), 3500);
   };
 
-  const handleExistingServiceFileUpload = (serviceId, e) => {
+  const handleCategoryUrlPrompt = (cat) => {
+    const nextUrl = window.prompt(
+      `Enter image URL or /assets/... path for Category ${cat.id} (${cat.title}):`,
+      cat.image && !cat.image.startsWith('data:') ? cat.image : '/assets/'
+    );
+    if (!nextUrl || !nextUrl.trim()) return;
+    updateCategoryImage(cat.id, nextUrl.trim());
+    setProdNotice(`Updated photo URL for Category ${cat.id}.`);
+    setGalNotice(`Updated photo URL for Category ${cat.id}.`);
+    setTimeout(() => {
+      setProdNotice('');
+      setGalNotice('');
+    }, 3500);
+  };
+
+  const handleProductUrlPrompt = (categoryId, item) => {
+    const nextUrl = window.prompt(
+      `Enter image URL or /assets/... path for #${item.sno} ${item.name}:`,
+      item.image && !item.image.startsWith('data:') ? item.image : '/assets/'
+    );
+    if (!nextUrl || !nextUrl.trim()) return;
+    updateProductImage(categoryId, item.sno, nextUrl.trim());
+    setProdNotice(`Updated photo URL for Product #${item.sno}.`);
+    setTimeout(() => setProdNotice(''), 3500);
+  };
+
+  const handleExistingServiceFileUpload = async (serviceId, e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateServiceImage(serviceId, reader.result);
-        setSrvNotice('Updated service photo.');
-        setTimeout(() => setSrvNotice(''), 3500);
-      }
-    };
-    reader.readAsDataURL(file);
+    const dataUrl = await compressImageFile(file);
+    if (!dataUrl) return;
+    updateServiceImage(serviceId, dataUrl);
+    setSrvNotice('Updated service photo.');
+    setTimeout(() => setSrvNotice(''), 3500);
   };
 
   if (!authed) {
@@ -389,7 +526,21 @@ export default function AdminPage() {
               className={`filter-tab${activeTab === 'gallery' ? ' active' : ''}`}
               onClick={() => setActiveTab('gallery')}
             >
-              Gallery ({gallery.length})
+              Gallery ({categories.length})
+            </button>
+            <button
+              type="button"
+              className={`filter-tab${activeTab === 'updates' ? ' active' : ''}`}
+              onClick={() => setActiveTab('updates')}
+            >
+              New Updates ({updates.length})
+            </button>
+            <button
+              type="button"
+              className={`filter-tab${activeTab === 'careers' ? ' active' : ''}`}
+              onClick={() => setActiveTab('careers')}
+            >
+              Careers ({careers.length})
             </button>
             <button
               type="button"
@@ -639,7 +790,10 @@ export default function AdminPage() {
 
               <div className="admin-panel-card">
                 <div className="admin-card-head">
-                  <h3>Products by Category ({filteredTotalCount})</h3>
+                  <div>
+                    <h3>14 Categories &amp; {filteredTotalCount} Products</h3>
+                    <p>Upload a new photo or paste an image URL for any of the 14 categories or 85 products.</p>
+                  </div>
                   <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end' }}>
                     <select
                       className="catalogue-select"
@@ -665,6 +819,7 @@ export default function AdminPage() {
                     />
                   </div>
                 </div>
+                {prodNotice && <div className="status-banner" style={{ marginBottom: '16px' }}>{prodNotice}</div>}
 
                 <div className="admin-table-wrap">
                   {groupedAdminCategories.map((cat) => (
@@ -675,14 +830,14 @@ export default function AdminPage() {
                             <img
                               src={cat.image}
                               alt={cat.title}
-                              style={{ width: '38px', height: '28px', objectFit: 'cover', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.25)' }}
+                              style={{ width: '42px', height: '30px', objectFit: 'cover', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.25)' }}
                             />
                           )}
                           <strong style={{ fontSize: '0.9rem' }}>{cat.id} — {cat.title}</strong>
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <label style={{ fontSize: '0.75rem', padding: '4px 10px', borderRadius: '999px', background: 'rgba(255,255,255,0.16)', cursor: 'pointer' }}>
-                            Change Photo
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                          <label style={{ fontSize: '0.75rem', padding: '4px 10px', borderRadius: '999px', background: 'rgba(255,255,255,0.18)', cursor: 'pointer' }}>
+                            Upload Photo
                             <input
                               type="file"
                               accept="image/*"
@@ -690,45 +845,79 @@ export default function AdminPage() {
                               onChange={(e) => handleCategoryFileUpload(cat.id, e)}
                             />
                           </label>
+                          <button
+                            type="button"
+                            onClick={() => handleCategoryUrlPrompt(cat)}
+                            style={{ fontSize: '0.75rem', padding: '4px 10px', borderRadius: '999px', background: 'rgba(255,255,255,0.12)', color: '#ffffff', border: '1px solid rgba(255,255,255,0.25)', cursor: 'pointer' }}
+                          >
+                            Paste URL
+                          </button>
                           <span style={{ fontSize: '0.76rem', opacity: 0.85 }}>{cat.items.length} items</span>
                         </div>
                       </div>
-                      {cat.items.map((item) => (
-                        <div className="admin-product-row" key={`${cat.id}-${item.sno}-${item.name}`}>
-                          <span className="item-sno">{item.sno}</span>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                            {item.image && (
-                              <img
-                                src={item.image}
-                                alt={item.name}
-                                style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '8px', border: '1px solid var(--hairline)', flexShrink: 0 }}
-                              />
-                            )}
-                            <div>
-                              <strong className="item-name">{item.name}</strong>
-                              <span className="admin-sub-meta">{item.brand}</span>
+                      {cat.items.map((item) => {
+                        const previewSrc = item.image || cat.image;
+                        return (
+                          <div className="admin-product-row" key={`${cat.id}-${item.sno}-${item.name}`}>
+                            <span className="item-sno">{item.sno}</span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                              {previewSrc && (
+                                <img
+                                  src={previewSrc}
+                                  alt={item.name}
+                                  style={{ width: '42px', height: '42px', objectFit: 'cover', borderRadius: '8px', border: '1px solid var(--hairline)', flexShrink: 0, opacity: item.image ? 1 : 0.72 }}
+                                />
+                              )}
+                              <div>
+                                <strong className="item-name">{item.name}</strong>
+                                <span className="admin-sub-meta">
+                                  {item.brand} • {item.image ? 'Custom Photo' : 'Using Category Photo'}
+                                </span>
+                              </div>
+                            </div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                              <label className="pill-btn pill-btn-outline pill-btn-sm" style={{ padding: '6px 12px', fontSize: '0.76rem', cursor: 'pointer' }}>
+                                {item.image ? 'Change Photo' : 'Upload Photo'}
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  style={{ display: 'none' }}
+                                  onChange={(e) => handleProductFileUpload(cat.id, item.sno, e)}
+                                />
+                              </label>
+                              <button
+                                type="button"
+                                onClick={() => handleProductUrlPrompt(cat.id, item)}
+                                className="pill-btn pill-btn-outline pill-btn-sm"
+                                style={{ padding: '6px 10px', fontSize: '0.75rem' }}
+                              >
+                                URL
+                              </button>
+                              {item.image && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    updateProductImage(cat.id, item.sno, '');
+                                    setProdNotice(`Reset photo for Product #${item.sno} to category default.`);
+                                    setTimeout(() => setProdNotice(''), 3000);
+                                  }}
+                                  className="pill-btn pill-btn-outline pill-btn-sm"
+                                  style={{ padding: '6px 10px', fontSize: '0.75rem' }}
+                                >
+                                  Reset
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => deleteProduct(cat.id, item.sno)}
+                                className="admin-delete-btn"
+                              >
+                                Remove
+                              </button>
                             </div>
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <label className="pill-btn pill-btn-outline pill-btn-sm" style={{ padding: '6px 12px', fontSize: '0.76rem', cursor: 'pointer' }}>
-                              {item.image ? 'Change Photo' : '+ Photo'}
-                              <input
-                                type="file"
-                                accept="image/*"
-                                style={{ display: 'none' }}
-                                onChange={(e) => handleProductFileUpload(cat.id, item.sno, e)}
-                              />
-                            </label>
-                            <button
-                              type="button"
-                              onClick={() => deleteProduct(cat.id, item.sno)}
-                              className="admin-delete-btn"
-                            >
-                              Remove
-                            </button>
-                          </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   ))}
                 </div>
@@ -1009,18 +1198,27 @@ export default function AdminPage() {
                       <div className="admin-gallery-body">
                         <span className="admin-sub-meta">Category {cat.id} • {cat.items.length} Products</span>
                         <strong>{cat.title}</strong>
-                        <label
-                          className="pill-btn pill-btn-outline pill-btn-sm"
-                          style={{ marginTop: '8px', width: 'fit-content', cursor: 'pointer' }}
-                        >
-                          Change Photo
-                          <input
-                            type="file"
-                            accept="image/*"
-                            style={{ display: 'none' }}
-                            onChange={(e) => handleCategoryFileUpload(cat.id, e)}
-                          />
-                        </label>
+                        <div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
+                          <label
+                            className="pill-btn pill-btn-outline pill-btn-sm"
+                            style={{ width: 'fit-content', cursor: 'pointer' }}
+                          >
+                            Upload Photo
+                            <input
+                              type="file"
+                              accept="image/*"
+                              style={{ display: 'none' }}
+                              onChange={(e) => handleCategoryFileUpload(cat.id, e)}
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => handleCategoryUrlPrompt(cat)}
+                            className="pill-btn pill-btn-outline pill-btn-sm"
+                          >
+                            Paste URL
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -1029,7 +1227,257 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* TAB 5: SITE SETTINGS */}
+          {/* TAB 5: NEW UPDATES */}
+          {activeTab === 'updates' && (
+            <div className="admin-products-layout">
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <div>
+                    <h3>Publish New Update / Announcement</h3>
+                    <p>Publishes directly to the New Updates (/updates) page.</p>
+                  </div>
+                  <button type="button" onClick={resetUpdates} className="pill-btn pill-btn-outline pill-btn-sm">
+                    Reset Default Updates
+                  </button>
+                </div>
+
+                <form onSubmit={handleAddUpdate} className="admin-add-grid">
+                  <div className="field">
+                    <label htmlFor="updTitle">Headline / Title *</label>
+                    <input
+                      id="updTitle"
+                      type="text"
+                      placeholder="e.g. New High-Speed Filling Line Commissioned"
+                      value={updForm.title}
+                      onChange={(e) => setUpdForm((u) => ({ ...u, title: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="updTag">Category Tag *</label>
+                    <input
+                      id="updTag"
+                      type="text"
+                      placeholder="e.g. MANUFACTURING"
+                      value={updForm.tag}
+                      onChange={(e) => setUpdForm((u) => ({ ...u, tag: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="updDate">Date / Subtitle</label>
+                    <input
+                      id="updDate"
+                      type="text"
+                      placeholder="e.g. December 2026"
+                      value={updForm.date}
+                      onChange={(e) => setUpdForm((u) => ({ ...u, date: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="updUpload">Upload Photo from Device</label>
+                    <input
+                      id="updUpload"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleUpdateFileUpload}
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="updCta">CTA Button Label</label>
+                    <input
+                      id="updCta"
+                      type="text"
+                      placeholder="e.g. Explore Products →"
+                      value={updForm.cta}
+                      onChange={(e) => setUpdForm((u) => ({ ...u, cta: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="updTo">Target Page</label>
+                    <select
+                      id="updTo"
+                      value={updForm.to}
+                      onChange={(e) => setUpdForm((u) => ({ ...u, to: e.target.value }))}
+                    >
+                      <option value="/contact">Contact</option>
+                      <option value="/solutions">Products</option>
+                      <option value="/services">Services</option>
+                      <option value="/gallery">Gallery</option>
+                      <option value="/science">Quality &amp; R&amp;D</option>
+                    </select>
+                  </div>
+                  <div className="field full">
+                    <label htmlFor="updSummary">Short Summary *</label>
+                    <input
+                      id="updSummary"
+                      type="text"
+                      placeholder="1-line summary shown on the update card..."
+                      value={updForm.summary}
+                      onChange={(e) => setUpdForm((u) => ({ ...u, summary: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field full">
+                    <label htmlFor="updBody">Full Update Details</label>
+                    <textarea
+                      id="updBody"
+                      rows="3"
+                      placeholder="Detailed announcement shown when clicked..."
+                      value={updForm.body}
+                      onChange={(e) => setUpdForm((u) => ({ ...u, body: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field full" style={{ marginBottom: 0 }}>
+                    <button type="submit" className="pill-btn pill-btn-primary pill-btn-sm">
+                      + Publish Update
+                    </button>
+                  </div>
+                </form>
+                {updNotice && <div className="status-banner">{updNotice}</div>}
+              </div>
+
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <h3>Active Updates ({updates.length})</h3>
+                </div>
+                <div className="admin-inquiry-list">
+                  {updates.map((u) => (
+                    <div className="admin-inquiry-row" key={u.id}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                        <img
+                          src={u.src}
+                          alt={u.title}
+                          style={{ width: '72px', height: '52px', objectFit: 'cover', borderRadius: '10px' }}
+                        />
+                        <div>
+                          <strong>{u.title}</strong>
+                          <span className="admin-sub-meta">
+                            {u.tag} • {u.date}
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => deleteUpdate(u.id)}
+                        className="admin-delete-btn"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 6: CAREERS / JOB ROLES */}
+          {activeTab === 'careers' && (
+            <div className="admin-products-layout">
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <div>
+                    <h3>Add New Job Role</h3>
+                    <p>Publishes directly to the Career (/career) page openings list.</p>
+                  </div>
+                  <button type="button" onClick={resetCareers} className="pill-btn pill-btn-outline pill-btn-sm">
+                    Reset Default Roles
+                  </button>
+                </div>
+
+                <form onSubmit={handleAddCareer} className="admin-add-grid">
+                  <div className="field">
+                    <label htmlFor="carTitle">Job Role Title *</label>
+                    <input
+                      id="carTitle"
+                      type="text"
+                      placeholder="e.g. R&D Formulation Chemist"
+                      value={carForm.title}
+                      onChange={(e) => setCarForm((c) => ({ ...c, title: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="carDept">Department *</label>
+                    <input
+                      id="carDept"
+                      type="text"
+                      placeholder="e.g. QUALITY & R&D"
+                      value={carForm.dept}
+                      onChange={(e) => setCarForm((c) => ({ ...c, dept: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="carType">Employment Type</label>
+                    <select
+                      id="carType"
+                      value={carForm.type}
+                      onChange={(e) => setCarForm((c) => ({ ...c, type: e.target.value }))}
+                    >
+                      <option value="Full-Time">Full-Time</option>
+                      <option value="Part-Time">Part-Time</option>
+                      <option value="Internship">Internship</option>
+                      <option value="Contract">Contract</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="carLoc">Location</label>
+                    <input
+                      id="carLoc"
+                      type="text"
+                      value={carForm.location}
+                      onChange={(e) => setCarForm((c) => ({ ...c, location: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field full">
+                    <label htmlFor="carDesc">Role Responsibilities *</label>
+                    <textarea
+                      id="carDesc"
+                      rows="3"
+                      placeholder="Describe responsibilities and qualifications..."
+                      value={carForm.desc}
+                      onChange={(e) => setCarForm((c) => ({ ...c, desc: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field full" style={{ marginBottom: 0 }}>
+                    <button type="submit" className="pill-btn pill-btn-primary pill-btn-sm">
+                      + Post Job Role
+                    </button>
+                  </div>
+                </form>
+                {carNotice && <div className="status-banner">{carNotice}</div>}
+              </div>
+
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <h3>Open Job Roles ({careers.length})</h3>
+                </div>
+                <div className="admin-inquiry-list">
+                  {careers.map((role) => (
+                    <div className="admin-inquiry-row" key={role.id}>
+                      <div>
+                        <strong>{role.title}</strong>
+                        <span className="admin-sub-meta">
+                          {role.dept} • {role.type} • {role.location}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => deleteCareer(role.id)}
+                        className="admin-delete-btn"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 7: SITE SETTINGS */}
           {activeTab === 'settings' && (
             <div className="admin-panel-card">
               <div className="admin-card-head">

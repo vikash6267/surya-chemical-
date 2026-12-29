@@ -17,18 +17,17 @@ export default function SafricodeAbout() {
             PRECISION FORMULATIONS. <span>SINCE 1986.</span>
           </h2>
           <p className="saf-about-text">
-            Manufacturing batch-verified hygiene, personal care, and specialty chemical
-            solutions across 14 specialized divisions from Govindpura Industrial Area, Bhopal.
+            40+ years of batch-verified hygiene, personal care, and specialty chemical manufacturing in Bhopal.
           </p>
 
           <div className="saf-about-pillars">
             <div className="saf-about-pill">
               <strong>ISO-Grade QC</strong>
-              <span>Lab-tested every batch</span>
+              <span>Every batch tested</span>
             </div>
             <div className="saf-about-pill">
               <strong>Govindpura Plant</strong>
-              <span>Automated Bhopal facility</span>
+              <span>Automated Bhopal unit</span>
             </div>
             <div className="saf-about-pill">
               <strong>Pan-India B2B</strong>

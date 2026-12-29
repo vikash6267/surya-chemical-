@@ -62,8 +62,7 @@ export default function UnileverCallout() {
             <span className="exec-kicker-pill">• DIRECT FACTORY DESK • BHOPAL PLANT</span>
             <h2 className="exec-inq-title">START A PARTNERSHIP</h2>
             <p className="exec-inq-sub">
-              Direct B2B manufacturing hub for bulk supply, regional distributorship, and custom
-              private-label formulations.
+              Bulk supply, regional distributorship &amp; custom OEM manufacturing.
             </p>
 
             <div className="exec-trust-chips">

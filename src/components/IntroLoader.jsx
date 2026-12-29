@@ -20,8 +20,8 @@ export default function IntroLoader() {
   })();
 
   useEffect(() => {
-    const exitTimer = setTimeout(() => setExiting(true), 1850);
-    const doneTimer = setTimeout(() => setDone(true), 2400);
+    const exitTimer = setTimeout(() => setExiting(true), 1150);
+    const doneTimer = setTimeout(() => setDone(true), 1520);
     return () => {
       clearTimeout(exitTimer);
       clearTimeout(doneTimer);
@@ -32,10 +32,12 @@ export default function IntroLoader() {
 
   return (
     <motion.div
-      className={`intro-splash saf-intro-exec${isDark ? ' saf-intro-dark' : ''}${exiting ? ' exiting' : ''}`}
+      className={`saf-intro-exec${isDark ? ' saf-intro-dark' : ''}`}
       aria-hidden="true"
-      animate={exiting ? { opacity: 0, y: -16 } : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 1 }}
+      animate={exiting ? { opacity: 0, scale: 1.02 } : { opacity: 1, scale: 1 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      style={{ willChange: 'opacity, transform' }}
     >
       <div className="saf-exec-center">
         <motion.div

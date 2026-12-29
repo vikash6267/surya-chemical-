@@ -14275,3 +14275,617 @@ html[data-theme='dark'] .product-modal-actions .hero-solid-btn {
     padding-right: 16px !important;
   }
 }
+
+
+/* ==========================================================================
+   SERVICES PAGE — MANUFACTURING CAPABILITIES HERO BANNER
+   ========================================================================== */
+.saf-srv-hero {
+  position: relative;
+  min-height: 440px;
+  padding: 130px 0 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #141a22;
+}
+
+.saf-srv-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.saf-srv-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 17, 24, 0.72) 0%,
+    rgba(12, 17, 24, 0.54) 50%,
+    rgba(12, 17, 24, 0.82) 100%
+  );
+}
+
+.saf-srv-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.saf-srv-hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.saf-srv-glass-box {
+  max-width: 700px;
+  padding: 18px 26px;
+  border-radius: 14px;
+  background: rgba(14, 19, 26, 0.62);
+  border: 1px solid rgba(227, 200, 164, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.saf-srv-glass-box p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(244, 246, 249, 0.92);
+}
+
+@media (max-width: 640px) {
+  .saf-srv-hero {
+    min-height: 360px;
+    padding: 108px 0 48px;
+  }
+
+  .saf-srv-glass-box {
+    padding: 14px 16px;
+  }
+
+  .saf-srv-glass-box p {
+    font-size: 0.86rem;
+  }
+}
+
+
+/* ==========================================================================
+   DARK THEME FIXES FOR BRANDS STRIP (#brands) & IMPACT STRIP (Purpose.jsx)
+   ========================================================================== */
+html[data-theme='dark'] .brand-showcase-card {
+  background: rgba(26, 33, 43, 0.94) !important;
+  border: 1px solid rgba(227, 200, 164, 0.24) !important;
+}
+
+html[data-theme='dark'] .brand-card-body {
+  background: rgba(26, 33, 43, 0.96) !important;
+}
+
+html[data-theme='dark'] .brand-card-body h3 {
+  color: #f4f6f9 !important;
+}
+
+html[data-theme='dark'] .brand-card-body p {
+  color: #b4c0ce !important;
+}
+
+html[data-theme='dark'] .pg-brand-link {
+  color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] .filter-tab {
+  background: rgba(26, 33, 43, 0.88) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(227, 200, 164, 0.24) !important;
+}
+
+html[data-theme='dark'] .filter-tab.active {
+  background: linear-gradient(135deg, #c5a47e 0%, #a57f52 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+html[data-theme='dark'] .unilever-impact-strip {
+  background: rgba(26, 33, 43, 0.9) !important;
+  border: 1px solid rgba(227, 200, 164, 0.24) !important;
+}
+
+html[data-theme='dark'] .unilever-impact-item strong,
+html[data-theme='dark'] .unilever-impact-item strong span {
+  color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] .unilever-impact-item > span {
+  color: #cbd5e1 !important;
+}
+
+
+/* Refined Lighter Glass Box & Breathing Room for Services Banner */
+.saf-srv-hero {
+  min-height: 470px !important;
+}
+
+.saf-srv-glass-box {
+  max-width: 680px !important;
+  padding: 14px 28px !important;
+  background: rgba(14, 19, 26, 0.36) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+
+/* ==========================================================================
+   MOBILE SLIDING CORE SOLUTIONS & OVERALL MOBILE POLISH (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .wishbon-marquee-outer {
+    overflow: hidden !important;
+    width: 100% !important;
+    touch-action: pan-y;
+  }
+
+  .wishbon-marquee-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: max-content !important;
+    animation-duration: 24s !important;
+  }
+
+  .saf-sol-card {
+    flex: 0 0 156px !important;
+    width: 156px !important;
+    height: 208px !important;
+  }
+
+  .saf-sol-label {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+  }
+
+  .saf-sol-label .saf-proj-name-box {
+    padding: 7px 10px !important;
+  }
+
+  .saf-sol-label .saf-proj-name-box h3 {
+    font-size: 0.76rem !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Ensure Our Formulations & Sectors look crisp on mobile */
+  .saf-formu-media {
+    height: 190px !important;
+  }
+
+  .saf-formu-card-title {
+    font-size: 1rem !important;
+  }
+
+  .saf-formu-body {
+    padding: 14px 16px 16px !important;
+    gap: 10px !important;
+  }
+
+  .saf-sector-slide-card {
+    width: 245px !important;
+    padding: 16px !important;
+  }
+
+  .saf-srv-hero-title {
+    font-size: clamp(1.65rem, 7vw, 2.2rem) !important;
+  }
+}
+
+
+/* Video-Like Ken-Burns Photo Slideshow & Box-Free Editorial Text for Services Banner */
+.saf-srv-kenburns {
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.1s ease, transform 5.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.saf-srv-kenburns.active {
+  opacity: 1;
+  transform: scale(1.07);
+}
+
+.saf-srv-lead {
+  margin: 0 0 6px;
+  max-width: 660px;
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  line-height: 1.6;
+  color: rgba(244, 246, 249, 0.94);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+
+/* Crisp Footer Bottom Copyright & Links Alignment */
+.footer.saf-min-footer .saf-navy-copyright {
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.01em;
+}
+
+.footer.saf-min-footer .saf-navy-copyright .footer-bottom-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+
+/* ==========================================================================
+   ALERTENGGENT-INSPIRED ANIMATION EFFECTS (GLOW-PULSE, FLOAT, SHEEN, SCROLL)
+   ========================================================================== */
+@keyframes safGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(227, 200, 164, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(227, 200, 164, 0);
+  }
+}
+
+@keyframes safFloatIcon {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes safBounceSlow {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 6px);
+  }
+}
+
+.saf-hero-dot {
+  animation: safGlowPulse 2.4s ease-in-out infinite;
+}
+
+.saf-spec-pill,
+.saf-testi-avatar,
+.leader-monogram {
+  animation: safFloatIcon 4s ease-in-out infinite;
+}
+
+/* Slow-Bouncing Hero Scroll Cue */
+.saf-hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: rgba(244, 246, 249, 0.82);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  animation: safBounceSlow 2.2s ease-in-out infinite;
+  transition: color 0.2s ease;
+}
+
+.saf-hero-scroll-cue:hover {
+  color: #e3c8a4;
+}
+
+/* Diagonal Light Sheen Sweep on Buttons & Cards */
+.saf-vid-explore-btn,
+.saf-formu-cta,
+.saf-testi-next-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.saf-vid-explore-btn::after,
+.saf-formu-cta::after,
+.saf-testi-next-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.saf-vid-explore-btn:hover::after,
+.saf-formu-cta:hover::after,
+.saf-testi-next-btn:hover::after {
+  left: 140%;
+}
+
+@media (max-width: 768px) {
+  .saf-hero-scroll-cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saf-hero-dot,
+  .saf-spec-pill,
+  .saf-testi-avatar,
+  .leader-monogram,
+  .saf-hero-scroll-cue {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   UNIFIED MULTI-DEVICE CONSISTENCY (PC, LAPTOP, TABLET & MOBILE)
+   ========================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+
+.container,
+.saf-container {
+  width: 100%;
+  max-width: 1260px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* Tablet (<= 1080px) */
+@media (max-width: 1080px) {
+  .saf-vid-stage {
+    min-height: 74vh !important;
+  }
+
+  .saf-srv-hero {
+    min-height: 410px !important;
+  }
+
+  .saf-footer-minimal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+  }
+
+  .saf-footer-contact-col {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .leadership-row {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .saf-footer-minimal-grid {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+  }
+
+  .saf-footer-contact-col {
+    grid-column: auto;
+  }
+
+  .saf-testi-nav-bar {
+    gap: 10px !important;
+  }
+
+  .saf-about-hero-frame img {
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .saf-parent-premium {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 20px !important;
+  }
+}
+
+
+/* Ensure Mobile Menu Drawer scrolls cleanly on all phone heights */
+@media (max-width: 960px) {
+  .corp-mobile-drawer {
+    max-height: calc(100vh - 76px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+
+/* Icon + Label Flex Alignment in Mobile Drawer */
+@media (max-width: 960px) {
+  .corp-mobile-drawer a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .corp-mobile-drawer a.active svg {
+    color: #9e7647 !important;
+  }
+
+  html[data-theme='dark'] .corp-mobile-drawer a.active svg {
+    color: #e3c8a4 !important;
+  }
+}
+
+
+/* Extra Mobile Drawer & Floating Button Polish (<= 768px) */
+@media (max-width: 768px) {
+  .corp-mobile-drawer {
+    padding: 10px 16px 16px !important;
+    gap: 2px !important;
+  }
+
+  .corp-mobile-drawer a {
+    padding: 9px 6px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .corp-mobile-drawer .botanical-nav-cta {
+    margin-top: 10px !important;
+    padding: 11px 16px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .floating-actions,
+  .saf-floating-actions {
+    bottom: 12px !important;
+    right: 12px !important;
+    gap: 8px !important;
+  }
+
+  .floating-actions a,
+  .floating-actions button,
+  .saf-floating-actions a,
+  .saf-floating-actions button {
+    padding: 8px 12px !important;
+    font-size: 0.76rem !important;
+  }
+}
+
+
+/* Ensure all 9 Desktop Navbar Links Fit Cleanly on One Row */
+@media (min-width: 961px) {
+  .corp-nav-desktop {
+    gap: 4px !important;
+  }
+
+  .corp-nav-desktop a {
+    padding: 6px 9px !important;
+    font-size: 0.71rem !important;
+    gap: 5px !important;
+  }
+}
+
+
+/* ==========================================================================
+   ADMIN PANEL DARK MODE CONTRAST & SURFACE FIX
+   ========================================================================== */
+html[data-theme='dark'] .admin-kpi-grid .pg-stat-box,
+html[data-theme='dark'] .admin-kpi-grid > div,
+html[data-theme='dark'] .pg-stat-box {
+  background: #1a212b !important;
+  border: 1px solid rgba(227, 200, 164, 0.24) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-theme='dark'] .admin-kpi-grid .pg-stat-box strong,
+html[data-theme='dark'] .admin-kpi-grid > div strong,
+html[data-theme='dark'] .pg-stat-box strong {
+  color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] .admin-kpi-grid .pg-stat-box span,
+html[data-theme='dark'] .admin-kpi-grid > div span,
+html[data-theme='dark'] .pg-stat-box span {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] .admin-panel-card,
+html[data-theme='dark'] .admin-login-card {
+  background: #1a212b !important;
+  border: 1px solid rgba(227, 200, 164, 0.22) !important;
+  color: #f4f6f9 !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32) !important;
+}
+
+html[data-theme='dark'] .admin-inquiry-row,
+html[data-theme='dark'] .admin-gallery-item {
+  background: #141a22 !important;
+  border: 1px solid rgba(227, 200, 164, 0.18) !important;
+  color: #f4f6f9 !important;
+}
+
+html[data-theme='dark'] .admin-card-head h3,
+html[data-theme='dark'] .admin-panel-card h2,
+html[data-theme='dark'] .admin-panel-card h3,
+html[data-theme='dark'] .admin-panel-card h4,
+html[data-theme='dark'] .admin-panel-card strong,
+html[data-theme='dark'] .admin-login-card h1,
+html[data-theme='dark'] .admin-login-card h2,
+html[data-theme='dark'] .admin-login-card h3 {
+  color: #f4f6f9 !important;
+}
+
+html[data-theme='dark'] .admin-card-head p,
+html[data-theme='dark'] .admin-sub-meta,
+html[data-theme='dark'] .admin-date,
+html[data-theme='dark'] .admin-inquiry-meta,
+html[data-theme='dark'] .admin-inquiry-msg,
+html[data-theme='dark'] .admin-hint,
+html[data-theme='dark'] .admin-panel-card p,
+html[data-theme='dark'] .admin-login-card p {
+  color: #b4c0ce !important;
+}
+
+html[data-theme='dark'] .admin-panel-card label,
+html[data-theme='dark'] .admin-login-card label {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .admin-panel-card input,
+html[data-theme='dark'] .admin-panel-card select,
+html[data-theme='dark'] .admin-panel-card textarea,
+html[data-theme='dark'] .admin-login-card input,
+html[data-theme='dark'] .admin-mini-select {
+  background: #121820 !important;
+  color: #f4f6f9 !important;
+  border: 1px solid rgba(227, 200, 164, 0.28) !important;
+}
+
+html[data-theme='dark'] .admin-panel-card input::placeholder,
+html[data-theme='dark'] .admin-panel-card textarea::placeholder,
+html[data-theme='dark'] .admin-login-card input::placeholder {
+  color: #8b99ab !important;
+}
+
+html[data-theme='dark'] .admin-panel-card .pill-btn-outline,
+html[data-theme='dark'] .admin-upload-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #f4f6f9 !important;
+  border-color: rgba(227, 200, 164, 0.35) !important;
+}
+
+html[data-theme='dark'] .admin-panel-card .pill-btn-outline:hover,
+html[data-theme='dark'] .admin-upload-btn:hover {
+  border-color: #e3c8a4 !important;
+  color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] .admin-panel-card table th {
+  background: #141a22 !important;
+  color: #e3c8a4 !important;
+  border-color: rgba(227, 200, 164, 0.18) !important;
+}
+
+html[data-theme='dark'] .admin-panel-card table td {
+  color: #e2e8f0 !important;
+  border-color: rgba(227, 200, 164, 0.14) !important;
+}

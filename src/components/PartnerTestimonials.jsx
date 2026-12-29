@@ -64,9 +64,6 @@ export default function PartnerTestimonials() {
           <h2 className="saf-testi-title">
             What Our <span>Partners Say</span>
           </h2>
-          <p className="saf-testi-sub">
-            Trusted by distributors, hospitality groups, healthcare facilities, and institutional buyers across India.
-          </p>
         </div>
 
         <div className="saf-testi-card-wrap">
