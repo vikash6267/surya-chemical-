@@ -8,6 +8,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const isHome = pathname === '/' || pathname === '/gallery';
+  const isGallery = pathname === '/gallery';
   const totalProducts = categories.reduce((sum, c) => sum + c.items.length, 0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -78,7 +79,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`corp-navbar botanical-navbar${isHome ? ' nav-home-overlay' : ''}${scrolled ? ' scrolled' : ''}`}>
+      <header className={`corp-navbar botanical-navbar${isHome ? ' nav-home-overlay' : ''}${isGallery ? ' nav-gallery-light' : ''}${scrolled ? ' scrolled' : ''}`}>
         <div className="container corp-nav-inner">
           <Link to="/" className="corp-brand" aria-label="Surya Labs Home" onClick={closeAll}>
             <img src="/assets/logo.png" alt="Surya Labs" />

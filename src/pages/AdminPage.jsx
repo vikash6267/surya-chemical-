@@ -57,6 +57,8 @@ export default function AdminPage() {
     resetCatalog,
     updateCategoryImage,
     updateProductImage,
+    addProductGalleryImages,
+    removeProductGalleryImage,
     updateInquiryStatus,
     deleteInquiry,
     updateSettings,
@@ -97,6 +99,7 @@ export default function AdminPage() {
   });
   const [prodSearch, setProdSearch] = useState('');
   const [prodCatFilter, setProdCatFilter] = useState('All');
+  const [prodPhotoFilter, setProdPhotoFilter] = useState('all');
   const [prodNotice, setProdNotice] = useState('');
 
   // Service form state
@@ -344,6 +347,27 @@ export default function AdminPage() {
     setTimeout(() => setProdNotice(''), 3500);
   };
 
+  const handleProductGalleryUpload = async (categoryId, sno, existingCount, e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (files.length === 0) return;
+    const compressed = [];
+    for (let i = 0; i < files.length; i++) {
+      const dataUrl = await compressImageFile(files[i]);
+      if (dataUrl) {
+        const viewIndex = existingCount + compressed.length;
+        compressed.push({
+          src: dataUrl,
+          label: viewIndex === 0 ? 'Front View' : viewIndex === 1 ? 'Back Label' : `View ${viewIndex + 1}`,
+        });
+      }
+    }
+    if (compressed.length === 0) return;
+    addProductGalleryImages(categoryId, sno, compressed);
+    setProdNotice(`Added ${compressed.length} photo(s) to Product #${sno} gallery.`);
+    setTimeout(() => setProdNotice(''), 3500);
+  };
+
   const handleCategoryUrlPrompt = (cat) => {
     const nextUrl = window.prompt(
       `Enter image URL or /assets/... path for Category ${cat.id} (${cat.title}):`,
@@ -431,18 +455,30 @@ export default function AdminPage() {
   }
 
   const normalizedProdSearch = prodSearch.trim().toLowerCase();
+  const allProductsCount = categories.reduce((s, c) => s + c.items.length, 0);
+  const pendingPhotoCount = categories.reduce(
+    (s, c) => s + c.items.filter((i) => !i.image).length,
+    0
+  );
+  const readyPhotoCount = allProductsCount - pendingPhotoCount;
+
   const groupedAdminCategories = categories
     .filter((cat) => prodCatFilter === 'All' || cat.id === prodCatFilter)
     .map((cat) => ({
       ...cat,
-      items: cat.items.filter(
-        (item) =>
+      items: cat.items.filter((item) => {
+        const matchesPhoto =
+          prodPhotoFilter === 'all' ||
+          (prodPhotoFilter === 'pending' && !item.image) ||
+          (prodPhotoFilter === 'ready' && Boolean(item.image));
+        const matchesSearch =
           !normalizedProdSearch ||
           item.name.toLowerCase().includes(normalizedProdSearch) ||
           item.brand.toLowerCase().includes(normalizedProdSearch) ||
           item.sno.includes(normalizedProdSearch) ||
-          cat.title.toLowerCase().includes(normalizedProdSearch)
-      ),
+          cat.title.toLowerCase().includes(normalizedProdSearch);
+        return matchesPhoto && matchesSearch;
+      }),
     }))
     .filter((cat) => cat.items.length > 0);
   const filteredTotalCount = groupedAdminCategories.reduce((s, c) => s + c.items.length, 0);
@@ -797,7 +833,18 @@ export default function AdminPage() {
                   <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end' }}>
                     <select
                       className="catalogue-select"
-                      style={{ maxWidth: '240px' }}
+                      style={{ maxWidth: '210px' }}
+                      value={prodPhotoFilter}
+                      onChange={(e) => setProdPhotoFilter(e.target.value)}
+                      aria-label="Filter admin products by photo status"
+                    >
+                      <option value="all">All Photos ({allProductsCount})</option>
+                      <option value="pending">Missing Photos ({pendingPhotoCount})</option>
+                      <option value="ready">Photo Added ({readyPhotoCount})</option>
+                    </select>
+                    <select
+                      className="catalogue-select"
+                      style={{ maxWidth: '220px' }}
                       value={prodCatFilter}
                       onChange={(e) => setProdCatFilter(e.target.value)}
                       aria-label="Filter admin products by category"
@@ -877,18 +924,55 @@ export default function AdminPage() {
                               <div>
                                 <strong className="item-name">{item.name}</strong>
                                 <span className="admin-sub-meta">
-                                  {item.brand} • {item.image ? 'Photo Added' : 'Photo Pending'}
+                                  {item.brand} • {item.image ? `Photo Added${Array.isArray(item.images) && item.images.length > 1 ? ` (${item.images.length} views)` : ''}` : 'Photo Pending'}
                                 </span>
+                                {Array.isArray(item.images) && item.images.length > 0 && (
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', marginTop: '6px' }}>
+                                    {item.images.map((g, gIdx) => (
+                                      <div key={`${g.src}-${gIdx}`} style={{ position: 'relative', width: '30px', height: '30px' }}>
+                                        <img
+                                          src={g.src}
+                                          alt={g.label || `View ${gIdx + 1}`}
+                                          title={g.label || `View ${gIdx + 1}`}
+                                          style={{ width: '30px', height: '30px', objectFit: 'cover', borderRadius: '5px', border: '1px solid var(--hairline)' }}
+                                        />
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            removeProductGalleryImage(cat.id, item.sno, gIdx);
+                                            setProdNotice(`Removed view ${gIdx + 1} from Product #${item.sno}.`);
+                                            setTimeout(() => setProdNotice(''), 3000);
+                                          }}
+                                          title="Remove this photo"
+                                          aria-label={`Remove ${g.label || 'photo'}`}
+                                          style={{ position: 'absolute', top: '-5px', right: '-5px', width: '15px', height: '15px', borderRadius: '50%', border: 'none', background: '#b91c1c', color: '#fff', fontSize: '10px', lineHeight: '15px', padding: 0, cursor: 'pointer' }}
+                                        >
+                                          ×
+                                        </button>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
                               </div>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                               <label className="pill-btn pill-btn-outline pill-btn-sm" style={{ padding: '6px 12px', fontSize: '0.76rem', cursor: 'pointer' }}>
-                                {item.image ? 'Change Photo' : 'Add Photo'}
+                                {item.image ? 'Change Front' : 'Add Photo'}
                                 <input
                                   type="file"
                                   accept="image/*"
                                   style={{ display: 'none' }}
                                   onChange={(e) => handleProductFileUpload(cat.id, item.sno, e)}
+                                />
+                              </label>
+                              <label className="pill-btn pill-btn-outline pill-btn-sm" style={{ padding: '6px 10px', fontSize: '0.75rem', cursor: 'pointer' }}>
+                                + Back / Extra
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  multiple
+                                  style={{ display: 'none' }}
+                                  onChange={(e) => handleProductGalleryUpload(cat.id, item.sno, Array.isArray(item.images) ? item.images.length : item.image ? 1 : 0, e)}
                                 />
                               </label>
                               <button

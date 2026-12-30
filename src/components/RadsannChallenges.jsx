@@ -3,37 +3,39 @@ import { Link } from 'react-router-dom';
 const SOLUTIONS_CARDS = [
   {
     title: 'FLOOR CARE',
-    image: '/assets/indian-floor-care.jpg',
+    image: '/assets/sol-floor-care.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
     title: 'HAND HYGIENE',
-    image: '/assets/real-hand-wash.jpg',
+    image: '/assets/sol-hand-hygiene.jpg',
+    pos: 'left top',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
     title: 'BATHROOM CARE',
-    image: '/assets/indian-bathroom-care.jpg',
+    image: '/assets/sol-bathroom-care.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
     title: 'KITCHEN CARE',
-    image: '/assets/real-dishwash-kitchen.jpg',
+    image: '/assets/sol-kitchen-care.jpg',
+    pos: 'right center',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
     title: 'AIR CARE',
-    image: '/assets/indian-air-care.jpg',
+    image: '/assets/sol-air-care.jpg',
     to: '/solutions?brand=Surya%20Luxury#catalogue',
   },
   {
     title: 'LAUNDRY CARE',
-    image: '/assets/indian-laundry-care.jpg',
+    image: '/assets/sol-laundry-care.jpg',
     to: '/solutions?brand=Surya%20Hygiene#catalogue',
   },
   {
     title: 'WATER & POOL',
-    image: '/assets/real-pool-water.jpg',
+    image: '/assets/sol-water-pool.jpg',
     to: '/solutions?brand=H2O%20Chlore#catalogue',
   },
 ];
@@ -72,7 +74,7 @@ export default function RadsannChallenges() {
         <div className="wishbon-marquee-track">
           {[...SOLUTIONS_CARDS, ...SOLUTIONS_CARDS].map((card, idx) => (
             <Link key={`${card.title}-${idx}`} to={card.to} className="saf-sol-card">
-              <img src={card.image} alt={card.title} />
+              <img src={card.image} alt={card.title} style={{ objectPosition: card.pos || 'center' }} />
               <div className="saf-sol-scrim" />
               <div className="saf-sol-label">
                 <div className="saf-proj-name-box saf-sol-title-anim">

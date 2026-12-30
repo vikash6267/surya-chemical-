@@ -269,9 +269,6 @@ export default function RadsannFeaturedProducts() {
                   {activeProduct.categoryTitle}
                 </span>
                 <h3>{activeProduct.name}</h3>
-                <p className="product-modal-desc">
-                  Formulated &amp; batch-verified at Surya Labs, Govindpura Industrial Area, Bhopal for consistent institutional and retail performance.
-                </p>
 
                 {hasMultiple && (
                   <div className="saf-gal-thumb-strip" role="tablist" aria-label="Product views">

@@ -80,7 +80,7 @@ export default function LabGallery() {
         <div className="saf-gal-head">
           <span className="saf-eyebrow">• FORMULATION ARCHIVE</span>
           <h2 className="saf-gal-title">
-            Surya Lab <span>Product Gallery</span>
+            Surya Labs <span>Product Gallery</span>
           </h2>
           <p className="saf-gal-sub">
             Explore all 14 specialized formulation categories manufactured at our Bhopal facility. Click any category to view its products.

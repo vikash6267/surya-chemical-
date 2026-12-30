@@ -4,10 +4,10 @@ import { CATEGORIES as DEFAULT_CATEGORIES } from '../data/products';
 const StoreContext = createContext(null);
 
 const STORAGE_KEYS = {
-  CATEGORIES: 'surya_labs_categories_v38',
+  CATEGORIES: 'surya_labs_categories_v39',
   INQUIRIES: 'surya_labs_inquiries_v1',
   SETTINGS: 'surya_labs_settings_v1',
-  SERVICES: 'surya_labs_services_v2',
+  SERVICES: 'surya_labs_services_v4',
   GALLERY: 'surya_labs_gallery_v1',
   UPDATES: 'surya_labs_updates_v1',
   CAREERS: 'surya_labs_careers_v1',
@@ -88,7 +88,7 @@ const DEFAULT_SERVICES = [
   {
     id: 'srv-distribution',
     category: 'b2b',
-    image: '/assets/indian-floor-care.jpg',
+    image: '/assets/regional-distributorship.jpg',
     tag: '01 / DISTRIBUTION',
     title: 'Regional Distributorship',
     desc: 'Specialized brand lines with reliable factory margins and steady Bhopal dispatch.',
@@ -99,7 +99,7 @@ const DEFAULT_SERVICES = [
   {
     id: 'srv-institutional',
     category: 'b2b',
-    image: '/assets/facility.jpg',
+    image: '/assets/bulk-concentrates.jpg',
     tag: '02 / INSTITUTIONAL',
     title: 'Bulk Concentrates',
     desc: 'High-dilution S1–S9 commercial systems and H2O Chlore water treatment supply.',
@@ -110,7 +110,7 @@ const DEFAULT_SERVICES = [
   {
     id: 'srv-oem',
     category: 'b2b',
-    image: '/assets/rnd-quality.jpg',
+    image: '/assets/oem-private-label.jpg',
     tag: '03 / CONTRACT MFG',
     title: 'OEM & Private Label',
     desc: 'Custom formulation, stability testing, and compliant packaging under your brand.',
@@ -386,6 +386,63 @@ export function StoreProvider({ children }) {
     );
   };
 
+  const addProductGalleryImages = (categoryId, sno, newImages) => {
+    if (!Array.isArray(newImages) || newImages.length === 0) return;
+    setCategories((prev) =>
+      prev.map((cat) =>
+        cat.id === categoryId
+          ? {
+              ...cat,
+              items: cat.items.map((item) => {
+                if (item.sno !== sno) return item;
+                const existing =
+                  Array.isArray(item.images) && item.images.length > 0
+                    ? item.images
+                    : item.image
+                      ? [{ src: item.image, label: 'Front View' }]
+                      : [];
+                const merged = [...existing, ...newImages];
+                return {
+                  ...item,
+                  image: merged[0]?.src || '',
+                  backImage: merged[1]?.src || item.backImage || '',
+                  images: merged,
+                };
+              }),
+            }
+          : cat
+      )
+    );
+  };
+
+  const removeProductGalleryImage = (categoryId, sno, imgIdx) => {
+    setCategories((prev) =>
+      prev.map((cat) =>
+        cat.id === categoryId
+          ? {
+              ...cat,
+              items: cat.items.map((item) => {
+                if (item.sno !== sno) return item;
+                const existing =
+                  Array.isArray(item.images) && item.images.length > 0
+                    ? item.images
+                    : item.image
+                      ? [{ src: item.image, label: 'Front View' }]
+                      : [];
+                const next = existing.filter((_, idx) => idx !== imgIdx);
+                return {
+                  ...item,
+                  image: next[0]?.src || '',
+                  backImage: next[1]?.src || '',
+                  images: next.length > 0 ? next : undefined,
+                };
+              }),
+            }
+          : cat
+      )
+    );
+  };
+
   const addInquiry = (inquiry) => {
     const entry = {
       ...inquiry,
@@ -520,6 +577,8 @@ export function StoreProvider({ children }) {
         resetCatalog,
         updateCategoryImage,
         updateProductImage,
+        addProductGalleryImages,
+        removeProductGalleryImage,
         addInquiry,
         updateInquiryStatus,
         deleteInquiry,

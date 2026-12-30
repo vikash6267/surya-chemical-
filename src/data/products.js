@@ -496,6 +496,7 @@ export const CATEGORIES = [
         name: 'Naphthalene Balls',
         image: '/assets/real-products/2W4A2514.JPG',
         backImage: '/assets/real-products/2W4A2516.JPG',
+        caption: 'Surya Hygiene — Premium Naphthalene Balls (100% Stain Free)',
         images: [
           { src: '/assets/real-products/2W4A2514.JPG', label: 'White Pack Front' },
           { src: '/assets/real-products/2W4A2516.JPG', label: 'White Pack Back' },
