@@ -34,7 +34,7 @@ export default function EndToEndVideoSection() {
               TRUSTED SUPPLY.
             </h2>
             <p className="saf-video-p">
-              Formulated and filled in Bhopal for dependable pan-India supply.
+              Formulated and filled in Bhopal — Surya Labs operates on 100% Green Energy for dependable pan-India supply.
             </p>
 
             <div className="saf-video-specs saf-video-specs-cards">
@@ -57,6 +57,13 @@ export default function EndToEndVideoSection() {
                 <div>
                   <strong>Pan-India B2B &amp; Bulk Supply</strong>
                   <small>Direct B2B, retail &amp; OEM dispatch</small>
+                </div>
+              </div>
+              <div className="saf-video-spec-row saf-video-spec-card">
+                <span className="saf-spec-pill" style={{ color: '#15803d', borderColor: 'rgba(21, 128, 61, 0.35)', background: 'rgba(21, 128, 61, 0.08)' }}>04</span>
+                <div>
+                  <strong>100% Green Energy Operations</strong>
+                  <small>Surya Labs runs completely on 100% clean, renewable green energy</small>
                 </div>
               </div>
             </div>

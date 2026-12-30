@@ -7,7 +7,7 @@ export default function Navbar() {
   const { categories } = useStore();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const isHome = pathname === '/';
+  const isHome = pathname === '/' || pathname === '/gallery';
   const totalProducts = categories.reduce((sum, c) => sum + c.items.length, 0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);

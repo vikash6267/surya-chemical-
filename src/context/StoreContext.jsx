@@ -4,7 +4,7 @@ import { CATEGORIES as DEFAULT_CATEGORIES } from '../data/products';
 const StoreContext = createContext(null);
 
 const STORAGE_KEYS = {
-  CATEGORIES: 'surya_labs_categories_v2',
+  CATEGORIES: 'surya_labs_categories_v38',
   INQUIRIES: 'surya_labs_inquiries_v1',
   SETTINGS: 'surya_labs_settings_v1',
   SERVICES: 'surya_labs_services_v2',
@@ -180,7 +180,17 @@ export function StoreProvider({ children }) {
   const [categories, setCategories] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
-      return saved ? JSON.parse(saved) : DEFAULT_CATEGORIES;
+      if (!saved) return DEFAULT_CATEGORIES;
+      const parsed = JSON.parse(saved);
+      return parsed.map((cat) => {
+        if (cat.id === '04' && cat.image === '/assets/gal-cat-04.jpg') {
+          return { ...cat, image: '/assets/real-products/2W4A2415.JPG' };
+        }
+        if (cat.id === '13' && cat.image === '/assets/gal-cat-13.jpg') {
+          return { ...cat, image: '/assets/mosaic-water-purity.jpg' };
+        }
+        return cat;
+      });
     } catch {
       return DEFAULT_CATEGORIES;
     }
@@ -357,7 +367,18 @@ export function StoreProvider({ children }) {
           ? {
               ...cat,
               items: cat.items.map((item) =>
-                item.sno === sno ? { ...item, image } : item
+                item.sno === sno
+                  ? {
+                      ...item,
+                      image,
+                      images: image
+                        ? [
+                            { src: image, label: 'Front View' },
+                            ...(Array.isArray(item.images) ? item.images.slice(1) : []),
+                          ]
+                        : undefined,
+                    }
+                  : item
               ),
             }
           : cat

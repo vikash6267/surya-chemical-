@@ -105,6 +105,7 @@ export default function Hero() {
                 <span>✦ Est. 1986 Heritage</span>
                 <span>✓ Batch-Verified QC</span>
                 <span>◈ 14 Product Divisions</span>
+                <span>☀ 100% Green Energy</span>
               </div>
             </motion.div>
           </AnimatePresence>

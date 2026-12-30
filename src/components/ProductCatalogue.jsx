@@ -7,7 +7,7 @@ const CATEGORY_GALLERY_PHOTOS = {
   '01': '/assets/gal-cat-01.jpg',
   '02': '/assets/gal-cat-02.jpg?v=2',
   '03': '/assets/gal-cat-03.jpg?v=2',
-  '04': '/assets/gal-cat-04.jpg',
+  '04': '/assets/real-products/2W4A2415.JPG',
   '05': '/assets/gal-cat-05.jpg',
   '06': '/assets/gal-cat-06.jpg',
   '07': '/assets/gal-cat-07.jpg',
@@ -15,8 +15,8 @@ const CATEGORY_GALLERY_PHOTOS = {
   '09': '/assets/gal-cat-09.jpg',
   '10': '/assets/gal-cat-10.jpg',
   '11': '/assets/gal-cat-11.jpg',
-  '12': '/assets/gal-cat-12.jpg',
-  '13': '/assets/gal-cat-13.jpg',
+  '12': '/assets/real-products/2W4A2621.JPG',
+  '13': '/assets/real-products/2W4A2380.JPG',
   '14': '/assets/gal-cat-14.jpg',
 };
 
@@ -29,14 +29,29 @@ export default function ProductCatalogue() {
   const [activeCatId, setActiveCatId] = useState('01');
   const [query, setQuery] = useState('');
   const [lightboxItem, setLightboxItem] = useState(null);
+  const [lightboxIdx, setLightboxIdx] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const [touchStartX, setTouchStartX] = useState(null);
+  const [spotlightIdx, setSpotlightIdx] = useState(0);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setLightboxItem(null);
+      if (e.key === 'Escape') {
+        setLightboxItem(null);
+        setIsZoomed(false);
+      } else if (lightboxItem && lightboxItem.gallery?.length > 1) {
+        if (e.key === 'ArrowRight') {
+          setIsZoomed(false);
+          setLightboxIdx((i) => (i + 1) % lightboxItem.gallery.length);
+        } else if (e.key === 'ArrowLeft') {
+          setIsZoomed(false);
+          setLightboxIdx((i) => (i - 1 + lightboxItem.gallery.length) % lightboxItem.gallery.length);
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [lightboxItem]);
 
   useEffect(() => {
     const paramBrand = searchParams.get('brand');
@@ -50,6 +65,24 @@ export default function ProductCatalogue() {
     () => CATEGORIES.find((c) => c.id === activeCatId) || CATEGORIES[0] || null,
     [CATEGORIES, activeCatId]
   );
+
+  const spotlightPhotos = useMemo(() => {
+    if (!activeCategory) return [];
+    const list = [
+      activeCategory.image || CATEGORY_GALLERY_PHOTOS[activeCategory.id],
+      ...(activeCategory.items || []).map((i) => i.image),
+    ].filter(Boolean);
+    return [...new Set(list)];
+  }, [activeCategory]);
+
+  useEffect(() => {
+    setSpotlightIdx(0);
+    if (spotlightPhotos.length <= 1) return undefined;
+    const timer = setInterval(() => {
+      setSpotlightIdx((prev) => (prev + 1) % spotlightPhotos.length);
+    }, 3400);
+    return () => clearInterval(timer);
+  }, [activeCategory?.id, spotlightPhotos.length]);
 
   const visibleProducts = useMemo(() => {
     const list = [];
@@ -66,12 +99,24 @@ export default function ProductCatalogue() {
           (item.sno && item.sno.includes(normalizedQuery)) ||
           cat.title.toLowerCase().includes(normalizedQuery);
         if (matchesBrand && matchesQuery) {
+          const gallery =
+            Array.isArray(item.images) && item.images.length > 0
+              ? item.images
+              : item.image
+                ? [
+                    { src: item.image, label: 'Front View' },
+                    ...(item.backImage ? [{ src: item.backImage, label: 'Back Label' }] : []),
+                  ]
+                : [];
           list.push({
             ...item,
             key: `${cat.id}-${item.sno || idx}`,
             catId: cat.id,
             catTitle: cat.title,
-            photo: item.image || catPhoto,
+            photo: item.image || '',
+            backPhoto: item.backImage || '',
+            gallery,
+            caption: item.caption || '',
           });
         }
       });
@@ -166,14 +211,17 @@ export default function ProductCatalogue() {
             {!isSearchingOrBranded && activeCategory && (
               <div className="saf-cat-spotlight">
                 <div className="saf-cat-spotlight-img">
-                  <img
-                    src={
-                      activeCategory.image ||
-                      CATEGORY_GALLERY_PHOTOS[activeCategory.id] ||
-                      '/assets/rnd-quality.jpg'
-                    }
-                    alt={activeCategory.title}
-                  />
+                  {activeCategory.image || spotlightPhotos[0] ? (
+                    <img
+                      src={activeCategory.image || spotlightPhotos[0]}
+                      alt={activeCategory.title}
+                    />
+                  ) : (
+                    <div className="saf-gal-prod-placeholder">
+                      <span>{activeCategory.title}</span>
+                      <small>Original Photo Shoot Pending</small>
+                    </div>
+                  )}
                 </div>
                 <div className="saf-cat-spotlight-info">
                   <span className="saf-gal-prod-eyebrow">CATEGORY {activeCategory.id}</span>
@@ -212,40 +260,43 @@ export default function ProductCatalogue() {
             ) : (
               <div className="saf-cat-prod-grid">
                 {visibleProducts.map((prod) => (
-                  <article key={prod.key} className="saf-gal-prod-card">
-                    <div
-                      className="saf-gal-prod-img-wrap"
-                      onClick={() => setLightboxItem(prod)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setLightboxItem(prod);
-                        }
-                      }}
-                      aria-label={`View ${prod.name}`}
-                    >
-                      <img src={prod.photo} alt={prod.name} loading="lazy" />
+                  <article
+                    key={prod.key}
+                    className="saf-gal-prod-card"
+                    onClick={() => {
+                      if (!prod.photo) return;
+                      setLightboxIdx(0);
+                      setIsZoomed(false);
+                      setLightboxItem(prod);
+                    }}
+                    role={prod.photo ? 'button' : undefined}
+                    tabIndex={prod.photo ? 0 : undefined}
+                    onKeyDown={(e) => {
+                      if (prod.photo && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        setLightboxIdx(0);
+                        setIsZoomed(false);
+                        setLightboxItem(prod);
+                      }
+                    }}
+                    aria-label={prod.photo ? `View ${prod.name}` : prod.name}
+                  >
+                    <div className="saf-gal-prod-img-wrap">
+                      {prod.photo ? (
+                        <img src={prod.photo} alt={prod.name} loading="lazy" />
+                      ) : (
+                        <div className="saf-gal-prod-placeholder">
+                          <span>{prod.brand}</span>
+                          <small>Original Photo Pending</small>
+                        </div>
+                      )}
                       <span className="saf-gal-prod-brand">{prod.brand}</span>
                     </div>
                     <div className="saf-gal-prod-body">
-                      <span className="saf-gal-prod-cat">
-                        #{prod.sno} · {prod.catTitle}
-                      </span>
                       <h4 className="saf-gal-prod-name">{prod.name}</h4>
-                      <div className="saf-gal-prod-footer">
-                        <button
-                          type="button"
-                          className="saf-gal-zoom-btn"
-                          onClick={() => setLightboxItem(prod)}
-                        >
-                          Quick View
-                        </button>
-                        <Link to="/contact" className="saf-gal-inq-link">
-                          Bulk Quote →
-                        </Link>
-                      </div>
+                      {prod.caption && (
+                        <p className="saf-formu-clean-caption">{prod.caption}</p>
+                      )}
                     </div>
                   </article>
                 ))}
@@ -255,48 +306,154 @@ export default function ProductCatalogue() {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {lightboxItem && (
-        <div
-          className="saf-gal-lightbox"
-          onClick={() => setLightboxItem(null)}
-          role="dialog"
-          aria-modal="true"
-        >
+      {/* Lightbox Gallery Modal */}
+      {lightboxItem && lightboxItem.gallery?.length > 0 && (() => {
+        const gallery = lightboxItem.gallery;
+        const activeImg = gallery[lightboxIdx] || gallery[0];
+        const hasMultiple = gallery.length > 1;
+        return (
           <div
-            className="saf-gal-lightbox-card"
-            onClick={(e) => e.stopPropagation()}
+            className="saf-gal-lightbox"
+            onClick={() => {
+              setLightboxItem(null);
+              setIsZoomed(false);
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxItem.name}
           >
-            <button
-              type="button"
-              className="saf-gal-lightbox-close"
-              onClick={() => setLightboxItem(null)}
-              aria-label="Close preview"
+            <div
+              className="saf-gal-lightbox-card saf-gal-lightbox-gallery"
+              onClick={(e) => e.stopPropagation()}
             >
-              ✕
-            </button>
-            <div className="saf-gal-lightbox-img">
-              <img src={lightboxItem.photo} alt={lightboxItem.name} />
-            </div>
-            <div className="saf-gal-lightbox-info">
-              <span className="saf-gal-prod-cat">
-                #{lightboxItem.sno} · {lightboxItem.catTitle}
-              </span>
-              <h3>{lightboxItem.name}</h3>
-              <p>
-                Brand: <strong>{lightboxItem.brand}</strong> • Bulk &amp; Private Label Available
-              </p>
-              <Link
-                to="/contact"
-                className="saf-btn saf-btn-gold"
-                onClick={() => setLightboxItem(null)}
+              <button
+                type="button"
+                className="saf-gal-lightbox-close"
+                onClick={() => {
+                  setLightboxItem(null);
+                  setIsZoomed(false);
+                }}
+                aria-label="Close preview"
               >
-                Request Bulk Quote →
-              </Link>
+                ✕
+              </button>
+
+              <div
+                className={`saf-gal-lightbox-img ${isZoomed ? 'is-zoomed' : ''}`}
+                onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
+                onTouchEnd={(e) => {
+                  if (touchStartX === null || !hasMultiple) return;
+                  const diff = touchStartX - e.changedTouches[0].clientX;
+                  if (Math.abs(diff) > 40) {
+                    setIsZoomed(false);
+                    setLightboxIdx((i) =>
+                      diff > 0
+                        ? (i + 1) % gallery.length
+                        : (i - 1 + gallery.length) % gallery.length
+                    );
+                  }
+                  setTouchStartX(null);
+                }}
+              >
+                {hasMultiple && (
+                  <button
+                    type="button"
+                    className="saf-gal-nav-btn saf-gal-nav-prev"
+                    onClick={() => {
+                      setIsZoomed(false);
+                      setLightboxIdx((i) => (i - 1 + gallery.length) % gallery.length);
+                    }}
+                    aria-label="Previous photo"
+                  >
+                    ‹
+                  </button>
+                )}
+
+                <img
+                  src={activeImg.src}
+                  alt={`${lightboxItem.name} — ${activeImg.label}`}
+                  onClick={() => setIsZoomed((z) => !z)}
+                  title={isZoomed ? 'Click to reset zoom' : 'Click to zoom'}
+                />
+
+                {hasMultiple && (
+                  <button
+                    type="button"
+                    className="saf-gal-nav-btn saf-gal-nav-next"
+                    onClick={() => {
+                      setIsZoomed(false);
+                      setLightboxIdx((i) => (i + 1) % gallery.length);
+                    }}
+                    aria-label="Next photo"
+                  >
+                    ›
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  className="saf-gal-zoom-toggle"
+                  onClick={() => setIsZoomed((z) => !z)}
+                  aria-label={isZoomed ? 'Zoom out' : 'Zoom in'}
+                >
+                  {isZoomed ? '1× Reset' : '🔍 Zoom'}
+                </button>
+              </div>
+
+              <div className="saf-gal-lightbox-info">
+                <span className="saf-gal-prod-cat">
+                  #{lightboxItem.sno} · {lightboxItem.catTitle}
+                </span>
+                <h3>{lightboxItem.name}</h3>
+                {lightboxItem.caption && (
+                  <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '8px' }}>
+                    {lightboxItem.caption}
+                  </p>
+                )}
+                <p style={{ fontSize: '0.82rem', marginBottom: '10px' }}>
+                  View: <strong>{activeImg.label}</strong>
+                  {hasMultiple ? ` (${lightboxIdx + 1} / ${gallery.length})` : ''}
+                </p>
+
+                {hasMultiple && (
+                  <div className="saf-gal-thumb-strip" role="tablist" aria-label="Product views">
+                    {gallery.map((g, idx) => (
+                      <button
+                        key={`${g.src}-${idx}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === lightboxIdx}
+                        className={`saf-gal-thumb-btn ${idx === lightboxIdx ? 'active' : ''}`}
+                        onClick={() => {
+                          setIsZoomed(false);
+                          setLightboxIdx(idx);
+                        }}
+                        title={g.label}
+                      >
+                        <img src={g.src} alt={`${lightboxItem.name} ${g.label}`} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <p>
+                  Brand: <strong>{lightboxItem.brand}</strong> • Bulk &amp; Private Label Available
+                </p>
+                <Link
+                  to="/contact"
+                  className="saf-btn saf-btn-gold"
+                  onClick={() => {
+                    setLightboxItem(null);
+                    setIsZoomed(false);
+                  }}
+                >
+                  Request Bulk Quote →
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </section>
   );
 }

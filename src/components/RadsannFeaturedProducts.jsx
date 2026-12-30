@@ -4,60 +4,41 @@ import { motion } from 'framer-motion';
 import { useStore } from '../context/StoreContext';
 
 const FEATURED_SNOS = [
-  '001', // Surya Hygiene - Laundry & Fabric Care
-  '046', // Surya Hygiene - Floor & Surface Care
-  '015', // Surya Luxury - Air Care & Fragrance
-  '022', // Surya Hygiene Professional - S1 Concentrate
-  '070', // H2O Chlore - TCCA Water Treatment
-  '081', // Surya Labs - IPA Industrial Chemical
+  '049', // Surface Cleaner (14 photos)
+  '048', // Eco Friendly Floor Cleaner (5 photos)
+  '047', // Pino Power+ (8 photos)
+  '053', // Floor Cleaner Concentrate (10 photos)
+  '060', // Hand Care (8 photos)
+  '058', // Hand Wash (5 photos)
+  '015', // Room Freshener (8 photos)
+  '039', // Naphthalene Balls (4 photos)
 ];
-
-const REAL_LIFE_MAP = {
-  '001': '/assets/indian-laundry-care.jpg',
-  '046': '/assets/indian-floor-care.jpg',
-  '009': '/assets/indian-bathroom-care.jpg',
-  '055': '/assets/real-dishwash-kitchen.jpg',
-  '058': '/assets/real-hand-wash.jpg',
-  '015': '/assets/indian-air-care.jpg',
-  '022': '/assets/real-deep-phenyl.jpg',
-  '070': '/assets/real-pool-water.jpg',
-  '075': '/assets/rnd-quality.jpg',
-  '038': '/assets/real-marble-shine.jpg',
-  '078': '/assets/cat-auto-care.jpg',
-  '081': '/assets/cat-chemicals-lab.jpg',
-  '043': '/assets/mosaic-water-purity.jpg',
-  '044': '/assets/real-toilet-care.jpg',
-};
-
-const CAT_REAL_MAP = {
-  '01': '/assets/indian-laundry-care.jpg',
-  '02': '/assets/indian-floor-care.jpg',
-  '03': '/assets/indian-bathroom-care.jpg',
-  '04': '/assets/real-dishwash-kitchen.jpg',
-  '05': '/assets/real-hand-wash.jpg',
-  '06': '/assets/indian-air-care.jpg',
-  '07': '/assets/real-deep-phenyl.jpg',
-  '08': '/assets/real-pool-water.jpg',
-  '09': '/assets/rnd-quality.jpg',
-  '10': '/assets/real-marble-shine.jpg',
-  '11': '/assets/cat-auto-care.jpg',
-  '12': '/assets/cat-chemicals-lab.jpg',
-  '13': '/assets/mosaic-water-purity.jpg',
-  '14': '/assets/real-toilet-care.jpg',
-};
 
 export default function RadsannFeaturedProducts() {
   const { categories } = useStore();
   const [selectedCat, setSelectedCat] = useState('featured');
   const [activeProduct, setActiveProduct] = useState(null);
+  const [modalImgIdx, setModalImgIdx] = useState(0);
+  const [modalZoomed, setModalZoomed] = useState(false);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setActiveProduct(null);
+      if (e.key === 'Escape') {
+        setActiveProduct(null);
+        setModalZoomed(false);
+      } else if (activeProduct && activeProduct.gallery?.length > 1) {
+        if (e.key === 'ArrowRight') {
+          setModalZoomed(false);
+          setModalImgIdx((i) => (i + 1) % activeProduct.gallery.length);
+        } else if (e.key === 'ArrowLeft') {
+          setModalZoomed(false);
+          setModalImgIdx((i) => (i - 1 + activeProduct.gallery.length) % activeProduct.gallery.length);
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [activeProduct]);
 
   const totalProducts = useMemo(
     () => categories.reduce((sum, c) => sum + c.items.length, 0),
@@ -65,24 +46,41 @@ export default function RadsannFeaturedProducts() {
   );
 
   const displayed = useMemo(() => {
+    const buildItem = (cat, item) => {
+      const gallery =
+        Array.isArray(item.images) && item.images.length > 0
+          ? item.images
+          : item.image
+            ? [
+                { src: item.image, label: 'Front View' },
+                ...(item.backImage ? [{ src: item.backImage, label: 'Back Label' }] : []),
+              ]
+            : [];
+      return {
+        ...item,
+        thumb: item.image || '',
+        gallery,
+        categoryId: cat.id,
+        categoryTitle: cat.title,
+      };
+    };
+
     const list = [];
     if (selectedCat === 'featured') {
       for (const cat of categories) {
         for (const item of cat.items) {
           if (FEATURED_SNOS.includes(item.sno)) {
-            const thumb = item.image || REAL_LIFE_MAP[item.sno] || CAT_REAL_MAP[cat.id] || cat.image;
-            list.push({ ...item, thumb, categoryId: cat.id, categoryTitle: cat.title });
+            list.push(buildItem(cat, item));
           }
         }
       }
-      return list.slice(0, 6);
+      return list.slice(0, 8);
     }
 
     for (const cat of categories) {
       if (selectedCat === 'all' || cat.id === selectedCat) {
         for (const item of cat.items) {
-          const thumb = item.image || REAL_LIFE_MAP[item.sno] || CAT_REAL_MAP[cat.id] || cat.image;
-          list.push({ ...item, thumb, categoryId: cat.id, categoryTitle: cat.title });
+          list.push(buildItem(cat, item));
         }
       }
     }
@@ -132,7 +130,7 @@ export default function RadsannFeaturedProducts() {
           </div>
         </div>
 
-        {/* 3-Column Reference-Style Product Cards */}
+        {/* 4-Column Studio Product Cards */}
         <div className="saf-formu-grid">
           {displayed.map((prod, idx) => (
             <motion.article
@@ -148,95 +146,186 @@ export default function RadsannFeaturedProducts() {
                 delay: Math.min((idx % 3) * 0.06, 0.12),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              onClick={() => setActiveProduct(prod)}
+              onClick={() => {
+                setModalImgIdx(0);
+                setModalZoomed(false);
+                setActiveProduct(prod);
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
+                  setModalImgIdx(0);
+                  setModalZoomed(false);
                   setActiveProduct(prod);
                 }
               }}
             >
               <div className="saf-formu-media">
-                <img src={prod.thumb} alt={prod.name} loading="lazy" />
-                <div className="saf-formu-scrim" />
-                <div className="saf-formu-badges">
-                  <span className="saf-formu-brand-badge">{prod.brand}</span>
-                  <span className="saf-formu-cat-badge">{prod.categoryTitle}</span>
-                </div>
-                <h3 className="saf-formu-card-title">{prod.name}</h3>
+                {prod.thumb ? (
+                  <img src={prod.thumb} alt={prod.name} loading="lazy" />
+                ) : (
+                  <div className="saf-gal-prod-placeholder">
+                    <span>{prod.brand}</span>
+                    <small>Original Photo Pending</small>
+                  </div>
+                )}
               </div>
 
-              <div className="saf-formu-body" style={{ padding: '14px 16px 16px', gap: '10px' }}>
-                <div className="saf-formu-tags">
-                  <span>{prod.brand}</span>
-                </div>
-
-                <Link
-                  to="/contact"
-                  className="saf-formu-cta"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  REQUEST BULK QUOTE ↗
-                </Link>
+              <div className="saf-formu-body">
+                <h3 className="saf-formu-clean-title">{prod.name}</h3>
+                {prod.caption && (
+                  <p className="saf-formu-clean-caption">{prod.caption}</p>
+                )}
               </div>
             </motion.article>
           ))}
         </div>
       </div>
 
-      {activeProduct && (
-        <div
-          className="unilever-story-modal-backdrop"
-          onClick={() => setActiveProduct(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeProduct.name}
-        >
-          <div className="unilever-story-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="unilever-story-modal-head">
-              <span className="bento-kicker">
-                S.No #{activeProduct.sno} • {activeProduct.brand}
-              </span>
+      {activeProduct && (() => {
+        const gallery = activeProduct.gallery || [];
+        const activeImg = gallery[modalImgIdx] || gallery[0] || (activeProduct.thumb ? { src: activeProduct.thumb, label: 'Front View' } : null);
+        const hasMultiple = gallery.length > 1;
+        return (
+          <div
+            className="unilever-story-modal-backdrop product-modal-backdrop"
+            onClick={() => {
+              setActiveProduct(null);
+              setModalZoomed(false);
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeProduct.name}
+          >
+            <div className="unilever-story-modal product-modal-showcase" onClick={(e) => e.stopPropagation()}>
               <button
                 type="button"
-                className="unilever-story-close"
-                onClick={() => setActiveProduct(null)}
+                className="unilever-story-close product-modal-close"
+                onClick={() => {
+                  setActiveProduct(null);
+                  setModalZoomed(false);
+                }}
                 aria-label="Close product details"
               >
                 ✕
               </button>
-            </div>
-            <div className="product-modal-photo">
-              <img src={activeProduct.thumb} alt={activeProduct.name} />
-            </div>
-            <h3>{activeProduct.name}</h3>
-            <p className="unilever-story-modal-summary">
-              Division {activeProduct.categoryId}: {activeProduct.categoryTitle}. Manufactured &amp;
-              batch-verified at Surya Labs, Govindpura Industrial Area, Bhopal.
-            </p>
-            <p>
-              Available in standard retail packs as well as bulk institutional
-              containers, with OEM / private-label formulation support.
-            </p>
-            <div className="product-modal-actions">
-              <Link
-                to={`/solutions?brand=${encodeURIComponent(activeProduct.brand)}#catalogue`}
-                className="hero-solid-btn"
-                onClick={() => setActiveProduct(null)}
-              >
-                View in Catalogue →
-              </Link>
-              <Link
-                to="/contact"
-                className="hero-ghost-dark-btn"
-                onClick={() => setActiveProduct(null)}
-              >
-                Request Bulk Quote
-              </Link>
+
+              <div className={`product-modal-media ${modalZoomed ? 'is-zoomed' : ''}`}>
+                <span className="product-modal-badge">
+                  {activeProduct.brand}
+                </span>
+                {hasMultiple && (
+                  <button
+                    type="button"
+                    className="saf-gal-nav-btn saf-gal-nav-prev"
+                    onClick={() => {
+                      setModalZoomed(false);
+                      setModalImgIdx((i) => (i - 1 + gallery.length) % gallery.length);
+                    }}
+                    aria-label="Previous view"
+                  >
+                    ‹
+                  </button>
+                )}
+                {activeImg ? (
+                  <img
+                    src={activeImg.src}
+                    alt={`${activeProduct.name} — ${activeImg.label}`}
+                    onClick={() => setModalZoomed((z) => !z)}
+                    title={modalZoomed ? 'Click to reset zoom' : 'Click to zoom'}
+                  />
+                ) : (
+                  <div className="saf-gal-prod-placeholder">
+                    <span>{activeProduct.brand}</span>
+                    <small>Original Photo Pending</small>
+                  </div>
+                )}
+                {hasMultiple && (
+                  <button
+                    type="button"
+                    className="saf-gal-nav-btn saf-gal-nav-next"
+                    onClick={() => {
+                      setModalZoomed(false);
+                      setModalImgIdx((i) => (i + 1) % gallery.length);
+                    }}
+                    aria-label="Next view"
+                  >
+                    ›
+                  </button>
+                )}
+                {activeImg && (
+                  <button
+                    type="button"
+                    className="saf-gal-zoom-toggle"
+                    onClick={() => setModalZoomed((z) => !z)}
+                  >
+                    {modalZoomed ? '1× Reset' : '🔍 Zoom'}
+                  </button>
+                )}
+              </div>
+
+              <div className="product-modal-details">
+                <span className="product-modal-division">
+                  {activeProduct.categoryTitle}
+                </span>
+                <h3>{activeProduct.name}</h3>
+                <p className="product-modal-desc">
+                  Formulated &amp; batch-verified at Surya Labs, Govindpura Industrial Area, Bhopal for consistent institutional and retail performance.
+                </p>
+
+                {hasMultiple && (
+                  <div className="saf-gal-thumb-strip" role="tablist" aria-label="Product views">
+                    {gallery.map((g, idx) => (
+                      <button
+                        key={`${g.src}-${idx}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === modalImgIdx}
+                        className={`saf-gal-thumb-btn ${idx === modalImgIdx ? 'active' : ''}`}
+                        onClick={() => {
+                          setModalZoomed(false);
+                          setModalImgIdx(idx);
+                        }}
+                        title={g.label}
+                      >
+                        <img src={g.src} alt={`${activeProduct.name} ${g.label}`} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div className="product-modal-specs">
+                  <div className="product-modal-spec-item">
+                    <span>Quality</span>
+                    <strong>ISO &amp; Batch Tested</strong>
+                  </div>
+                  <div className="product-modal-spec-item">
+                    <span>Supply</span>
+                    <strong>Retail, Bulk &amp; OEM</strong>
+                  </div>
+                </div>
+
+                <div className="product-modal-actions">
+                  <Link
+                    to={`/solutions?brand=${encodeURIComponent(activeProduct.brand)}#catalogue`}
+                    className="hero-solid-btn"
+                    onClick={() => setActiveProduct(null)}
+                  >
+                    View in Catalogue →
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="hero-ghost-dark-btn"
+                    onClick={() => setActiveProduct(null)}
+                  >
+                    Request Bulk Quote
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </section>
   );
 }

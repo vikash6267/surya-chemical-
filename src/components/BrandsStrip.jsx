@@ -11,13 +11,13 @@ const BRAND_GROUPS = [
 ];
 
 const BRAND_PHOTOS = {
-  'Surya Hygiene': '/assets/mosaic-home-luxury.jpg',
-  'Surya Luxury': '/assets/mosaic-formulation-craft.jpg',
-  'Surya Hygiene Professional': '/assets/institutional-care.jpg',
-  'H2O Chlore': '/assets/mosaic-water-purity.jpg',
-  'Surya Public Health': '/assets/rnd-quality.jpg',
-  'Surya Essentials': '/assets/products-care.jpg',
-  'Surya Labs': '/assets/mosaic-editorial-lab.jpg',
+  'Surya Hygiene': '/assets/real-products/2W4A2437.JPG',
+  'Surya Luxury': '/assets/real-products/2W4A2507.JPG',
+  'Surya Hygiene Professional': '/assets/real-products/2W4A2647.JPG',
+  'H2O Chlore': '/assets/real-products/2W4A2557.JPG',
+  'Surya Public Health': '/assets/real-products/2W4A2581.JPG',
+  'Surya Essentials': '/assets/real-products/2W4A2659.JPG',
+  'Surya Labs': '/assets/real-products/2W4A2645.JPG',
 };
 
 const classifyBrand = (name) => {

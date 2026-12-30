@@ -856,28 +856,34 @@ export default function AdminPage() {
                         </div>
                       </div>
                       {cat.items.map((item) => {
-                        const previewSrc = item.image || cat.image;
+                        const previewSrc = item.image;
                         return (
                           <div className="admin-product-row" key={`${cat.id}-${item.sno}-${item.name}`}>
                             <span className="item-sno">{item.sno}</span>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                              {previewSrc && (
+                              {previewSrc ? (
                                 <img
                                   src={previewSrc}
                                   alt={item.name}
-                                  style={{ width: '42px', height: '42px', objectFit: 'cover', borderRadius: '8px', border: '1px solid var(--hairline)', flexShrink: 0, opacity: item.image ? 1 : 0.72 }}
+                                  style={{ width: '42px', height: '42px', objectFit: 'cover', borderRadius: '8px', border: '1px solid var(--hairline)', flexShrink: 0 }}
                                 />
+                              ) : (
+                                <div
+                                  style={{ width: '42px', height: '42px', borderRadius: '8px', border: '1px dashed rgba(154,114,67,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.62rem', opacity: 0.7, flexShrink: 0 }}
+                                >
+                                  Pending
+                                </div>
                               )}
                               <div>
                                 <strong className="item-name">{item.name}</strong>
                                 <span className="admin-sub-meta">
-                                  {item.brand} • {item.image ? 'Custom Photo' : 'Using Category Photo'}
+                                  {item.brand} • {item.image ? 'Photo Added' : 'Photo Pending'}
                                 </span>
                               </div>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                               <label className="pill-btn pill-btn-outline pill-btn-sm" style={{ padding: '6px 12px', fontSize: '0.76rem', cursor: 'pointer' }}>
-                                {item.image ? 'Change Photo' : 'Upload Photo'}
+                                {item.image ? 'Change Photo' : 'Add Photo'}
                                 <input
                                   type="file"
                                   accept="image/*"
