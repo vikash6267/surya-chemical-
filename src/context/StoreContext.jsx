@@ -4,7 +4,7 @@ import { CATEGORIES as DEFAULT_CATEGORIES } from '../data/products';
 const StoreContext = createContext(null);
 
 const STORAGE_KEYS = {
-  CATEGORIES: 'surya_labs_categories_v39',
+  CATEGORIES: 'surya_labs_categories_v40',
   INQUIRIES: 'surya_labs_inquiries_v1',
   SETTINGS: 'surya_labs_settings_v1',
   SERVICES: 'surya_labs_services_v4',

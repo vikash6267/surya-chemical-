@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+import ZoomableProductImage from './ZoomableProductImage';
 
 export default function LabGallery() {
   const { categories = [] } = useStore();
@@ -221,66 +222,14 @@ export default function LabGallery() {
                 ✕
               </button>
 
-              <div
-                className={`saf-gal-lightbox-img ${isZoomed ? 'is-zoomed' : ''}`}
-                onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
-                onTouchEnd={(e) => {
-                  if (touchStartX === null || !hasMultiple) return;
-                  const diff = touchStartX - e.changedTouches[0].clientX;
-                  if (Math.abs(diff) > 40) {
-                    setIsZoomed(false);
-                    setLightboxIdx((i) =>
-                      diff > 0
-                        ? (i + 1) % gallery.length
-                        : (i - 1 + gallery.length) % gallery.length
-                    );
-                  }
-                  setTouchStartX(null);
-                }}
-              >
-                {hasMultiple && (
-                  <button
-                    type="button"
-                    className="saf-gal-nav-btn saf-gal-nav-prev"
-                    onClick={() => {
-                      setIsZoomed(false);
-                      setLightboxIdx((i) => (i - 1 + gallery.length) % gallery.length);
-                    }}
-                    aria-label="Previous photo"
-                  >
-                    ‹
-                  </button>
-                )}
-
-                <img
+              <div className="saf-gal-lightbox-img saf-gal-lightbox-zoomable">
+                <ZoomableProductImage
                   src={activeImg.src}
                   alt={`${lightboxItem.name} — ${activeImg.label}`}
-                  onClick={() => setIsZoomed((z) => !z)}
-                  title={isZoomed ? 'Click to reset zoom' : 'Click to zoom'}
+                  hasMultiple={hasMultiple}
+                  onPrev={() => setLightboxIdx((i) => (i - 1 + gallery.length) % gallery.length)}
+                  onNext={() => setLightboxIdx((i) => (i + 1) % gallery.length)}
                 />
-
-                {hasMultiple && (
-                  <button
-                    type="button"
-                    className="saf-gal-nav-btn saf-gal-nav-next"
-                    onClick={() => {
-                      setIsZoomed(false);
-                      setLightboxIdx((i) => (i + 1) % gallery.length);
-                    }}
-                    aria-label="Next photo"
-                  >
-                    ›
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  className="saf-gal-zoom-toggle"
-                  onClick={() => setIsZoomed((z) => !z)}
-                  aria-label={isZoomed ? 'Zoom out' : 'Zoom in'}
-                >
-                  {isZoomed ? '1× Reset' : '🔍 Zoom'}
-                </button>
               </div>
 
               <div className="saf-gal-lightbox-info">

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useStore } from '../context/StoreContext';
+import ZoomableProductImage from './ZoomableProductImage';
 
 const FEATURED_SNOS = [
   '049', // Surface Cleaner (14 photos)
@@ -11,7 +12,7 @@ const FEATURED_SNOS = [
   '060', // Hand Care (8 photos)
   '058', // Hand Wash (5 photos)
   '015', // Room Freshener (8 photos)
-  '039', // Naphthalene Balls (4 photos)
+  '013', // Glass Cleaner (3 photos)
 ];
 
 export default function RadsannFeaturedProducts() {
@@ -210,57 +211,23 @@ export default function RadsannFeaturedProducts() {
                 ✕
               </button>
 
-              <div className={`product-modal-media ${modalZoomed ? 'is-zoomed' : ''}`}>
+              <div className="product-modal-media product-modal-media-zoomable">
                 <span className="product-modal-badge">
                   {activeProduct.brand}
                 </span>
-                {hasMultiple && (
-                  <button
-                    type="button"
-                    className="saf-gal-nav-btn saf-gal-nav-prev"
-                    onClick={() => {
-                      setModalZoomed(false);
-                      setModalImgIdx((i) => (i - 1 + gallery.length) % gallery.length);
-                    }}
-                    aria-label="Previous view"
-                  >
-                    ‹
-                  </button>
-                )}
                 {activeImg ? (
-                  <img
+                  <ZoomableProductImage
                     src={activeImg.src}
                     alt={`${activeProduct.name} — ${activeImg.label}`}
-                    onClick={() => setModalZoomed((z) => !z)}
-                    title={modalZoomed ? 'Click to reset zoom' : 'Click to zoom'}
+                    hasMultiple={hasMultiple}
+                    onPrev={() => setModalImgIdx((i) => (i - 1 + gallery.length) % gallery.length)}
+                    onNext={() => setModalImgIdx((i) => (i + 1) % gallery.length)}
                   />
                 ) : (
                   <div className="saf-gal-prod-placeholder">
                     <span>{activeProduct.brand}</span>
                     <small>Original Photo Pending</small>
                   </div>
-                )}
-                {hasMultiple && (
-                  <button
-                    type="button"
-                    className="saf-gal-nav-btn saf-gal-nav-next"
-                    onClick={() => {
-                      setModalZoomed(false);
-                      setModalImgIdx((i) => (i + 1) % gallery.length);
-                    }}
-                    aria-label="Next view"
-                  >
-                    ›
-                  </button>
-                )}
-                {activeImg && (
-                  <button
-                    type="button"
-                    className="saf-gal-zoom-toggle"
-                    onClick={() => setModalZoomed((z) => !z)}
-                  >
-                    {modalZoomed ? '1× Reset' : '🔍 Zoom'}
-                  </button>
                 )}
               </div>
 
